@@ -1,0 +1,41 @@
+
+ai-multi-agent-trading/
+│
+├── agents/
+│   ├── manager.py
+│   ├── market_analyst.py
+│   ├── news_agent.py
+│   ├── indicator_agent.py
+│   ├── risk_agent.py
+│   ├── strategy_agent.py
+│   ├── control_agent.py
+│   ├── portfolio_agent.py
+│   └── learning_agent.py
+│
+├── data/
+│   ├── market_data.py
+│   └── database.py
+│
+├── trading/
+│   ├── exchange.py
+│   ├── paper_trader.py
+│   └── order_manager.py
+│
+├── risk/
+│   └── risk_engine.py
+│
+├── strategies/
+│   └── strategy.py
+│
+├── dashboard/
+│   └── app.py
+│
+├── tests/
+│
+├── config/
+│   └── settings.py
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── main.py

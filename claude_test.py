@@ -1,7 +1,7 @@
 import os
 from anthropic import Anthropic
 client = Anthropic(
-  api_key=os.environ["ANTHROPIC_API_KEY]
+  api_key=os.environ["ANTHROPIC_API_KEY"]
 )
 message = client.messages.create(
   model="claude-sonnet-4-5",

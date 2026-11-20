@@ -1,1 +1,1 @@
-# -ai-multi-agent-trading
+# traiding-agents

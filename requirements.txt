@@ -1,1 +1,9 @@
 anthropic
+
+pandas>=2.2
+numpy>=2.0
+ta>=0.11
+pytest>=8.0
+requests>=2.32
+python-dotenv>=1.0
+yfinance>=0.2

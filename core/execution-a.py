@@ -157,6 +157,8 @@ class ExecutionAgent:
 
             stop=stop,
 
+            trail_distance=stop_distance,
+
             highest=entry_price,
 
             lowest=entry_price,

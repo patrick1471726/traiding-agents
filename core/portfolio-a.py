@@ -29,6 +29,8 @@ class Position:
 
     stop: float
 
+    trail_distance: float
+
     highest: float
 
     lowest: float

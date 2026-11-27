@@ -15,6 +15,8 @@ class TradingConfig:
 
     MAX_DAILY_LOSS_PERCENT: float = 0.02
 
+    MAX_DRAWDOWN_PERCENT: float = 0.10
+
     FEE_RATE: float = 0.0005
 
     SLIPPAGE_RATE: float = 0.0005

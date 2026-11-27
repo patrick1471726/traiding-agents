@@ -52,17 +52,21 @@ class ExecutionAgent:
             print("[EXECUTION] Maximum positions reached.")
             return False
 
-        # Daily loss protection
+        # Risikomodul
 
-        daily_loss_limit = (
-            CONFIG.START_CAPITAL
-            * CONFIG.MAX_DAILY_LOSS_PERCENT
+        self.risk.update(
+            self.portfolio.equity({"LONG": price, "SHORT": price}),
+            datetime.now(timezone.utc).date()
         )
 
-        if self.portfolio.daily_pnl <= -daily_loss_limit:
-            print("[EXECUTION] Daily loss limit reached.")
-            return False
+        allowed, reason = self.risk.allow_new_trade(
+            len(self.portfolio.positions)
+        )
 
+        if not allowed:
+            print(f"[EXECUTION] Trade blockiert: {reason}")
+            return False
+            
         # Calculate position size
 
         equity = self.portfolio.equity({

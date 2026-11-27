@@ -5,7 +5,9 @@ Execution Agent
 Paper Trading Only
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
+
+from core.risk import RiskManager
 
 from config import CONFIG
 from core.portfolio import Position
@@ -16,6 +18,13 @@ class ExecutionAgent:
     def __init__(self, portfolio):
 
         self.portfolio = portfolio
+
+            self.risk = RiskManager(
+            CONFIG.START_CAPITAL,
+            CONFIG.MAX_DAILY_LOSS_PERCENT,
+            CONFIG.MAX_DRAWDOWN_PERCENT,
+            CONFIG.MAX_OPEN_POSITIONS
+        )
 
     def open_position(self, side, price):
 

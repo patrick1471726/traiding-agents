@@ -19,7 +19,7 @@ class ExecutionAgent:
 
         self.portfolio = portfolio
 
-            self.risk = RiskManager(
+        self.risk = RiskManager(
             CONFIG.START_CAPITAL,
             CONFIG.MAX_DAILY_LOSS_PERCENT,
             CONFIG.MAX_DRAWDOWN_PERCENT,

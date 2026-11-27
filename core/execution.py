@@ -1,4 +1,3 @@
-
 """
 AI MULTI-AGENT TRADING SYSTEM
 Execution Agent
@@ -7,10 +6,9 @@ Paper Trading Only
 
 from datetime import datetime, timezone
 
-from core.risk import RiskManager
-
 from config import CONFIG
 from core.portfolio import Position
+from core.risk import RiskManager
 
 
 class ExecutionAgent:
@@ -52,7 +50,7 @@ class ExecutionAgent:
             print("[EXECUTION] Maximum positions reached.")
             return False
 
-        # Risikomodul
+        # Risikomodul (Tagesverlust, Drawdown-Notbremse)
 
         self.risk.update(
             self.portfolio.equity({"LONG": price, "SHORT": price}),
@@ -66,7 +64,7 @@ class ExecutionAgent:
         if not allowed:
             print(f"[EXECUTION] Trade blockiert: {reason}")
             return False
-            
+
         # Calculate position size
 
         equity = self.portfolio.equity({

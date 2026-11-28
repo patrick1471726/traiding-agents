@@ -1,0 +1,26 @@
+name: Backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Anzahl Tage Historie (60 bis 2000)"
+        default: "730"
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Backtest ausführen
+        env:
+          DAYS: ${{ github.event.inputs.days }}
+        run: python run_backtest.py --days "$DAYS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backtest-ergebnisse
+          path: results/

@@ -4,6 +4,7 @@ Execution Agent
 Paper Trading Only
 """
 
+import math
 from datetime import datetime, timezone
 
 from config import CONFIG
@@ -24,7 +25,13 @@ class ExecutionAgent:
             CONFIG.MAX_OPEN_POSITIONS
         )
 
-    def open_position(self, side, price):
+    def open_position(self, side, price, atr, now=None):
+        """
+        side:  "LONG" oder "SHORT"
+        price: aktueller Kurs
+        atr:   aktueller ATR-Wert (bestimmt Stop-Abstand und Positionsgröße)
+        now:   Zeitpunkt (nur für Backtests; sonst die aktuelle Zeit)
+        """
 
         # Safety checks
 
@@ -37,7 +44,12 @@ class ExecutionAgent:
         if side not in ("LONG", "SHORT"):
             return False
 
-        if price <= 0:
+        if not (isinstance(price, (int, float)) and math.isfinite(price)
+                and price > 0):
+            return False
+
+        if not (isinstance(atr, (int, float)) and math.isfinite(atr)
+                and atr > 0):
             return False
 
         if side == "LONG" and not CONFIG.ALLOW_LONG:
@@ -52,10 +64,14 @@ class ExecutionAgent:
 
         # Risikomodul (Tagesverlust, Drawdown-Notbremse)
 
-        self.risk.update(
-            self.portfolio.equity({"LONG": price, "SHORT": price}),
-            datetime.now(timezone.utc).date()
-        )
+        now = now or datetime.now(timezone.utc)
+
+        equity = self.portfolio.equity({
+            "LONG": price,
+            "SHORT": price
+        })
+
+        self.risk.update(equity, now.date())
 
         allowed, reason = self.risk.allow_new_trade(
             len(self.portfolio.positions)
@@ -63,26 +79,6 @@ class ExecutionAgent:
 
         if not allowed:
             print(f"[EXECUTION] Trade blockiert: {reason}")
-            return False
-
-        # Calculate position size
-
-        equity = self.portfolio.equity({
-            "LONG": price,
-            "SHORT": price
-        })
-
-        notional_limit = (
-            equity * CONFIG.MAX_POSITION_PERCENT
-        )
-
-        notional = min(
-            notional_limit,
-            self.portfolio.available_cash()
-            / (1 + CONFIG.FEE_RATE)
-        )
-
-        if notional <= 0:
             return False
 
         # Simulated market execution
@@ -99,6 +95,48 @@ class ExecutionAgent:
                 price * (1 - CONFIG.SLIPPAGE_RATE)
             )
 
+        # Stop-Abstand aus dem ATR
+
+        stop_distance = CONFIG.ATR_STOP_MULTIPLIER * atr
+
+        if side == "LONG":
+
+            stop = entry_price - stop_distance
+
+            if stop <= 0:
+                return False
+
+        else:
+
+            stop = entry_price + stop_distance
+
+        # Positionsgröße: Verlust am Stop (inklusive Gebühren für
+        # Kauf und Verkauf) soll dem Risikobudget entsprechen.
+
+        risk_amount = equity * CONFIG.RISK_PER_TRADE_PERCENT
+
+        loss_per_unit = (
+            stop_distance
+            + entry_price * 2 * CONFIG.FEE_RATE
+        )
+
+        quantity = risk_amount / loss_per_unit
+
+        notional = quantity * entry_price
+
+        notional_limit = equity * CONFIG.MAX_POSITION_PERCENT
+
+        cash_limit = (
+            self.portfolio.available_cash()
+            / (1 + CONFIG.FEE_RATE)
+        )
+
+        notional = min(notional, notional_limit, cash_limit)
+
+        if notional < CONFIG.MIN_ORDER_EUR:
+            print("[EXECUTION] Order zu klein.")
+            return False
+
         quantity = notional / entry_price
 
         actual_notional = quantity * entry_price
@@ -107,40 +145,17 @@ class ExecutionAgent:
             actual_notional * CONFIG.FEE_RATE
         )
 
-        # Initial stop risk budget
-
-        risk_amount = (
-            actual_notional
-            * CONFIG.TRAILING_RISK_PERCENT
-        )
-
-        stop_distance = (
-            risk_amount / quantity
-        )
-
-        if side == "LONG":
-
-            stop = entry_price - stop_distance
-
-        else:
-
-            stop = entry_price + stop_distance
-
         # Reserve capital
 
-        if side == "LONG":
+        required_cash = (
+            actual_notional + entry_fee
+        )
 
-            required_cash = (
-                actual_notional + entry_fee
-            )
+        if side == "LONG":
 
             collateral = 0.0
 
         else:
-
-            required_cash = (
-                actual_notional + entry_fee
-            )
 
             collateral = actual_notional
 
@@ -174,7 +189,7 @@ class ExecutionAgent:
 
             lowest=entry_price,
 
-            opened_at=datetime.now()
+            opened_at=now
 
         )
 

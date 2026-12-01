@@ -23,6 +23,8 @@ jobs:
         run: python run_research.py
       - name: Bot-Forschung (Anteil f, Notbremse)
         run: python run_bot_research.py
+      - name: Stresstests
+        run: python run_stress.py
       - name: Trockenlauf Paper-Trading mit Live-Daten (nur Test, kein Zustand)
         run: |
           mkdir -p /tmp/paper_dry

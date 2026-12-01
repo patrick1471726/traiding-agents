@@ -160,6 +160,9 @@ def main():
     if CONFIG.USE_LLM_AGENTS and os.environ.get("ANTHROPIC_API_KEY"):
         from agents.llm_agents import ClaudeRiskAgent
         llm = ClaudeRiskAgent(model=CONFIG.CLAUDE_MODEL, enabled=True)
+    elif CONFIG.USE_LLM_AGENTS:
+        print("Hinweis: Claude-Agent an, aber kein ANTHROPIC_API_KEY gesetzt: "
+              "läuft ohne (Faktor 1.0)")
     today = dt.datetime.now(dt.timezone.utc).date()
     result = run_once(candles, today, paper_dir, llm)
     print(json.dumps(result, indent=1, default=str))

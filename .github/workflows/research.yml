@@ -27,6 +27,8 @@ jobs:
         run: python run_short_research.py
       - name: Kaufschritt-Forschung
         run: python run_step_research.py
+      - name: Bremsen-Agenten-Forschung
+        run: python run_agents_research.py
       - name: Stresstests
         run: python run_stress.py
       - name: Trockenlauf Paper-Trading mit Live-Daten (nur Test, kein Zustand)

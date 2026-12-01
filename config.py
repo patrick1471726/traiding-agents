@@ -48,7 +48,7 @@ class TradingConfig:
     # Zielschwankung für die Volatilitäts-Skalierung (jährlich)
     BOT_TARGET_VOL: float = 0.5
     # Notbremse: Verlust vom Höchststand, danach alles verkaufen und sperren
-    BOT_MAX_DRAWDOWN: float = 0.10
+    BOT_MAX_DRAWDOWN: float = 0.30
     # Erst handeln, wenn sich der Zielanteil um mindestens so viel ändert
     BOT_REBALANCE_BAND: float = 0.05
     # Höchstgröße einer einzelnen Kauforder als Anteil des Kontos (None = aus)
@@ -64,7 +64,9 @@ class TradingConfig:
     BOT_FETCH_DAYS: int = 6000
 
     # Claude-Agents (nur als Bremse, standardmäßig aus)
-    USE_LLM_AGENTS: bool = False
+    # Aktive Bremsen-Agenten: Auswahl aus 'shock', 'volspike', 'drawdown'
+    BOT_BRAKES: tuple = ("shock",)
+    USE_LLM_AGENTS: bool = True
     CLAUDE_MODEL: str = "claude-sonnet-5-5"
 
 

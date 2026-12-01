@@ -43,11 +43,11 @@ class TradingConfig:
 
     # ---- Tages-Bot (Trend-Ensemble) ----
     # Höchstanteil des Kontos, der in Bitcoin stecken darf
-    BOT_MAX_EXPOSURE: float = 0.25
+    BOT_MAX_EXPOSURE: float = 0.50
     # Zielschwankung für die Volatilitäts-Skalierung (jährlich)
     BOT_TARGET_VOL: float = 0.5
     # Notbremse: Verlust vom Höchststand, danach alles verkaufen und sperren
-    BOT_MAX_DRAWDOWN: float = 0.20
+    BOT_MAX_DRAWDOWN: float = 0.30
     # Erst handeln, wenn sich der Zielanteil um mindestens so viel ändert
     BOT_REBALANCE_BAND: float = 0.05
     # Kursdaten dürfen höchstens so viele Tage alt sein

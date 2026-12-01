@@ -10,6 +10,7 @@ from agents.llm_agents import (ClaudeRiskAgent, build_prompt, parse_opinion)
 from agents.risk_agent import RiskAgent
 from agents.trend_agent import MIN_HISTORY, TrendAgent
 from agents.volatility_agent import VolatilityAgent, realized_vol
+from config import CONFIG
 from core.bot import TradingBot, make_risk_agent
 from core.bot_backtest import desired_exposures, run_bot_backtest
 from core.paper_account import PaperAccount
@@ -219,7 +220,7 @@ def test_bot_step_buys_in_uptrend_and_respects_cap():
     out = TradingBot().step(df, float(df["close"].iloc[-1]),
                             df.index[-1].date() + dt.timedelta(days=1), acct)
     assert out["trade"] is not None
-    assert acct.exposure(float(df["close"].iloc[-1])) <= 0.2505   # Kosten senken das Eigenkapital minimal
+    assert acct.exposure(float(df["close"].iloc[-1])) <= CONFIG.BOT_MAX_EXPOSURE * 1.003   # Kosten senken das Eigenkapital minimal
 
 
 def test_backtest_no_lookahead_decision_uses_past_only():

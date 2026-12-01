@@ -32,7 +32,7 @@ class RiskAgent:
 
     def __init__(self, max_exposure, max_drawdown, max_daily_loss,
                  rebalance_band, min_order_eur, max_data_age_days=2,
-                 max_buy_step=None):
+                 max_buy_step=None, max_sell_step=None):
         for label, v in (("max_exposure", max_exposure),
                          ("max_drawdown", max_drawdown),
                          ("max_daily_loss", max_daily_loss),
@@ -47,6 +47,11 @@ class RiskAgent:
                 isinstance(max_buy_step, (int, float))
                 and 0 < max_buy_step <= 1):
             raise ValueError("max_buy_step muss zwischen 0 und 1 liegen")
+        if max_sell_step is not None and not (
+                isinstance(max_sell_step, (int, float))
+                and 0 < max_sell_step <= 1):
+            raise ValueError("max_sell_step muss zwischen 0 und 1 liegen")
+        self.max_sell_step = max_sell_step
         self.max_buy_step = max_buy_step
         self.max_exposure = max_exposure
         self.max_drawdown = max_drawdown
@@ -130,6 +135,12 @@ class RiskAgent:
                     and target - current_exposure > self.max_buy_step):
                 target = current_exposure + self.max_buy_step
                 reasons.append(f"Kauf auf {self.max_buy_step:.0%} des Kontos begrenzt")
+
+            # 4c. Verkaufsschritt begrenzen (die Notbremse verkauft immer alles)
+            if (self.max_sell_step is not None
+                    and current_exposure - target > self.max_sell_step):
+                target = current_exposure - self.max_sell_step
+                reasons.append(f"Verkauf auf {self.max_sell_step:.0%} des Kontos begrenzt")
 
             # 5. Tagesverlust: keine Käufe
             if previous_equity and previous_equity > 0:

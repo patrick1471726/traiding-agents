@@ -20,6 +20,7 @@ def make_risk_agent(cfg=CONFIG, **overrides):
         min_order_eur=cfg.MIN_ORDER_EUR,
         max_data_age_days=cfg.BOT_MAX_DATA_AGE_DAYS,
         max_buy_step=cfg.BOT_MAX_BUY_STEP,
+        max_sell_step=cfg.BOT_MAX_SELL_STEP,
     )
     params.update(overrides)
     return RiskAgent(**params)
@@ -32,11 +33,11 @@ class TradingBot:
         self.trend = trend or TrendAgent()
         self.volatility = volatility or VolatilityAgent(cfg.BOT_TARGET_VOL)
         self.risk = risk or make_risk_agent(cfg)
-        self.window = window or cfg.BOT_WINDOW
+        self.window = window if window is not None else cfg.BOT_WINDOW
 
     def desired(self, closed):
         """Gewünschte Quote (0..1) aus den abgeschlossenen Tageskerzen."""
-        window = closed.iloc[-self.window:]
+        window = closed if self.window is None else closed.iloc[-self.window:]
         trend = self.trend.decide(window)
         scale = self.volatility.scale(window)
         return {"exposure": trend["exposure"] * scale,

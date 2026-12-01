@@ -24,6 +24,13 @@ def desired_exposures(df, bot=None, start=MIN_HISTORY):
     """Gewünschte Quote je Tag (NaN, solange zu wenig Daten vorliegen)."""
     bot = bot or TradingBot()
     values = np.full(len(df), np.nan)
+    if bot.window is None:
+        # Alle Daten bis gestern: die Indikatoren sind rein rückwärtsgerichtet,
+        # daher reicht eine Berechnung über die ganze Reihe (Wert von Tag i-1).
+        series = (bot.trend.exposure_series(df)
+                  * bot.volatility.scale_series(df)).to_numpy()
+        values[start:] = series[start - 1:len(df) - 1]
+        return pd.Series(values, index=df.index)
     for i in range(start, len(df)):
         values[i] = bot.desired(df.iloc[max(0, i - bot.window):i])["exposure"]
     return pd.Series(values, index=df.index)

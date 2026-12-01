@@ -22,7 +22,8 @@ JOURNAL_FIELDS = ["date", "price", "equity", "exposure_before",
 
 
 MAX_OPEN_JUMP = 0.25      # Eröffnung heute vs. Schluss gestern
-MAX_MISSING_DAYS = 2      # fehlende Tageskerzen im Fenster
+MAX_MISSING_DAYS = 2      # fehlende Tageskerzen in den letzten CHECK_DAYS Tagen
+CHECK_DAYS = 400
 
 
 def sanity_problem(closed, price, today):
@@ -30,9 +31,10 @@ def sanity_problem(closed, price, today):
     (dann wird nicht gehandelt), sonst None."""
     if closed.index[-1].date() != today - dt.timedelta(days=1):
         return "gestrige Kerze fehlt"
-    span = (closed.index[-1] - closed.index[0]).days + 1
-    if span - len(closed) > MAX_MISSING_DAYS:
-        return f"{span - len(closed)} Tageskerzen fehlen im Fenster"
+    recent = closed.iloc[-CHECK_DAYS:]
+    span = (recent.index[-1] - recent.index[0]).days + 1
+    if span - len(recent) > MAX_MISSING_DAYS:
+        return f"{span - len(recent)} Tageskerzen fehlen im Fenster"
     last = float(closed["close"].iloc[-1])
     if not (price > 0) or abs(price / last - 1) > MAX_OPEN_JUMP:
         return f"Kurssprung {price / last - 1:+.0%} zum Vortag"
@@ -152,7 +154,7 @@ def main():
     from core.data import fetch_candles
     paper_dir = os.environ.get("PAPER_DIR", "paper")
     os.makedirs(paper_dir, exist_ok=True)
-    candles = fetch_candles(CONFIG.MARKET, "1d", CONFIG.BOT_WINDOW + 1,
+    candles = fetch_candles(CONFIG.MARKET, "1d", CONFIG.BOT_FETCH_DAYS,
                             include_open=True)
     llm = None
     if CONFIG.USE_LLM_AGENTS and os.environ.get("ANTHROPIC_API_KEY"):

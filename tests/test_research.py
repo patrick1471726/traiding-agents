@@ -4,8 +4,10 @@ import pytest
 
 from core import data_history
 from core.data_history import clean_candles, fetch_history_daily, parse_bitstamp
-from core.research import (COST_PER_SIDE, donchian, format_report, metrics,
-                           run_grid, simulate, sma_trend, to_position)
+from core.research import (COST_PER_SIDE, bollinger_revert, donchian,
+                           format_report, metrics, momentum,
+                           random_timing_test, run_grid, simulate, sma_trend,
+                           to_position)
 
 DAY = 86_400
 
@@ -35,6 +37,8 @@ def test_positions_have_no_lookahead():
 @pytest.mark.parametrize("make_signal", [
     lambda d: sma_trend(d, 50),
     lambda d: donchian(d, 20, 10),
+    lambda d: momentum(d, 30),
+    lambda d: bollinger_revert(d, 20, 2.0),
 ])
 def test_position_today_does_not_depend_on_todays_prices(make_signal):
     """Das Signal vom Schluss des Tages t darf erst ab Tag t+1 wirken."""
@@ -123,10 +127,11 @@ def test_metrics_too_short_is_none():
 def test_grid_and_report_run_end_to_end():
     df = daily(5000, drift=0.0008, vol=0.035, start="2012-06-01")
     rows = run_grid(df)
-    assert len(rows) == 2 * (4 + 3 + 3)
+    assert len(rows) == 2 * (4 + 3 + 3 + 3 + 2)
     text = format_report(df, rows)
     assert "Kaufen und Halten" in text and "Prüfzeitraum" in text
     assert "2012-2016" in text
+    assert "Zufallstest" in text
 
 
 # ---------- Datenmodul (Bitstamp) ----------
@@ -227,3 +232,35 @@ def test_clean_drops_nonpositive_prices():
     rows[5]["open"] = "0"
     df, n = clean_candles(parse_bitstamp(rows))
     assert len(df) == 499
+
+
+# ---------- Zufallstest ----------
+
+def test_random_timing_detects_perfect_foresight():
+    df = daily(1500, seed=2, drift=0.0)
+    day = (df["open"].shift(-1) / df["open"] - 1.0)
+    cheat = (day > 0).astype(float)            # kennt die Zukunft
+    _, p = random_timing_test(df, cheat, ("2012-01-01", "2100-01-01"), n=200)
+    assert p < 0.02
+
+
+def test_random_timing_not_fooled_by_noise():
+    pvals = []
+    for seed in (1, 2, 3):
+        df = daily(1500, seed=seed, drift=0.0)
+        pos = to_position(df, sma_trend(df, 50))
+        pvals.append(random_timing_test(
+            df, pos, ("2012-01-01", "2100-01-01"), n=200)[1])
+    assert max(pvals) > 0.1
+
+
+def test_bollinger_state_machine():
+    idx = pd.date_range("2020-01-01", periods=30, freq="D", tz="UTC")
+    close = [100.0] * 20 + [100, 100, 80, 85, 95, 105, 106, 107, 108, 109]
+    df = pd.DataFrame({"open": close, "high": [c + 1 for c in close],
+                       "low": [c - 1 for c in close], "close": close,
+                       "volume": 1.0}, index=idx)
+    st = bollinger_revert(df, 20, 2.0).tolist()
+    assert st[22] is True or st[22] == True          # Einstieg beim Einbruch
+    assert not any(st[:22])
+    assert st[-1] == False                           # später wieder draußen

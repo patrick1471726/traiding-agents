@@ -2,6 +2,11 @@ name: Forschung
 
 on:
   workflow_dispatch:
+  push:
+    branches: ['research/**']
+
+permissions:
+  contents: write
 
 jobs:
   research:
@@ -12,9 +17,25 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
       - name: Forschung ausführen
         run: python run_research.py
       - uses: actions/upload-artifact@v4
         with:
           name: forschung-ergebnisse
           path: results/
+      - name: Ergebnisse auf Branch "ergebnisse" ablegen
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/out && cp -r results/. /tmp/out/ 2>/dev/null || true
+          echo "commit=${GITHUB_SHA}" > /tmp/out/RUN_INFO.txt
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan ergebnisse-tmp
+          git rm -rf . > /dev/null 2>&1 || true
+          cp -r /tmp/out/. .
+          git add -A
+          git commit -m "Ergebnisse fuer ${GITHUB_SHA} [skip ci]"
+          git push --force origin HEAD:refs/heads/ergebnisse

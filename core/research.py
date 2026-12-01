@@ -55,6 +55,29 @@ def donchian(df, entry, exit_):
     return pd.Series(state, index=df.index)
 
 
+def momentum(df, n):
+    """Investiert, wenn der Kurs höher als vor n Tagen liegt."""
+    return df["close"].pct_change(n) > 0
+
+
+def bollinger_revert(df, n, k):
+    """Gegentrend: Einstieg unter dem unteren Band (Mittel - k*Std),
+    Ausstieg, sobald der Kurs wieder über dem Mittelwert liegt."""
+    mean = df["close"].rolling(n).mean()
+    lower = (mean - k * df["close"].rolling(n).std()).to_numpy()
+    mean_v = mean.to_numpy()
+    close = df["close"].to_numpy()
+    state = np.zeros(len(df), dtype=bool)
+    on = False
+    for i in range(len(df)):
+        if not on and close[i] < lower[i]:
+            on = True
+        elif on and close[i] > mean_v[i]:
+            on = False
+        state[i] = on
+    return pd.Series(state, index=df.index)
+
+
 # ---------- Positionsgröße ----------
 
 def to_position(df, state, sizing="full", target_vol=0.5):
@@ -119,7 +142,54 @@ def candidate_grid():
         for e, x in ((20, 10), (50, 25), (100, 50)):
             grid.append((f"Donchian({e}/{x})", sizing,
                          lambda d, e=e, x=x: donchian(d, e, x)))
+        for n in (30, 90, 180):
+            grid.append((f"Momentum({n})", sizing,
+                         lambda d, n=n: momentum(d, n)))
+        for n, k in ((20, 2.0), (50, 2.0)):
+            grid.append((f"Bollinger({n},{k:g})", sizing,
+                         lambda d, n=n, k=k: bollinger_revert(d, n, k)))
     return grid
+
+
+def find_candidate(name, sizing):
+    for n, sz, fn in candidate_grid():
+        if n == name and sz == sizing:
+            return fn
+    raise KeyError((name, sizing))
+
+
+def random_timing_test(df, pos, period, n=500, seed=0, cost=COST_PER_SIDE):
+    """Wie oft schlägt eine zeitlich verschobene Kopie derselben Positionen
+    (gleiche Haltedauer und Handelshäufigkeit) die echte Strategie?
+    Gibt (Sharpe der Strategie, p-Wert) zurück. Kleiner p-Wert = weniger
+    wahrscheinlich nur Zufall."""
+    day_return = (df["open"].shift(-1) / df["open"] - 1.0).iloc[:-1]
+    r = day_return.to_numpy()
+    p = pos.iloc[:-1].to_numpy()
+    mask = ((day_return.index >= pd.Timestamp(period[0], tz="UTC")) &
+            (day_return.index <= pd.Timestamp(period[1], tz="UTC")))
+
+    def sharpe(position):
+        turnover = np.abs(np.diff(position, prepend=position[0]))
+        x = (position * r - turnover * cost)[mask]
+        sd = x.std()
+        return x.mean() / sd if sd > 0 else 0.0
+
+    actual = sharpe(p)
+    rng = np.random.default_rng(seed)
+    size = len(p)
+    hits = sum(
+        sharpe(np.roll(p, int(rng.integers(30, size - 30)))) >= actual
+        for _ in range(n)
+    )
+    return actual * math.sqrt(365), (hits + 1) / (n + 1)
+
+
+def yearly_returns(returns):
+    out = {}
+    for year, group in returns.dropna().groupby(returns.dropna().index.year):
+        out[int(year)] = float((1 + group).prod() - 1)
+    return out
 
 
 def run_grid(df):
@@ -147,6 +217,14 @@ def buy_and_hold(df):
     return out
 
 
+def ranked_by_train(rows):
+    ranked = [r for r in rows if r["train"]]
+    ranked.sort(key=lambda r: -(r["train"]["calmar"]
+                                if r["train"]["calmar"] == r["train"]["calmar"]
+                                else -9))
+    return ranked
+
+
 # ---------- Bericht ----------
 
 def _fmt(m):
@@ -170,10 +248,7 @@ def format_report(df, rows, repaired=0):
     for label in list(ERAS) + ["train", "holdout", "all"]:
         out.append(f"{label:>11}: {_fmt(bh[label])}")
 
-    ranked = [r for r in rows if r["train"]]
-    ranked.sort(key=lambda r: -(r["train"]["calmar"]
-                                if r["train"]["calmar"] == r["train"]["calmar"]
-                                else -9))
+    ranked = ranked_by_train(rows)
 
     out.append("\n--- Beste 8 nach TRAININGSZEITRAUM (2012-2020) ---")
     out.append("Prüfzeitraum 2021-heute wurde NICHT zur Auswahl benutzt.")
@@ -182,6 +257,25 @@ def format_report(df, rows, repaired=0):
         out.append(f"    Training : {_fmt(r['train'])}")
         out.append(f"    Prüfung  : {_fmt(r['holdout'])}   "
                    f"Trades {r['holdout'].get('trades', 0) if r['holdout'] else 0}")
+
+    out.append("\n--- Zufallstest für die 3 besten (Prüfzeitraum) ---")
+    out.append("p-Wert = Anteil zeitlich verschobener Kopien, die gleich gut "
+               "oder besser sind (klein = unwahrscheinlich Zufall).")
+    out.append(f"Getestete Kandidaten insgesamt: {len(rows)} "
+               "(bei vielen Tests sind einzelne kleine p-Werte erwartbar)")
+    for r in ranked[:3]:
+        fn = find_candidate(r["strategy"], r["sizing"])
+        pos = to_position(df, fn(df), r["sizing"])
+        sharpe, pval = random_timing_test(df, pos, HOLDOUT)
+        strat, day, _ = simulate(df, pos)
+        yearly = yearly_returns(slice_period(strat, HOLDOUT))
+        hold = yearly_returns(slice_period(day, HOLDOUT))
+        out.append(f"{r['strategy']} {r['sizing']}: Sharpe {sharpe:5.2f}, "
+                   f"p = {pval:.3f}")
+        out.append("    Jahre Strategie : " + ", ".join(
+            f"{y}: {v * 100:+.0f}%" for y, v in yearly.items()))
+        out.append("    Jahre Halten    : " + ", ".join(
+            f"{y}: {v * 100:+.0f}%" for y, v in hold.items()))
 
     cal = [r["holdout"]["calmar"] for r in rows
            if r["holdout"] and r["holdout"]["calmar"] == r["holdout"]["calmar"]]

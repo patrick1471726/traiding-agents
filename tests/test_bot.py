@@ -477,3 +477,45 @@ def test_buy_step_validation_and_default_off():
     with pytest.raises(ValueError):
         risk(max_buy_step=1.5)
     assert risk().max_buy_step is None
+
+
+# ---------- Alle Daten als Fenster, Verkaufsschritt ----------
+
+def test_expanding_window_fast_path_equals_stepwise():
+    df = uptrend(330)
+    bot = TradingBot(window=None)
+    fast = desired_exposures(df, bot)
+    for i in (MIN_HISTORY, 280, 329):
+        slow = bot.desired(df.iloc[:i])["exposure"]
+        assert fast.iloc[i] == pytest.approx(slow)
+    assert fast.iloc[:MIN_HISTORY].isna().all()
+
+
+def test_window_none_uses_all_candles():
+    df = uptrend(500)
+    assert TradingBot(window=None).desired(df)["exposure"] == \
+        TradingBot(window=500).desired(df)["exposure"]
+
+
+def test_sell_step_limits_normal_sells_not_kill_switch():
+    r = risk(max_sell_step=0.05, max_exposure=0.5, max_drawdown=0.1)
+    d = r.review(0.0, 300, 0.3, D(2024, 1, 2), D(2024, 1, 1))
+    assert d.trade and d.target == pytest.approx(0.25)
+    r.review(1.0, 300, 0.3, D(2024, 1, 3), D(2024, 1, 2))
+    d = r.review(1.0, 250, 0.3, D(2024, 1, 4), D(2024, 1, 3))   # Notbremse
+    assert d.kill_switch and d.target == 0.0 and d.trade
+
+
+def test_sell_step_validation():
+    with pytest.raises(ValueError):
+        risk(max_sell_step=0)
+    assert risk().max_sell_step is None
+
+
+def test_paper_gap_check_only_recent(tmp_path):
+    import run_paper
+    df = uptrend(700)
+    df = df.drop(df.index[20:40])            # alte Lücke weit hinten
+    df, today = _day_after(df)
+    assert run_paper.sanity_problem(df.iloc[:-1], float(df["open"].iloc[-1]),
+                                    today) is None

@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Optional
 
 
 @dataclass(frozen=True)
@@ -47,15 +48,20 @@ class TradingConfig:
     # Zielschwankung für die Volatilitäts-Skalierung (jährlich)
     BOT_TARGET_VOL: float = 0.5
     # Notbremse: Verlust vom Höchststand, danach alles verkaufen und sperren
-    BOT_MAX_DRAWDOWN: float = 0.30
+    BOT_MAX_DRAWDOWN: float = 0.10
     # Erst handeln, wenn sich der Zielanteil um mindestens so viel ändert
     BOT_REBALANCE_BAND: float = 0.05
     # Höchstgröße einer einzelnen Kauforder als Anteil des Kontos (None = aus)
     BOT_MAX_BUY_STEP: float = 0.05
+    # Höchstgröße einer normalen Verkaufsorder (die Notbremse verkauft immer alles)
+    BOT_MAX_SELL_STEP: float = 0.05
     # Kursdaten dürfen höchstens so viele Tage alt sein
     BOT_MAX_DATA_AGE_DAYS: int = 2
     # Anzahl abgeschlossener Tageskerzen, die der Bot betrachtet
-    BOT_WINDOW: int = 400
+    # Wie viele abgeschlossene Tageskerzen der Bot einbezieht (None = alle verfügbaren)
+    BOT_WINDOW: Optional[int] = None
+    # So viele Tageskerzen höchstens vom Markt holen (alle Bitvavo-Daten)
+    BOT_FETCH_DAYS: int = 6000
 
     # Claude-Agents (nur als Bremse, standardmäßig aus)
     USE_LLM_AGENTS: bool = False

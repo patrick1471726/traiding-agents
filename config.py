@@ -41,5 +41,23 @@ class TradingConfig:
     PAPER_TRADING: bool = True
     LIVE_TRADING: bool = False
 
+    # ---- Tages-Bot (Trend-Ensemble) ----
+    # Höchstanteil des Kontos, der in Bitcoin stecken darf
+    BOT_MAX_EXPOSURE: float = 0.25
+    # Zielschwankung für die Volatilitäts-Skalierung (jährlich)
+    BOT_TARGET_VOL: float = 0.5
+    # Notbremse: Verlust vom Höchststand, danach alles verkaufen und sperren
+    BOT_MAX_DRAWDOWN: float = 0.25
+    # Erst handeln, wenn sich der Zielanteil um mindestens so viel ändert
+    BOT_REBALANCE_BAND: float = 0.05
+    # Kursdaten dürfen höchstens so viele Tage alt sein
+    BOT_MAX_DATA_AGE_DAYS: int = 2
+    # Anzahl abgeschlossener Tageskerzen, die der Bot betrachtet
+    BOT_WINDOW: int = 400
+
+    # Claude-Agents (nur als Bremse, standardmäßig aus)
+    USE_LLM_AGENTS: bool = False
+    CLAUDE_MODEL: str = "claude-sonnet-5-5"
+
 
 CONFIG = TradingConfig()

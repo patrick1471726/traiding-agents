@@ -84,8 +84,11 @@ def _get_json(session, url, params, retries=3):
 
 
 def fetch_candles(market="BTC-EUR", interval="1h", total=1000,
-                  session=None, now_ms=None, pause=0.15, max_pages=500):
-    """Holt die letzten `total` ABGESCHLOSSENEN Kerzen (älteste zuerst)."""
+                  session=None, now_ms=None, pause=0.15, max_pages=500,
+                  include_open=False):
+    """Holt die letzten `total` ABGESCHLOSSENEN Kerzen (älteste zuerst).
+    Mit include_open=True bleibt die laufende Kerze als letzte Zeile erhalten
+    (ihr Eröffnungskurs ist bekannt, die übrigen Werte noch nicht endgültig)."""
     if interval not in INTERVAL_MS:
         raise ValueError(f"Unbekanntes Intervall: {interval}")
     if session is None:
@@ -94,7 +97,7 @@ def fetch_candles(market="BTC-EUR", interval="1h", total=1000,
     now_ms = int(time.time() * 1000) if now_ms is None else now_ms
     step = INTERVAL_MS[interval]
 
-    target = total + 1            # +1, weil die laufende Kerze verworfen wird
+    target = total + 1            # +1 als Reserve für die laufende Kerze
     rows = {}
     end = None
     for _ in range(max_pages):
@@ -126,7 +129,8 @@ def fetch_candles(market="BTC-EUR", interval="1h", total=1000,
     ts_ms = (df.index - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta(
         milliseconds=1
     )
-    df = df[ts_ms + step <= now_ms]
+    if not include_open:
+        df = df[ts_ms + step <= now_ms]
     df = df.iloc[-total:]
     validate_candles(df, interval)
     return df

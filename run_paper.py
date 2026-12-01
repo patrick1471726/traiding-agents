@@ -1,0 +1,115 @@
+"""
+Täglicher Paper-Trading-Lauf (kein echtes Geld, keine Börsenorders).
+Start: python run_paper.py     (Ordner per Umgebungsvariable PAPER_DIR)
+"""
+
+import csv
+import datetime as dt
+import json
+import os
+import sys
+
+from config import CONFIG
+from core.bot import TradingBot
+from core.paper_account import PaperAccount
+from core.state import VERSION, load_state, save_state
+
+JOURNAL_FIELDS = ["date", "price", "equity", "exposure_before",
+                  "exposure_after", "desired", "vol_scale", "action",
+                  "reasons", "kill_switch", "llm_multiplier"]
+
+
+def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
+    """candles: Tageskerzen, letzte Zeile = heutige (laufende) Kerze.
+    Gibt ein dict mit dem Ergebnis zurück."""
+    if cfg.LIVE_TRADING or not cfg.PAPER_TRADING:
+        raise RuntimeError("Dieses Skript ist nur für Paper Trading erlaubt")
+    if candles.index[-1].date() != today:
+        return {"status": "keine heutige Kerze", "traded": False}
+    closed, price = candles.iloc[:-1], float(candles["open"].iloc[-1])
+
+    path = os.path.join(paper_dir, "state.json")
+    state = load_state(path)
+    bot = TradingBot(cfg=cfg)
+    account = PaperAccount(cfg.START_CAPITAL, fee=cfg.FEE_RATE,
+                           slippage=cfg.SLIPPAGE_RATE)
+    if state:
+        if state.get("last_run") == str(today):
+            return {"status": "heute schon gelaufen", "traded": False}
+        account.load_dict(state["account"])
+        bot.risk.load_dict(state["risk"])
+
+    if len(closed) < 250:
+        return {"status": "zu wenig Daten", "traded": False}
+
+    desired = bot.desired(closed)
+    multiplier = 1.0
+    if llm_agent is not None:
+        multiplier = llm_agent.multiplier({
+            "trend_exposure": desired["trend"]["exposure"],
+            "vol_scale": desired["vol_scale"],
+            "ret_7d": float(closed["close"].iloc[-1] / closed["close"].iloc[-8] - 1),
+            "ret_30d": float(closed["close"].iloc[-1] / closed["close"].iloc[-31] - 1)})
+    out = bot.act(desired["exposure"], price, today, closed.index[-1].date(),
+                  account, multiplier, now=str(today))
+    d = out["decision"]
+    after = account.exposure(price)
+
+    new_state = {"version": VERSION, "last_run": str(today),
+                 "account": account.to_dict(), "risk": bot.risk.to_dict()}
+    save_state(path, new_state)
+
+    row = {"date": str(today), "price": f"{price:.2f}",
+           "equity": f"{account.equity(price):.2f}",
+           "exposure_before": f"{out['exposure_before']:.4f}",
+           "exposure_after": f"{after:.4f}",
+           "desired": f"{desired['exposure']:.4f}",
+           "vol_scale": f"{desired['vol_scale']:.4f}",
+           "action": out["trade"]["side"] if out["trade"] else "HOLD",
+           "reasons": "; ".join(d.reasons),
+           "kill_switch": d.kill_switch, "llm_multiplier": multiplier}
+    jpath = os.path.join(paper_dir, "journal.csv")
+    new_file = not os.path.exists(jpath)
+    with open(jpath, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=JOURNAL_FIELDS)
+        if new_file:
+            w.writeheader()
+        w.writerow(row)
+    with open(os.path.join(paper_dir, "REPORT.md"), "w", encoding="utf-8") as f:
+        f.write(report(row, account, cfg))
+    return {"status": "ok", "traded": out["trade"] is not None, "row": row}
+
+
+def report(row, account, cfg):
+    start = cfg.START_CAPITAL
+    eq = float(row["equity"])
+    return (f"# Paper-Trading Stand {row['date']}\n\n"
+            f"- Eigenkapital: {eq:.2f} EUR (Start {start:.0f} EUR, "
+            f"{(eq / start - 1) * 100:+.2f} %)\n"
+            f"- Bitcoin-Anteil: {row['exposure_after']} "
+            f"(Wunsch Trend x Vola: {row['desired']})\n"
+            f"- Aktion heute: {row['action']} ({row['reasons']})\n"
+            f"- Notbremse: {row['kill_switch']}\n"
+            f"- Gebühren bisher: {account.fees_paid:.2f} EUR, "
+            f"Trades: {account.trade_count}\n\n"
+            "Nur Simulation. Keine Anlageberatung.\n")
+
+
+def main():
+    from core.data import fetch_candles
+    paper_dir = os.environ.get("PAPER_DIR", "paper")
+    os.makedirs(paper_dir, exist_ok=True)
+    candles = fetch_candles(CONFIG.MARKET, "1d", CONFIG.BOT_WINDOW + 1,
+                            include_open=True)
+    llm = None
+    if CONFIG.USE_LLM_AGENTS and os.environ.get("ANTHROPIC_API_KEY"):
+        from agents.llm_agents import ClaudeRiskAgent
+        llm = ClaudeRiskAgent(model=CONFIG.CLAUDE_MODEL, enabled=True)
+    today = dt.datetime.now(dt.timezone.utc).date()
+    result = run_once(candles, today, paper_dir, llm)
+    print(json.dumps(result, indent=1, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

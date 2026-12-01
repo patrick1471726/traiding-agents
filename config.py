@@ -50,6 +50,8 @@ class TradingConfig:
     BOT_MAX_DRAWDOWN: float = 0.30
     # Erst handeln, wenn sich der Zielanteil um mindestens so viel ändert
     BOT_REBALANCE_BAND: float = 0.05
+    # Höchstgröße einer einzelnen Kauforder als Anteil des Kontos (None = aus)
+    BOT_MAX_BUY_STEP: float = 0.05
     # Kursdaten dürfen höchstens so viele Tage alt sein
     BOT_MAX_DATA_AGE_DAYS: int = 2
     # Anzahl abgeschlossener Tageskerzen, die der Bot betrachtet

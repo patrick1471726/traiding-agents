@@ -19,6 +19,7 @@ def make_risk_agent(cfg=CONFIG, **overrides):
         rebalance_band=cfg.BOT_REBALANCE_BAND,
         min_order_eur=cfg.MIN_ORDER_EUR,
         max_data_age_days=cfg.BOT_MAX_DATA_AGE_DAYS,
+        max_buy_step=cfg.BOT_MAX_BUY_STEP,
     )
     params.update(overrides)
     return RiskAgent(**params)

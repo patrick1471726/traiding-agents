@@ -25,6 +25,8 @@ jobs:
         run: python run_bot_research.py
       - name: Long/Short-Forschung
         run: python run_short_research.py
+      - name: Kaufschritt-Forschung
+        run: python run_step_research.py
       - name: Stresstests
         run: python run_stress.py
       - name: Trockenlauf Paper-Trading mit Live-Daten (nur Test, kein Zustand)

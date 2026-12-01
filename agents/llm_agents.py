@@ -89,7 +89,7 @@ class ClaudeRiskAgent:
             text = reply.content[0].text
         except Exception as exc:                   # Ausfall darf nie stören
             log.warning("Claude-Agent nicht erreichbar: %s", exc)
-            self.last = f"Fehler ({type(exc).__name__})"
+            self.last = f"Fehler ({type(exc).__name__}: {str(exc)[:160]})"
             return 1.0
         opinion = parse_opinion(text)
         if opinion is None:

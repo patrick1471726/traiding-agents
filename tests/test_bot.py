@@ -519,3 +519,19 @@ def test_paper_gap_check_only_recent(tmp_path):
     df, today = _day_after(df)
     assert run_paper.sanity_problem(df.iloc[:-1], float(df["open"].iloc[-1]),
                                     today) is None
+
+
+def test_paper_run_with_claude_brake_high_blocks_buy(tmp_path):
+    import run_paper
+    df = uptrend(420)
+    agent = ClaudeRiskAgent(FakeClient('{"risk": "high"}'), "m", True)
+    r = run_paper.run_once(df, df.index[-1].date(), str(tmp_path), agent)
+    assert not r["traded"] and float(r["row"]["llm_multiplier"]) == 0.0
+
+
+def test_paper_run_with_claude_failure_still_trades(tmp_path):
+    import run_paper
+    df = uptrend(420)
+    agent = ClaudeRiskAgent(FakeClient(exc=RuntimeError("offline")), "m", True)
+    r = run_paper.run_once(df, df.index[-1].date(), str(tmp_path), agent)
+    assert r["traded"] and float(r["row"]["llm_multiplier"]) == 1.0

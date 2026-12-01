@@ -387,3 +387,64 @@ def test_paper_run_writes_trades_csv(tmp_path):
     r2 = run_paper.run_once(df2, nxt, str(tmp_path))
     assert len(list(csv.DictReader(open(tmp_path / "trades.csv")))) == \
         1 + int(r2["traded"])
+
+
+# ---------- Härtung des Paper-Laufs ----------
+
+def _day_after(df, mult=1.0, gap_days=1):
+    nxt = df.index[-1].date() + dt.timedelta(days=gap_days)
+    return pd.concat([df, frame([float(df["close"].iloc[-1]) * mult],
+                                start=str(nxt))]), nxt
+
+
+def test_paper_skips_price_spike(tmp_path):
+    import run_paper
+    df, today = _day_after(uptrend(420), mult=1.6)
+    df.iloc[-1, df.columns.get_loc("open")] = float(df["close"].iloc[-2]) * 1.6
+    r = run_paper.run_once(df, today, str(tmp_path))
+    assert not r["traded"] and "Kurssprung" in r["status"]
+    assert not (tmp_path / "state.json").exists()
+    assert "Kurssprung" in (tmp_path / "WARNUNGEN.txt").read_text()
+
+
+def test_paper_skips_missing_yesterday(tmp_path):
+    import run_paper
+    df, today = _day_after(uptrend(420), gap_days=2)
+    r = run_paper.run_once(df, today, str(tmp_path))
+    assert not r["traded"] and "fehlt" in r["status"]
+
+
+def test_paper_skips_gappy_window(tmp_path):
+    import run_paper
+    df = uptrend(430)
+    df = df.drop(df.index[100:110])
+    df, today = _day_after(df)
+    r = run_paper.run_once(df, today, str(tmp_path))
+    assert not r["traded"] and "fehlen" in r["status"]
+
+
+def test_paper_state_written_last_so_crash_is_retryable(tmp_path, monkeypatch):
+    import run_paper
+    df = uptrend(420)
+    today = df.index[-1].date()
+
+    def boom(*a, **k):
+        raise OSError("Platte voll")
+    monkeypatch.setattr(run_paper, "save_state", boom)
+    with pytest.raises(OSError):
+        run_paper.run_once(df, today, str(tmp_path))
+    assert not (tmp_path / "state.json").exists()      # Lauf gilt als nicht erledigt
+    monkeypatch.undo()
+    r = run_paper.run_once(df, today, str(tmp_path))   # Wiederholung funktioniert
+    assert r["status"] == "ok"
+    # Journal und Trades ohne doppelte Zeilen trotz Wiederholung
+    assert (tmp_path / "journal.csv").read_text().count(str(today)) == 1
+    assert (tmp_path / "trades.csv").read_text().count(str(today)) == 1
+
+
+def test_paper_corrupt_state_stops_loudly(tmp_path):
+    import run_paper
+    (tmp_path / "state.json").write_text("{kaputt")
+    with pytest.raises(Exception):
+        run_paper.run_once(uptrend(420), uptrend(420).index[-1].date(),
+                           str(tmp_path))

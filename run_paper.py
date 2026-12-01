@@ -21,6 +21,38 @@ JOURNAL_FIELDS = ["date", "price", "equity", "exposure_before",
                   "reasons", "kill_switch", "llm_multiplier"]
 
 
+MAX_OPEN_JUMP = 0.25      # Eröffnung heute vs. Schluss gestern
+MAX_MISSING_DAYS = 2      # fehlende Tageskerzen im Fenster
+
+
+def sanity_problem(closed, price, today):
+    """Gibt einen Text zurück, wenn die Daten nicht vertrauenswürdig sind
+    (dann wird nicht gehandelt), sonst None."""
+    if closed.index[-1].date() != today - dt.timedelta(days=1):
+        return "gestrige Kerze fehlt"
+    span = (closed.index[-1] - closed.index[0]).days + 1
+    if span - len(closed) > MAX_MISSING_DAYS:
+        return f"{span - len(closed)} Tageskerzen fehlen im Fenster"
+    last = float(closed["close"].iloc[-1])
+    if not (price > 0) or abs(price / last - 1) > MAX_OPEN_JUMP:
+        return f"Kurssprung {price / last - 1:+.0%} zum Vortag"
+    return None
+
+
+def _log_skip(paper_dir, today, problem):
+    """Übersprungene Tage sichtbar machen (kein Handel, Zustand bleibt)."""
+    with open(os.path.join(paper_dir, "WARNUNGEN.txt"), "a", encoding="utf-8") as f:
+        f.write(f"{today}: {problem}\n")
+
+
+def _last_date(path):
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    return rows[-1][0] if len(rows) > 1 else None
+
+
 def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
     """candles: Tageskerzen, letzte Zeile = heutige (laufende) Kerze.
     Gibt ein dict mit dem Ergebnis zurück."""
@@ -43,6 +75,10 @@ def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
 
     if len(closed) < 250:
         return {"status": "zu wenig Daten", "traded": False}
+    problem = sanity_problem(closed, price, today)
+    if problem:
+        _log_skip(paper_dir, today, problem)
+        return {"status": f"keine Aktion: {problem}", "traded": False}
 
     desired = bot.desired(closed)
     multiplier = 1.0
@@ -57,10 +93,6 @@ def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
     d = out["decision"]
     after = account.exposure(price)
 
-    new_state = {"version": VERSION, "last_run": str(today),
-                 "account": account.to_dict(), "risk": bot.risk.to_dict()}
-    save_state(path, new_state)
-
     row = {"date": str(today), "price": f"{price:.2f}",
            "equity": f"{account.equity(price):.2f}",
            "exposure_before": f"{out['exposure_before']:.4f}",
@@ -72,12 +104,13 @@ def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
            "kill_switch": d.kill_switch, "llm_multiplier": multiplier}
     jpath = os.path.join(paper_dir, "journal.csv")
     new_file = not os.path.exists(jpath)
-    with open(jpath, "a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=JOURNAL_FIELDS)
-        if new_file:
-            w.writeheader()
-        w.writerow(row)
-    if out["trade"]:
+    if _last_date(jpath) != str(today):
+        with open(jpath, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=JOURNAL_FIELDS)
+            if new_file:
+                w.writeheader()
+            w.writerow(row)
+    if out["trade"] and _last_date(os.path.join(paper_dir, "trades.csv")) != str(today):
         t = out["trade"]
         tpath = os.path.join(paper_dir, "trades.csv")
         new_trades = not os.path.exists(tpath)
@@ -94,6 +127,9 @@ def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
                         "btc_after": f"{account.btc:.8f}"})
     with open(os.path.join(paper_dir, "REPORT.md"), "w", encoding="utf-8") as f:
         f.write(report(row, account, cfg))
+    # Zustand ZULETZT: erst wenn alles andere geschrieben ist, gilt der Lauf als erledigt
+    save_state(path, {"version": VERSION, "last_run": str(today),
+                      "account": account.to_dict(), "risk": bot.risk.to_dict()})
     return {"status": "ok", "traded": out["trade"] is not None, "row": row}
 
 

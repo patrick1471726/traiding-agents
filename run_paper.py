@@ -14,6 +14,8 @@ from core.bot import TradingBot
 from core.paper_account import PaperAccount
 from core.state import VERSION, load_state, save_state
 
+TRADE_FIELDS = ["date", "side", "qty_btc", "price", "value_eur", "fee_eur",
+                "cash_after", "btc_after"]
 JOURNAL_FIELDS = ["date", "price", "equity", "exposure_before",
                   "exposure_after", "desired", "vol_scale", "action",
                   "reasons", "kill_switch", "llm_multiplier"]
@@ -75,6 +77,21 @@ def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
         if new_file:
             w.writeheader()
         w.writerow(row)
+    if out["trade"]:
+        t = out["trade"]
+        tpath = os.path.join(paper_dir, "trades.csv")
+        new_trades = not os.path.exists(tpath)
+        with open(tpath, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=TRADE_FIELDS)
+            if new_trades:
+                w.writeheader()
+            w.writerow({"date": str(today), "side": t["side"],
+                        "qty_btc": f"{t['qty']:.8f}",
+                        "price": f"{t['price']:.2f}",
+                        "value_eur": f"{t['value']:.2f}",
+                        "fee_eur": f"{t['fee']:.2f}",
+                        "cash_after": f"{account.cash:.2f}",
+                        "btc_after": f"{account.btc:.8f}"})
     with open(os.path.join(paper_dir, "REPORT.md"), "w", encoding="utf-8") as f:
         f.write(report(row, account, cfg))
     return {"status": "ok", "traded": out["trade"] is not None, "row": row}

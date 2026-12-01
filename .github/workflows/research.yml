@@ -1,0 +1,49 @@
+name: Forschung
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/**']
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Forschung ausführen
+        run: python run_research.py
+      - name: Bot-Forschung (Anteil f, Notbremse)
+        run: python run_bot_research.py
+      - name: Trockenlauf Paper-Trading mit Live-Daten (nur Test, kein Zustand)
+        run: |
+          mkdir -p /tmp/paper_dry
+          PAPER_DIR=/tmp/paper_dry python run_paper.py | tee results/paper_dry.txt
+          cp /tmp/paper_dry/REPORT.md results/paper_dry_REPORT.md || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forschung-ergebnisse
+          path: results/
+      - name: Ergebnisse auf Branch "ergebnisse" ablegen
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/out && cp -r results/. /tmp/out/ 2>/dev/null || true
+          echo "commit=${GITHUB_SHA}" > /tmp/out/RUN_INFO.txt
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan ergebnisse-tmp
+          git rm -rf . > /dev/null 2>&1 || true
+          git clean -fdxq
+          cp -r /tmp/out/. .
+          git add -A
+          git commit -m "Ergebnisse fuer ${GITHUB_SHA} [skip ci]"
+          git push --force origin HEAD:refs/heads/ergebnisse

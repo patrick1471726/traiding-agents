@@ -1,0 +1,51 @@
+name: Paper-Trading
+
+# Täglicher Simulationslauf (kein echtes Geld). Zeitgesteuerte Läufe starten
+# GitHub-seitig nur vom Hauptzweig (main); von Hand geht es überall.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12 0 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Bisherigen Zustand holen
+        run: |
+          mkdir -p paper
+          if git ls-remote --exit-code --heads origin paper-state > /dev/null; then
+            git fetch origin paper-state
+            git --work-tree=paper checkout origin/paper-state -- .
+          fi
+      - name: Paper-Lauf
+        env:
+          PAPER_DIR: paper
+        run: python run_paper.py
+      - name: Zustand speichern (Branch paper-state)
+        run: |
+          set -e
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          cp -r paper /tmp/paper-out
+          git checkout --orphan paper-state-tmp
+          git rm -rf . > /dev/null 2>&1 || true
+          git clean -fdxq
+          cp -r /tmp/paper-out/. .
+          git add -A
+          git commit -m "Paper-Zustand $(date -u +%F) [skip ci]"
+          git push --force origin HEAD:refs/heads/paper-state

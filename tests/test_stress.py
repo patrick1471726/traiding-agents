@@ -1,0 +1,45 @@
+import numpy as np
+import pytest
+
+from core.stress import (block_bootstrap_paths, percentile_table,
+                         summarize_paths)
+
+
+def test_bootstrap_shape_and_determinism():
+    r = np.random.default_rng(1).normal(0, 0.01, 500)
+    a = block_bootstrap_paths(r, 50, 100, 10, seed=3)
+    b = block_bootstrap_paths(r, 50, 100, 10, seed=3)
+    assert a.shape == (50, 100) and np.array_equal(a, b)
+    assert set(np.round(a.ravel(), 12)) <= set(np.round(r, 12))
+
+
+def test_bootstrap_keeps_blocks():
+    r = np.arange(200, dtype=float)
+    p = block_bootstrap_paths(r, 5, 40, 10, seed=0)
+    assert np.all(np.diff(p[:, :10], axis=1) == 1)
+
+
+def test_bootstrap_rejects_short_input():
+    with pytest.raises(ValueError):
+        block_bootstrap_paths(np.ones(5), 3, 10, 10)
+
+
+def test_summarize_drawdown_exact():
+    paths = np.array([[0.1, -0.5, 0.0]])
+    s = summarize_paths(paths)
+    assert s["max_dd"][0] == pytest.approx(0.5)
+    assert s["final"][0] == pytest.approx(1.1 * 0.5)
+    assert not s["killed"][0]
+
+
+def test_summarize_kill_switch_freezes():
+    paths = np.array([[-0.3, 0.5, 0.5]])
+    s = summarize_paths(paths, kill_drawdown=0.25)
+    assert s["killed"][0] and s["final"][0] == pytest.approx(0.7)
+    s2 = summarize_paths(np.array([[0.01] * 3]), kill_drawdown=0.25)
+    assert not s2["killed"][0]
+
+
+def test_percentiles():
+    t = percentile_table(np.arange(101), (50, 95))
+    assert t[50] == 50 and t[95] == 95

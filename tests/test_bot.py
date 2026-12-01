@@ -448,3 +448,32 @@ def test_paper_corrupt_state_stops_loudly(tmp_path):
     with pytest.raises(Exception):
         run_paper.run_once(uptrend(420), uptrend(420).index[-1].date(),
                            str(tmp_path))
+
+
+# ---------- Kaufschritt-Grenze ----------
+
+def test_buy_step_caps_buys_only():
+    r = risk(max_buy_step=0.05, max_exposure=0.5)
+    d = r.review(1.0, 300, 0.0, D(2024, 1, 2), D(2024, 1, 1))
+    assert d.trade and d.target == pytest.approx(0.05)
+    d = r.review(1.0, 300, 0.05, D(2024, 1, 3), D(2024, 1, 2))
+    assert d.target == pytest.approx(0.10)
+    # Verkauf ist nie begrenzt
+    d = risk(max_buy_step=0.05, max_exposure=0.5).review(
+        0.0, 300, 0.5, D(2024, 1, 3), D(2024, 1, 2))
+    assert d.trade and d.target == 0.0
+
+
+def test_buy_step_kill_switch_sells_all_at_once():
+    r = risk(max_buy_step=0.05, max_exposure=0.5, max_drawdown=0.1)
+    r.review(1.0, 300, 0.5, D(2024, 1, 2), D(2024, 1, 1))
+    d = r.review(1.0, 250, 0.5, D(2024, 1, 3), D(2024, 1, 2))
+    assert d.kill_switch and d.target == 0.0 and d.trade
+
+
+def test_buy_step_validation_and_default_off():
+    with pytest.raises(ValueError):
+        risk(max_buy_step=0)
+    with pytest.raises(ValueError):
+        risk(max_buy_step=1.5)
+    assert risk().max_buy_step is None

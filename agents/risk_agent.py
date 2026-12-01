@@ -31,7 +31,8 @@ class RiskAgent:
     name = "Risk Agent"
 
     def __init__(self, max_exposure, max_drawdown, max_daily_loss,
-                 rebalance_band, min_order_eur, max_data_age_days=2):
+                 rebalance_band, min_order_eur, max_data_age_days=2,
+                 max_buy_step=None):
         for label, v in (("max_exposure", max_exposure),
                          ("max_drawdown", max_drawdown),
                          ("max_daily_loss", max_daily_loss),
@@ -42,6 +43,11 @@ class RiskAgent:
         if max_exposure > 1:
             raise ValueError("max_exposure darf höchstens 1 sein")
 
+        if max_buy_step is not None and not (
+                isinstance(max_buy_step, (int, float))
+                and 0 < max_buy_step <= 1):
+            raise ValueError("max_buy_step muss zwischen 0 und 1 liegen")
+        self.max_buy_step = max_buy_step
         self.max_exposure = max_exposure
         self.max_drawdown = max_drawdown
         self.max_daily_loss = max_daily_loss
@@ -119,6 +125,12 @@ class RiskAgent:
             if llm_multiplier < 1.0:
                 reasons.append(f"Claude-Bremse x{llm_multiplier:g}")
 
+            # 4b. Kaufschritt begrenzen (Verkäufe nie: Ausstieg muss schnell gehen)
+            if (self.max_buy_step is not None
+                    and target - current_exposure > self.max_buy_step):
+                target = current_exposure + self.max_buy_step
+                reasons.append(f"Kauf auf {self.max_buy_step:.0%} des Kontos begrenzt")
+
             # 5. Tagesverlust: keine Käufe
             if previous_equity and previous_equity > 0:
                 day_loss = (previous_equity - equity) / previous_equity
@@ -136,7 +148,7 @@ class RiskAgent:
             if not trade:
                 reasons.append("Restbetrag unter Mindestorder: nicht verkauft")
         else:
-            trade = (abs(delta) >= self.rebalance_band
+            trade = (abs(delta) >= self.rebalance_band - 1e-9
                      and order_value >= self.min_order_eur)
             if not trade:
                 reasons.append("Änderung zu klein: Position wird gehalten")

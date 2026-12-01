@@ -5,6 +5,7 @@ Dieselbe Klasse wird im Backtest und im Paper-Trading benutzt, damit beide
 nach denselben Regeln arbeiten.
 """
 
+from agents.brake_agents import combined_series, make_brakes
 from agents.risk_agent import RiskAgent
 from agents.trend_agent import TrendAgent
 from agents.volatility_agent import VolatilityAgent
@@ -29,19 +30,22 @@ def make_risk_agent(cfg=CONFIG, **overrides):
 class TradingBot:
 
     def __init__(self, trend=None, volatility=None, risk=None,
-                 window=None, cfg=CONFIG):
+                 window=None, cfg=CONFIG, brakes=None):
         self.trend = trend or TrendAgent()
         self.volatility = volatility or VolatilityAgent(cfg.BOT_TARGET_VOL)
         self.risk = risk or make_risk_agent(cfg)
         self.window = window if window is not None else cfg.BOT_WINDOW
+        self.brakes = (make_brakes(cfg.BOT_BRAKES) if brakes is None
+                       else brakes)
 
     def desired(self, closed):
         """Gewünschte Quote (0..1) aus den abgeschlossenen Tageskerzen."""
         window = closed if self.window is None else closed.iloc[-self.window:]
         trend = self.trend.decide(window)
         scale = self.volatility.scale(window)
-        return {"exposure": trend["exposure"] * scale,
-                "trend": trend, "vol_scale": scale}
+        brake = float(combined_series(self.brakes, window).iloc[-1])
+        return {"exposure": trend["exposure"] * scale * brake,
+                "trend": trend, "vol_scale": scale, "brake": brake}
 
     def act(self, desired, price, today, data_date, account,
             llm_multiplier=1.0, now=None):

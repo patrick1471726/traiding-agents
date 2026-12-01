@@ -64,6 +64,8 @@ class TradingConfig:
     BOT_FETCH_DAYS: int = 6000
 
     # Claude-Agents (nur als Bremse, standardmäßig aus)
+    # Aktive Bremsen-Agenten: Auswahl aus 'shock', 'volspike', 'drawdown'
+    BOT_BRAKES: tuple = ()
     USE_LLM_AGENTS: bool = False
     CLAUDE_MODEL: str = "claude-sonnet-5-5"
 

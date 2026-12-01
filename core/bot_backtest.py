@@ -27,8 +27,10 @@ def desired_exposures(df, bot=None, start=MIN_HISTORY):
     if bot.window is None:
         # Alle Daten bis gestern: die Indikatoren sind rein rückwärtsgerichtet,
         # daher reicht eine Berechnung über die ganze Reihe (Wert von Tag i-1).
+        from agents.brake_agents import combined_series
         series = (bot.trend.exposure_series(df)
-                  * bot.volatility.scale_series(df)).to_numpy()
+                  * bot.volatility.scale_series(df)
+                  * combined_series(bot.brakes, df)).to_numpy()
         values[start:] = series[start - 1:len(df) - 1]
         return pd.Series(values, index=df.index)
     for i in range(start, len(df)):

@@ -23,6 +23,11 @@ jobs:
         run: python run_research.py
       - name: Bot-Forschung (Anteil f, Notbremse)
         run: python run_bot_research.py
+      - name: Trockenlauf Paper-Trading mit Live-Daten (nur Test, kein Zustand)
+        run: |
+          mkdir -p /tmp/paper_dry
+          PAPER_DIR=/tmp/paper_dry python run_paper.py | tee results/paper_dry.txt
+          cp /tmp/paper_dry/REPORT.md results/paper_dry_REPORT.md || true
       - uses: actions/upload-artifact@v4
         with:
           name: forschung-ergebnisse

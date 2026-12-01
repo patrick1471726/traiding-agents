@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: paper-trading
@@ -52,3 +53,11 @@ jobs:
           git add -A
           git commit -m "Paper-Zustand $(date -u +%F) [skip ci]"
           git push --force origin HEAD:refs/heads/paper-state
+      - name: Bei Fehler Meldung als GitHub-Issue anlegen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Paper-Lauf fehlgeschlagen $(date -u +%F)" \
+            --body "Der tägliche Paper-Lauf ist fehlgeschlagen. Details: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Der Zustand bleibt unverändert, am nächsten Tag läuft der Bot normal weiter."

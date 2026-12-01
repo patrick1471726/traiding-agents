@@ -102,7 +102,8 @@ def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
            "desired": f"{desired['exposure']:.4f}",
            "vol_scale": f"{desired['vol_scale']:.4f}",
            "action": out["trade"]["side"] if out["trade"] else "HOLD",
-           "reasons": "; ".join(d.reasons),
+           "reasons": "; ".join(d.reasons + (
+               [f"Claude: {llm_agent.last}"] if llm_agent is not None else [])),
            "kill_switch": d.kill_switch, "llm_multiplier": multiplier}
     jpath = os.path.join(paper_dir, "journal.csv")
     new_file = not os.path.exists(jpath)

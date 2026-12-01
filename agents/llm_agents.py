@@ -69,6 +69,7 @@ class ClaudeRiskAgent:
         self.enabled = enabled
         self.model = model
         self._client = client
+        self.last = "nicht gefragt"      # Status des letzten Aufrufs fürs Journal
 
     def _get_client(self):
         if self._client is None:
@@ -79,6 +80,7 @@ class ClaudeRiskAgent:
     def multiplier(self, summary):
         """Faktor 0..1; bei Aus, Fehler oder ungültiger Antwort: 1.0."""
         if not self.enabled:
+            self.last = "aus"
             return 1.0
         try:
             reply = self._get_client().messages.create(
@@ -87,9 +89,12 @@ class ClaudeRiskAgent:
             text = reply.content[0].text
         except Exception as exc:                   # Ausfall darf nie stören
             log.warning("Claude-Agent nicht erreichbar: %s", exc)
+            self.last = f"Fehler ({type(exc).__name__})"
             return 1.0
         opinion = parse_opinion(text)
         if opinion is None:
             log.warning("Ungültige Antwort des Claude-Agents ignoriert")
+            self.last = "ungültige Antwort"
             return 1.0
+        self.last = f"Risiko {opinion}"
         return FACTORS[opinion]

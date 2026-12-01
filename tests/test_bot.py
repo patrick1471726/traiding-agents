@@ -535,3 +535,16 @@ def test_paper_run_with_claude_failure_still_trades(tmp_path):
     agent = ClaudeRiskAgent(FakeClient(exc=RuntimeError("offline")), "m", True)
     r = run_paper.run_once(df, df.index[-1].date(), str(tmp_path), agent)
     assert r["traded"] and float(r["row"]["llm_multiplier"]) == 1.0
+
+
+def test_claude_status_in_journal(tmp_path):
+    import run_paper
+    df = uptrend(420)
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    ok = ClaudeRiskAgent(FakeClient('{"risk": "low"}'), "m", True)
+    r = run_paper.run_once(df, df.index[-1].date(), str(tmp_path / "a"), ok)
+    assert "Claude: Risiko low" in r["row"]["reasons"]
+    bad = ClaudeRiskAgent(FakeClient(exc=RuntimeError("x")), "m", True)
+    r = run_paper.run_once(df, df.index[-1].date(), str(tmp_path / "b"), bad)
+    assert "Claude: Fehler" in r["row"]["reasons"]

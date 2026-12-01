@@ -370,3 +370,20 @@ def test_paper_run_uses_open_of_today_not_close(tmp_path):
     r = run_paper.run_once(df, df.index[-1].date(), str(tmp_path))
     assert float(r["row"]["price"]) == pytest.approx(float(df["open"].iloc[-1]),
                                                      abs=0.01)
+
+
+def test_paper_run_writes_trades_csv(tmp_path):
+    import csv
+    import run_paper
+    df = uptrend(420)
+    r = run_paper.run_once(df, df.index[-1].date(), str(tmp_path))
+    assert r["traded"]
+    rows = list(csv.DictReader(open(tmp_path / "trades.csv")))
+    assert len(rows) == 1 and rows[0]["side"] == "BUY"
+    assert float(rows[0]["qty_btc"]) > 0 and float(rows[0]["fee_eur"]) > 0
+    # Tag ohne Trade: keine neue Zeile
+    nxt = df.index[-1].date() + dt.timedelta(days=1)
+    df2 = pd.concat([df, frame([float(df["close"].iloc[-1])], start=str(nxt))])
+    r2 = run_paper.run_once(df2, nxt, str(tmp_path))
+    assert len(list(csv.DictReader(open(tmp_path / "trades.csv")))) == \
+        1 + int(r2["traded"])

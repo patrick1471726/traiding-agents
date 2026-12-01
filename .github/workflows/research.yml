@@ -35,6 +35,7 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git checkout --orphan ergebnisse-tmp
           git rm -rf . > /dev/null 2>&1 || true
+          git clean -fdxq
           cp -r /tmp/out/. .
           git add -A
           git commit -m "Ergebnisse fuer ${GITHUB_SHA} [skip ci]"

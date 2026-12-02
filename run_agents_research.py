@@ -11,7 +11,9 @@ from core.data_history import fetch_history_daily
 PCT = lambda x: f"{x * 100:5.1f}%"
 VARIANTS = [("keine Bremse (Basis)", []), ("Shock", ["shock"]),
             ("VolSpike", ["volspike"]), ("Drawdown", ["drawdown"]),
-            ("alle drei", ["shock", "volspike", "drawdown"])]
+            ("Overextension", ["overext"]),
+            ("Shock+Overext", ["shock", "overext"]),
+            ("alle vier", ["shock", "volspike", "drawdown", "overext"])]
 RULE = ("Aufnahme-Regel: Calmar (Rendite/Rückgang) UND Rückgang besser als Basis "
         "in Gesamt- UND Prüfzeit, bei höchstens 15 % weniger Rendite.")
 

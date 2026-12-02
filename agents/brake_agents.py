@@ -63,8 +63,24 @@ class DeepDrawdownAgent:
         return pd.Series(np.where(deep, self.factor, 1.0), index=df.index)
 
 
+class OverextensionAgent:
+    """Überhitzungs-Filter: Kurs weit über dem 200-Tage-Durchschnitt
+    (Blasen-Spitzen enden oft mit einem scharfen Rückgang). Dann wird der
+    Anteil verkleinert. Rein rückwärtsgerichtet."""
+
+    name = "Overextension Agent"
+
+    def __init__(self, ratio=2.0, window=200, factor=0.5):
+        self.ratio, self.window, self.factor = ratio, window, factor
+
+    def multiplier_series(self, df):
+        sma = df["close"].rolling(self.window, min_periods=self.window).mean()
+        hot = df["close"] > self.ratio * sma
+        return pd.Series(np.where(hot, self.factor, 1.0), index=df.index)
+
+
 REGISTRY = {"shock": ShockAgent, "volspike": VolSpikeAgent,
-            "drawdown": DeepDrawdownAgent}
+            "drawdown": DeepDrawdownAgent, "overext": OverextensionAgent}
 
 
 def make_brakes(names):

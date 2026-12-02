@@ -39,7 +39,6 @@ jobs:
       - name: Paper-Lauf
         env:
           PAPER_DIR: paper
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_paper.py
       - name: Zustand speichern (Branch paper-state)
         run: |

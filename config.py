@@ -66,7 +66,7 @@ class TradingConfig:
     # Claude-Agents (nur als Bremse, standardmäßig aus)
     # Aktive Bremsen-Agenten: Auswahl aus 'shock', 'volspike', 'drawdown'
     BOT_BRAKES: tuple = ("shock",)
-    USE_LLM_AGENTS: bool = True
+    USE_LLM_AGENTS: bool = False
     CLAUDE_MODEL: str = "claude-sonnet-5-5"
 
 

@@ -11,7 +11,7 @@ from core.decision_engine import combine
 from core.ta import all_features, resample_ohlcv, session_features, session_opinion
 
 PARAMS_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "system_params.json")
-DEFAULT_PARAMS = {"threshold": 0.3, "max_conflict": 0.5, "atr_mult": 2.0, "rr": 3.0, "atr_tf": "1h", "max_hold": 96}
+DEFAULT_PARAMS = {"threshold": 0.2, "max_conflict": 0.5, "atr_mult": 2.0, "rr": 3.0, "atr_tf": "1h", "max_hold": 96}
 
 
 def load_params(path=PARAMS_FILE):

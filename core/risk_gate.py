@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 
 LEVERAGE_MAX = 10
 MARGIN_SHARE = 0.05            # höchstens 5 % des aktuellen Kontostands als Margin
-RISK_PER_TRADE = 0.015         # höchstens 1,5 % des Kontos Verlust je Trade (Stop erreicht, inkl. Kosten)
+RISK_PER_TRADE = 0.05          # höchstens 5 % des Kontos Verlust je Trade (Stop erreicht, inkl. Kosten); Vorgabe des Nutzers
 DAILY_LOSS_LIMIT = 0.05        # ab 5 % Tagesverlust keine neuen Trades
 MAX_DRAWDOWN = 0.30            # Notfallabschaltung
 COOLDOWN_AFTER = 3             # Verluste in Folge

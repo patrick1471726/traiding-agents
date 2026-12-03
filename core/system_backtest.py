@@ -37,7 +37,8 @@ def prepare(df15, agent_w=None):
         ops.append(("15m", session_opinion(srec[i])))
         d = combine(ops, threshold=0.0, max_conflict=9.0, agent_w=agent_w)
         score[i], bias[i], conflict[i] = d.score, d.bias, d.conflict
-    return {"df": df15, "score": score, "bias": bias, "conflict": conflict, "atr": atr}
+    return {"df": df15, "score": score, "bias": bias, "conflict": conflict, "atr": atr,
+            "hour": df15.index.hour.to_numpy(), "dow": df15.index.dayofweek.to_numpy()}
 
 
 def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
@@ -55,7 +56,10 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
         if d != day:
             day, day_eq = d, eq
         s, b, cf, a = prep["score"][i], prep["bias"][i], prep["conflict"][i], prep["atr"][tf][i]
-        ok = abs(s) >= th and cf <= mc and not (b * s < 0 and abs(b) >= 0.1) and a == a and a > 0
+        ok = abs(s) >= th and cf <= mc and not (b * s < 0 and abs(b) >= params.get("bias_block", 0.1)) and a == a and a > 0
+        if ok and "hour" in prep:
+            if prep["hour"][i] in params.get("skip_hours", ()) or (params.get("skip_weekend") and prep["dow"][i] >= 5):
+                ok = False
         if not ok:
             i += 1
             continue
@@ -97,7 +101,7 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
                        "rr": g.reward_risk, "bars": j - i})
         if eq < peak * (1 - rg.MAX_DRAWDOWN):
             break
-        i = j + 1
+        i = j + 1 + int(params.get("cooldown", 0))
     return trades, eq
 
 

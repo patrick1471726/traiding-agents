@@ -1,0 +1,58 @@
+name: Optimierung
+
+# Endlose Strategie-Optimierung (nur Rückprüfung). Stand liegt auf dem Branch "ergebnisse-opt" und wird beim nächsten Start fortgesetzt.
+on:
+  workflow_dispatch:
+    inputs:
+      max_iter:
+        description: 'Zusätzliche Obergrenze der Durchläufe insgesamt'
+        default: '100'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimierung
+  cancel-in-progress: false
+
+jobs:
+  optimieren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Bisherigen Stand holen
+        run: |
+          mkdir -p results/opt
+          if git ls-remote --exit-code --heads origin ergebnisse-opt > /dev/null; then
+            git fetch origin ergebnisse-opt
+            git --work-tree=results/opt checkout origin/ergebnisse-opt -- .
+            git reset -q
+          fi
+      - name: Optimieren
+        env:
+          OUT: results/opt
+          MAX_ITER: ${{ github.event.inputs.max_iter || '100' }}
+          MAX_SECONDS: '18500'
+        run: python run_optimize.py
+      - name: Ergebnisse speichern
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/out && cp -r results/opt/. /tmp/out/ 2>/dev/null || true
+          echo "commit=${GITHUB_SHA}" > /tmp/out/RUN_INFO.txt
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan opt-tmp
+          git rm -rf . > /dev/null 2>&1 || true
+          git clean -fdxq
+          cp -r /tmp/out/. .
+          git add -A
+          git commit -m "Optimierung ${GITHUB_SHA} [skip ci]"
+          git push --force origin HEAD:refs/heads/ergebnisse-opt

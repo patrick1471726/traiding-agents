@@ -61,7 +61,7 @@ def evaluate(side, entry, stop, take_profit, equity, day_start_equity, peak_equi
     if gain <= 0 or rr < MIN_REWARD_RISK:
         return GateResult(False, reward_risk=rr, reasons=[
             f"Gewinn/Verlust nach Kosten zu schlecht ({rr:.2f}, nötig {MIN_REWARD_RISK}); Kosten je Runde {cost:.2%}"])
-    shrink = 1.0 if consec_losses < 2 else 1.0 / (2 ** (consec_losses - 1))     # nie größer nach Verlusten
+    shrink = 1.0 if consec_losses < 2 else max(0.25, 1.0 / (2 ** (consec_losses - 1)))     # nie größer nach Verlusten; Untergrenze 25 %, sonst bliebe das Konto nach vielen Verlusten für immer unter der Mindestgröße
     risk_eur = equity * RISK_PER_TRADE * shrink
     notional = min(risk_eur / loss, equity * MARGIN_SHARE * lev * shrink)
     margin = notional / lev

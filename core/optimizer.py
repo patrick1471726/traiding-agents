@@ -200,7 +200,9 @@ def evaluate(preps, params, edges, min_tr):
 
 def accept(new, best, tol=0.1):
     """Nur behalten, wenn Validierung klar besser ist, Training nicht schlechter wird und Phasen nicht verloren gehen."""
-    if new["f_val"] <= best["f_val"] + tol or new["f_val"] <= -9 or new["f_train"] < best["f_train"] - tol:
+    if new["f_train"] <= -9 or new["f_val"] <= -9:
+        return False, "zu wenige Trades (Ergebnis nicht aussagekräftig)"
+    if new["f_val"] <= best["f_val"] + tol or new["f_train"] < best["f_train"] - tol:
         return False, "Validierung nicht klar besser oder Training schlechter"
     if new["val"].get("max_drawdown", 0) < -0.20:
         return False, "Drawdown auf Validierung über 20 %"

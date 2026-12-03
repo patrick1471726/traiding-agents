@@ -17,7 +17,7 @@ OUT = os.environ.get("OUT", "results/opt")
 N = int(os.environ.get("N_CANDLES", "70000"))
 MAX_ITER = int(os.environ.get("MAX_ITER", "100"))
 MAX_SECONDS = float(os.environ.get("MAX_SECONDS", "17000"))
-MIN_TR = (int(os.environ.get("MIN_TRADES_TRAIN", "25")), int(os.environ.get("MIN_TRADES_VAL", "12")))
+MIN_TR = (int(os.environ.get("MIN_TRADES_TRAIN", "30")), int(os.environ.get("MIN_TRADES_VAL", "15")))
 os.makedirs(OUT, exist_ok=True)
 t0 = time.time()
 
@@ -30,7 +30,11 @@ def short(r):
 
 
 def main():
-    df = fetch_candles(CONFIG.MARKET, "15m", N, pause=0.12)
+    if os.environ.get("CANDLES_FILE"):
+        import pandas as pd
+        df = pd.read_csv(os.environ["CANDLES_FILE"], index_col=0, parse_dates=True)
+    else:
+        df = fetch_candles(CONFIG.MARKET, "15m", N, pause=0.12)
     print(f"Kerzen {len(df)} {df.index[0]} bis {df.index[-1]} ({time.time() - t0:.0f}s)", flush=True)
     ops = prepare_ops(df)
     print(f"Meinungen berechnet ({time.time() - t0:.0f}s)", flush=True)

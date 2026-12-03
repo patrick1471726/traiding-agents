@@ -56,3 +56,27 @@ def test_uptrend_goes_long(tmp_path):
     df = uptrend(420)
     r = rs.run_short_once(df, df.index[-1].date(), str(tmp_path))
     assert r["trade"]["side"] == "BUY" and r["position"] > 0
+
+
+def test_many_trades_per_day_each_at_most_five_percent(tmp_path):
+    import datetime as dt
+    df = downtrend(420)
+    day = df.index[-1]
+    res = []
+    for h in range(6):
+        now = dt.datetime(day.year, day.month, day.day, h, 17, tzinfo=dt.timezone.utc)
+        res.append(rs.run_short_once(df, now, str(tmp_path), price=float(df["open"].iloc[-1])))
+    trades = [r["trade"] for r in res if r.get("trade")]
+    assert len(trades) >= 5                       # mehrere Trades am selben Tag
+    for t in trades:
+        assert t["value"] <= 0.0505 * 300 * 1.1   # je Trade höchstens ~5 % des Kontos
+    assert res[-1]["position"] < -0.2             # Position wächst Schritt für Schritt
+
+
+def test_same_hour_runs_only_once(tmp_path):
+    import datetime as dt
+    df = uptrend(420)
+    day = df.index[-1]
+    now = dt.datetime(day.year, day.month, day.day, 9, 17, tzinfo=dt.timezone.utc)
+    rs.run_short_once(df, now, str(tmp_path))
+    assert rs.run_short_once(df, now, str(tmp_path))["status"] == "heute schon gelaufen"

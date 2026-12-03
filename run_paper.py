@@ -174,6 +174,12 @@ def main():
     fast_bot = TradingBot(trend=TrendAgent(FAST_MEMBERS))
     fast = run_once(candles, today, fast_dir, None, CONFIG, fast_bot)
     print("SCHNELL-KONTO:", json.dumps(fast, indent=1, default=str))
+    # Drittes Demo-Konto: Long/Short (Short nur simuliert)
+    from run_short import run_short_once
+    try:
+        print("SHORT-KONTO:", run_short_once(candles, today, os.path.join(paper_dir, "short")))
+    except Exception as exc:     # Experiment darf das Hauptkonto nie stören
+        print("SHORT-KONTO Fehler:", exc)
     return 0
 
 

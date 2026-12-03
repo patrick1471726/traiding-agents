@@ -35,6 +35,7 @@ jobs:
         run: |
           python run_observer.py
           python run_short.py
+          python run_leverage.py || echo "Hebel-Konto Fehler (siehe Log)"
       - name: Zustand speichern (Branch paper-state)
         run: |
           set -e

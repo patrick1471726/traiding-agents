@@ -35,6 +35,8 @@ jobs:
         run: python run_fast_research.py
       - name: Beobachter-Probelauf
         run: PAPER_DIR=results/obs python run_observer.py && PAPER_DIR=results/obs python run_active.py && cat results/obs/aktiv/journal.csv && cat results/obs/beobachter/stunden.csv
+      - name: Hebel-Rechnung
+        run: python run_leverage_research.py
       - name: Stresstests
         run: python run_stress.py
       - name: Trockenlauf Paper-Trading mit Live-Daten (nur Test, kein Zustand)

@@ -1,0 +1,10 @@
+Vol-Rang-Bremse bei f=0.50, Notbremse aus, Kosten 0,3 % je Seite
+Aufnahme-Regel: Calmar UND Rückgang besser als Basis in Gesamt- UND Prüfzeit, bei höchstens 15 % weniger Rendite.
+
+Basis                          gesamt  31.8%/J Rückgang  24.1% Calmar 1.32 | Prüfzeit   8.8%/J Rückgang  22.6% Calmar 0.39
+VolRank top=0.8 faktor=0.5     gesamt  27.7%/J Rückgang  22.2% Calmar 1.25 | Prüfzeit   7.7%/J Rückgang  20.5% Calmar 0.38 -> nicht aufnehmen
+VolRank top=0.8 faktor=0.7     gesamt  30.2%/J Rückgang  23.3% Calmar 1.30 | Prüfzeit   8.5%/J Rückgang  20.8% Calmar 0.41 -> nicht aufnehmen
+VolRank top=0.9 faktor=0.5     gesamt  29.1%/J Rückgang  22.9% Calmar 1.28 | Prüfzeit   8.9%/J Rückgang  21.8% Calmar 0.41 -> nicht aufnehmen
+VolRank top=0.9 faktor=0.7     gesamt  30.3%/J Rückgang  23.2% Calmar 1.31 | Prüfzeit   8.9%/J Rückgang  21.8% Calmar 0.41 -> nicht aufnehmen
+VolRank top=0.95 faktor=0.5    gesamt  30.8%/J Rückgang  23.7% Calmar 1.30 | Prüfzeit   8.7%/J Rückgang  22.2% Calmar 0.39 -> nicht aufnehmen
+VolRank top=0.95 faktor=0.7    gesamt  31.5%/J Rückgang  23.8% Calmar 1.33 | Prüfzeit   8.8%/J Rückgang  22.1% Calmar 0.40 -> AUFNEHMEN

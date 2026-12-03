@@ -1,0 +1,33 @@
+name: Daten
+
+on:
+  push:
+    branches: ['daten/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daten:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python run_daten.py
+      - name: Auf Branch "daten-kerzen" ablegen
+        run: |
+          set -e
+          mkdir -p /tmp/out && cp results/candles_15m.csv.gz /tmp/out/
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan daten-tmp
+          git rm -rf . > /dev/null 2>&1 || true
+          git clean -fdxq
+          cp -r /tmp/out/. .
+          git add -A
+          git commit -m "Kerzen [skip ci]"
+          git push --force origin HEAD:refs/heads/daten-kerzen

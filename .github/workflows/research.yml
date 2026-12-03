@@ -33,6 +33,8 @@ jobs:
         run: python run_test_trade.py
       - name: Schnell-Trend-Forschung
         run: python run_fast_research.py
+      - name: Beobachter-Probelauf
+        run: PAPER_DIR=results/obs python run_observer.py && cat results/obs/beobachter/stunden.csv
       - name: Stresstests
         run: python run_stress.py
       - name: Trockenlauf Paper-Trading mit Live-Daten (nur Test, kein Zustand)

@@ -45,6 +45,17 @@ def _trade_row(e):
             "ergebnis_eur": f"{e['pnl']:.2f}", "grund": e.get("why", e.get("grund", "Signal"))}
 
 
+def tf_bias(ops, now):
+    """Je Zeiteinheit: Mittel der Meinungen von Technik, Struktur und Volumen -> bullisch / bärisch / neutral."""
+    rows = []
+    for tf in ("15m", "1h", "4h", "1d"):
+        v = [o.value for t, o in ops if t == tf and o.agent in ("technical", "structure", "flow")]
+        w = sum(v) / len(v) if v else 0.0
+        rows.append({"zeitebene": tf, "wert": round(w, 2),
+                     "urteil": "bullisch" if w > 0.1 else "bärisch" if w < -0.1 else "neutral"})
+    return {"zeit": now.strftime("%Y-%m-%dT%H:%M:00Z"), "rows": rows}
+
+
 def run_loop(paper, get_price, get_df15, get_df1d, get_fng, now_fn=lambda: dt.datetime.now(dt.timezone.utc),
              sleep=time.sleep, minutes=LOOP_MIN, tick=TICK_S, on_save=None, params=None):
     sdir = os.path.join(paper, "system")
@@ -89,6 +100,7 @@ def run_loop(paper, get_price, get_df15, get_df1d, get_fng, now_fn=lambda: dt.da
                         d1d, d1d_ts, fng = get_df1d(), ts, get_fng()
                     df15 = get_df15()
                     ops, atr = analyse(df15, d1d, fng)
+                    _dump(os.path.join(sdir, "timeframes.json"), tf_bias(ops, now))
                     msl = (ts - st["last_loss_ts"]) / 60 if st["last_loss_ts"] else 1e9
                     d, stop, tp, g = plan_trade(ops, atr, price, params, eq, st["day_equity"], st["peak"],
                                                 st["consec_losses"], msl, open_positions=1 if acc.pos else 0)

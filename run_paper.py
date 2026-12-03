@@ -161,7 +161,8 @@ def main():
     # Es gibt nur noch EIN Konto: Long und Short (Short nur simuliert).
     # Die früheren Konten (Haupt, Schnell, Aktiv) sind eingefroren, ihre Daten bleiben erhalten.
     from run_short import run_short_once
-    result = run_short_once(candles, today, os.path.join(paper_dir, "short"))
+    from run_short import current_price
+    result = run_short_once(candles, dt.datetime.now(dt.timezone.utc), os.path.join(paper_dir, "short"), current_price())
     print(json.dumps(result, indent=1, default=str))
     return 0
 

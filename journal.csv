@@ -1,0 +1,4 @@
+date,price,equity,exposure_before,exposure_after,desired,vol_scale,action,reasons,kill_switch,llm_multiplier
+2026-12-01,54713.00,300.00,0.0000,0.0000,0.0000,1.0000,HOLD,Änderung zu klein: Position wird gehalten,False,1.0
+2026-12-02,54935.00,300.00,0.0000,0.0000,0.0000,1.0000,HOLD,"Änderung zu klein: Position wird gehalten; Claude: Fehler (BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go)",False,1.0
+2026-12-03,54314.00,300.00,0.0000,0.0000,0.0000,1.0000,HOLD,Änderung zu klein: Position wird gehalten,False,1.0

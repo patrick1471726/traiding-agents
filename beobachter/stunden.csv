@@ -1,0 +1,9 @@
+zeit_utc,kurs,aenderung_24h_pct,aenderung_7d_pct,vola_24h_ann_pct,trend_kurz,trend_lang,warnung
+2026-12-03 03:00,54733.0,-0.53,-1.02,37.9,ab,auf,
+2026-12-03 06:00,52472.0,-4.8,-5.31,73.7,ab,auf,
+2026-12-03 10:00,48957.0,-10.86,-11.76,121.4,ab,ab,Absturz 24h
+2026-12-03 12:00,48417.0,-12.25,-12.42,119.5,ab,ab,Absturz 24h
+2026-12-03 15:00,48802.0,-11.02,-11.68,135.7,ab,ab,Absturz 24h
+2026-12-03 17:00,49929.0,-9.37,-9.41,154.7,ab,ab,Absturz 24h+Schwankung springt
+2026-12-03 18:00,48802.0,-11.09,-11.46,158.8,ab,ab,Absturz 24h+Schwankung springt
+2026-12-03 20:00,47433.0,-13.95,-14.21,159.2,ab,ab,Absturz 24h+Schwankung springt

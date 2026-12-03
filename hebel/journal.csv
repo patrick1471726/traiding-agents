@@ -1,0 +1,5 @@
+zeit_utc,kurs,kontostand,position,aktion,gebuehren_total,leihgebuehr_total
+2026-12-03 17:00,49190.00,299.55,Short 150 EUR,OPEN SHORT,0.38,0.00
+2026-12-03 17:00,49009.00,300.10,Short 150 EUR,HOLD,0.38,0.00
+2026-12-03 18:00,48287.00,302.30,Short 147 EUR,HOLD,0.38,0.00
+2026-12-03 20:00,48982.00,300.18,Short 149 EUR,HOLD,0.38,0.00

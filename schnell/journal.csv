@@ -1,0 +1,2 @@
+date,price,equity,exposure_before,exposure_after,desired,vol_scale,action,reasons,kill_switch,llm_multiplier
+2026-12-03,54314.00,300.00,0.0000,0.0000,0.0000,1.0000,HOLD,Änderung zu klein: Position wird gehalten,False,1.0

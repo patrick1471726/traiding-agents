@@ -63,8 +63,24 @@ class DeepDrawdownAgent:
         return pd.Series(np.where(deep, self.factor, 1.0), index=df.index)
 
 
+class VolRankAgent:
+    """Schwankungs-Rang: liegt die 20-Tage-Schwankung im obersten Zehntel
+    der letzten 365 Tage, wird der Anteil gekürzt (Regime statt Verhältnis)."""
+
+    name = "Vol Rank Agent"
+
+    def __init__(self, window=20, rank_window=365, top=0.90, factor=0.5):
+        self.window, self.rank_window = window, rank_window
+        self.top, self.factor = top, factor
+
+    def multiplier_series(self, df):
+        vol = realized_vol(df, self.window)
+        rank = vol.rolling(self.rank_window, min_periods=120).rank(pct=True)
+        return pd.Series(np.where(rank >= self.top, self.factor, 1.0), index=df.index)
+
+
 REGISTRY = {"shock": ShockAgent, "volspike": VolSpikeAgent,
-            "drawdown": DeepDrawdownAgent}
+            "drawdown": DeepDrawdownAgent, "volrank": VolRankAgent}
 
 
 def make_brakes(names):

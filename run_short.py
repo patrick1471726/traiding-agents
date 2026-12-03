@@ -15,6 +15,8 @@ from config import CONFIG
 from core.short_account import ShortAccount
 
 LIMIT, STEP, MAX_DD = 0.5, 0.05, 0.30
+TRADES_PER_DAY = 24        # Wunsch des Nutzers: jeden Tag 24 Trades (je Trade höchstens STEP)
+MAX_CATCH_UP = 3           # verpasste Stunden (GitHub-Verzögerung) höchstens so viele je Lauf nachholen
 JOURNAL = ["date", "price", "equity", "position", "target", "action", "funding_total", "fees_total"]
 TRADES = ["date", "side", "qty_btc", "price", "value_eur", "fee_eur"]
 
@@ -50,8 +52,10 @@ def run_short_once(candles, now, short_dir, price=None):
         acc.load_dict(st["account"])
         peak = st.get("peak", peak)
         last_ts = st.get("last_ts")
+        day_trades = st.get("day_trades", 0) if st.get("day") == str(today) else 0
     else:
         last_ts = None
+        day_trades = 0
     ts = now.timestamp() if isinstance(now, dt.datetime) else None
     if ts and last_ts:
         acc.charge_funding(price, days=min(1.0, max(0.0, (ts - last_ts) / 86400)))
@@ -60,24 +64,49 @@ def run_short_once(candles, now, short_dir, price=None):
     eq = acc.equity(price)
     peak = max(peak, eq)
     want = 0.0 if eq < peak * (1 - MAX_DD) else target_position(closed)
-    cur = acc.position(price)
-    target = min(max(want, cur - STEP), cur + STEP)
-    trade = acc.rebalance(target, price, stamp) if abs(target - cur) > 0.002 else None
+    killed = eq < peak * (1 - MAX_DD)
+    # stündlicher Lauf: jeden Tag TRADES_PER_DAY Trades (eine pro UTC-Stunde, verpasste nachholen)
+    if isinstance(now, dt.datetime):
+        wanted = max(1, min(MAX_CATCH_UP, min(TRADES_PER_DAY, now.hour + 1) - day_trades))
+        if day_trades >= TRADES_PER_DAY:
+            wanted = 0
+    else:
+        wanted = 1
+    done = []
+    for _ in range(wanted):
+        cur = acc.position(price)
+        if abs(want - cur) > 0.002:
+            target = min(max(want, cur - STEP), cur + STEP)          # in Richtung Signal
+        elif isinstance(now, dt.datetime) and not killed:
+            # Ziel erreicht: ein 5-%-Schritt weg vom Ziel (Richtung weniger Risiko), nächster Schritt zurück
+            away = cur + STEP if want < 0 else cur - STEP
+            target = away if (day_trades + len(done)) % 2 == 0 else want
+            target = min(max(target, -LIMIT), LIMIT)
+        else:
+            target = cur
+        if abs(target - cur) <= 0.002:
+            break
+        t = acc.rebalance(target, price, stamp)
+        if t is None:
+            break
+        done.append(t)
+        _append(os.path.join(short_dir, "trades.csv"), TRADES, {
+            "date": stamp, "side": t["side"], "qty_btc": f"{t['qty']:.8f}",
+            "price": f"{t['price']:.2f}", "value_eur": f"{t['value']:.2f}",
+            "fee_eur": f"{t['fee']:.2f}"})
+    trade = done[-1] if done else None
+    day_trades += len(done)
     _append(os.path.join(short_dir, "journal.csv"), JOURNAL, {
         "date": stamp, "price": f"{price:.2f}", "equity": f"{acc.equity(price):.2f}",
         "position": f"{acc.position(price):.4f}", "target": f"{want:.4f}",
-        "action": trade["side"] if trade else "HOLD",
+        "action": (f"{len(done)}x " + done[-1]["side"]) if done else "HOLD",
         "funding_total": f"{acc.funding_paid:.2f}", "fees_total": f"{acc.fees_paid:.2f}"})
-    if trade:
-        _append(os.path.join(short_dir, "trades.csv"), TRADES, {
-            "date": stamp, "side": trade["side"], "qty_btc": f"{trade['qty']:.8f}",
-            "price": f"{trade['price']:.2f}", "value_eur": f"{trade['value']:.2f}",
-            "fee_eur": f"{trade['fee']:.2f}"})
     tmp = spath + ".tmp"
-    json.dump({"last_run": stamp, "last_ts": ts, "account": acc.to_dict(), "peak": peak},
+    json.dump({"last_run": stamp, "last_ts": ts, "account": acc.to_dict(), "peak": peak,
+               "day": str(today), "day_trades": day_trades},
               open(tmp, "w", encoding="utf-8"))
     os.replace(tmp, spath)
-    return {"status": "ok", "trade": trade, "equity": acc.equity(price), "position": acc.position(price)}
+    return {"status": "ok", "trade": trade, "trades": done, "equity": acc.equity(price), "position": acc.position(price)}
 
 
 def _append(path, fields, row):

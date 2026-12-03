@@ -80,3 +80,41 @@ def test_same_hour_runs_only_once(tmp_path):
     now = dt.datetime(day.year, day.month, day.day, 9, 17, tzinfo=dt.timezone.utc)
     rs.run_short_once(df, now, str(tmp_path))
     assert rs.run_short_once(df, now, str(tmp_path))["status"] == "heute schon gelaufen"
+
+
+def test_24_trades_per_day_each_at_most_five_percent(tmp_path):
+    import datetime as dt
+    df = downtrend(420)
+    day = df.index[-1]
+    allt = []
+    for h in range(24):
+        now = dt.datetime(day.year, day.month, day.day, h, 17, tzinfo=dt.timezone.utc)
+        r = rs.run_short_once(df, now, str(tmp_path), price=float(df["open"].iloc[-1]))
+        allt += r["trades"]
+    assert len(allt) == 24
+    eq = float(open(tmp_path / "journal.csv").read().strip().splitlines()[-1].split(",")[2])
+    for t in allt:
+        assert t["value"] <= 0.0505 * eq * 1.2
+    assert eq > 250                                   # Gebühren fressen nicht alles auf
+
+
+def test_missed_hours_are_caught_up(tmp_path):
+    import datetime as dt
+    df = downtrend(420)
+    day = df.index[-1]
+    px = float(df["open"].iloc[-1])
+    rs.run_short_once(df, dt.datetime(day.year, day.month, day.day, 0, 17, tzinfo=dt.timezone.utc), str(tmp_path), px)
+    r = rs.run_short_once(df, dt.datetime(day.year, day.month, day.day, 3, 17, tzinfo=dt.timezone.utc), str(tmp_path), px)
+    assert len(r["trades"]) == 3                      # Stunden 1-3 nachgeholt (Obergrenze 3)
+
+
+def test_no_more_than_24_trades_a_day(tmp_path):
+    import datetime as dt
+    df = downtrend(420)
+    day = df.index[-1]
+    px = float(df["open"].iloc[-1])
+    n = 0
+    for h in (23, 23):
+        r = rs.run_short_once(df, dt.datetime(day.year, day.month, day.day, h, 17 + h * 0, tzinfo=dt.timezone.utc), str(tmp_path), px)
+        n += len(r.get("trades", []))
+    assert n <= 24

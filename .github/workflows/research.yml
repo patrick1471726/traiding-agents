@@ -31,6 +31,8 @@ jobs:
         run: python run_agents_research.py
       - name: Test-Trade (Spielgeld)
         run: python run_test_trade.py
+      - name: Schnell-Trend-Forschung
+        run: python run_fast_research.py
       - name: Stresstests
         run: python run_stress.py
       - name: Trockenlauf Paper-Trading mit Live-Daten (nur Test, kein Zustand)

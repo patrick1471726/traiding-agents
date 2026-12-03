@@ -27,6 +27,19 @@ MEMBERS = (
 )
 
 
+# Schnelle Variante für das Demo-Konto: reagiert früher, ist aber anfälliger
+# für Fehlsignale (mehr Trades, mehr Gebühren). Nur als Vergleich gedacht.
+FAST_MEMBERS = (
+    ("SMA(20)", lambda d: sma_trend(d, 20)),
+    ("SMA(30)", lambda d: sma_trend(d, 30)),
+    ("SMA(50)", lambda d: sma_trend(d, 50)),
+    ("EMA(10/30)", lambda d: ema_cross(d, 10, 30)),
+    ("EMA(20/50)", lambda d: ema_cross(d, 20, 50)),
+    ("Donchian(20/10)", lambda d: donchian(d, 20, 10)),
+    ("Donchian(30/15)", lambda d: donchian(d, 30, 15)),
+)
+
+
 class TrendAgent:
 
     name = "Trend Agent"

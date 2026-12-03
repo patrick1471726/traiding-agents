@@ -40,3 +40,49 @@ def test_auswahl_und_kandidaten():
     assert not accept(dict(gut, val={"max_drawdown": -0.3}), best)[0]
     c = candidates(START_PARAMS, {("sides", "'long'")}, hints=("sides",))
     assert ("sides", "long") not in c and ("sides", "short") in c and c[0][0] == "sides"
+
+
+# ---------------- Hürden der Walk-Forward-Optimierung ----------------
+
+from core import optimizer as O  # noqa: E402
+
+
+def _ev(fit_oos=1.0, fit_is=1.0, folds=(0.01, 0.01, 0.01, 0.01, 0.01), n=80, long_e=0.001, short_e=0.001, phasen=None):
+    return {"fit_oos": fit_oos, "fit_is": fit_is, "oos": {"trades": n},
+            "folds": [{"nr": i + 1, "test_trades": n // len(folds), "test_summe": s} for i, s in enumerate(folds)],
+            "seiten": {"long": {"anteil_im_system": {"trades": 40, "expectancy": long_e}},
+                       "short": {"anteil_im_system": {"trades": 40, "expectancy": short_e}}},
+            "phasen": phasen or {}}
+
+
+def test_h1_zu_wenig_daten_ist_nicht_bewertbar():
+    g = O.h1_data(_ev(n=30))
+    assert not g["ok"] and g["status"] == "nicht ausreichend bewertbar"
+    assert O.h1_data(_ev(n=80))["ok"]
+
+
+def test_h2_braucht_training_test_und_mehrheit_der_folds():
+    ch = _ev(fit_oos=1.0, fit_is=1.0, folds=(0.0,) * 5)
+    assert O.h2_champion(_ev(fit_oos=1.5, fit_is=1.2, folds=(0.01,) * 5), ch)["ok"]
+    assert not O.h2_champion(_ev(fit_oos=1.5, fit_is=0.9, folds=(0.01,) * 5), ch)["ok"]          # Training schlechter
+    assert not O.h2_champion(_ev(fit_oos=1.05, fit_is=1.2, folds=(0.01,) * 5), ch)["ok"]         # zu knapp
+    assert not O.h2_champion(_ev(fit_oos=1.5, fit_is=1.2, folds=(0.05, 0.05, -0.01, -0.01, -0.01)), ch)["ok"]  # nur 2/5 Folds
+
+
+def test_h4_phase_deutlich_schlechter():
+    ch = _ev(phasen={"auf/hoch": {"n": 20, "summe": 0.05}})
+    assert O.h4_phases(_ev(phasen={"auf/hoch": {"n": 20, "summe": 0.04}}), ch)["ok"]
+    assert not O.h4_phases(_ev(phasen={"auf/hoch": {"n": 20, "summe": 0.0}}), ch)["ok"]
+
+
+def test_h5_negative_seite_faellt_durch_und_wird_benannt():
+    g, bad = O.h5_sides(_ev(short_e=-0.001), START_PARAMS)
+    assert not g["ok"] and bad == ["short"]
+    g, bad = O.h5_sides(_ev(short_e=-0.001), dict(START_PARAMS, sides="long"))
+    assert g["ok"] and bad == []
+
+
+def test_nachbarn_nur_fuer_zahlen():
+    nb = O.neighbours(START_PARAMS, {"rr": 3.5})
+    assert sorted(p["rr"] for p in nb) == [4.0]                # 3.0 ist der Champion selbst
+    assert O.neighbours(START_PARAMS, {"sides": "long"}) == []

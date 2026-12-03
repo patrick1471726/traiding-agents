@@ -41,8 +41,12 @@ def prepare(df15, agent_w=None):
             "hour": df15.index.hour.to_numpy(), "dow": df15.index.dayofweek.to_numpy()}
 
 
-def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
-    """params: threshold, max_conflict, atr_mult, rr, atr_tf, max_hold. Gibt (Trades, Endkonto)."""
+def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None, cost_mult=1.0, delay=0):
+    """params: threshold, max_conflict, atr_mult, rr, atr_tf, max_hold. Gibt (Trades, Endkonto).
+    Stresstests (nur Rückprüfung): cost_mult vervielfacht Gebühr, Slippage und Leihgebühr im Ergebnis (die Entscheidung des
+    Risk Gate bleibt wie live); delay verschiebt den Einstieg um so viele Kerzen nach hinten. Standardwerte = unverändert."""
+    if cost_mult < 1.0 or delay < 0:
+        raise ValueError("Stresstest darf nur verschärfen (cost_mult >= 1, delay >= 0)")
     df = prep["df"]
     o, h, l, c = (df[k].to_numpy() for k in ("open", "high", "low", "close"))
     times = df.index
@@ -51,7 +55,7 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
     eq, peak, consec, last_loss_i = start_capital, start_capital, 0, -10**9
     day, day_eq = None, eq
     trades, i = [], start
-    while i < end - 2:
+    while i < end - 2 - delay:
         d = times[i].date()
         if d != day:
             day, day_eq = d, eq
@@ -69,7 +73,8 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
             continue
         if rng is not None and rng.random() < 0.5:
             side = -side
-        entry = o[i + 1]
+        e0 = i + 1 + delay                                   # Einstiegskerze
+        entry = o[e0]
         stop = entry * (1 - side * am * a)
         tp = entry * (1 + side * rr_t * am * a)
         g = rg.evaluate(side, entry, stop, tp, eq, day_eq, peak, consec,
@@ -77,8 +82,8 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
         if not g.approved:
             i += 1
             continue
-        exit_px, j, why = c[min(i + 1 + hold, end - 1)], min(i + 1 + hold, end - 1), "Zeit"
-        for k in range(i + 1, min(i + 1 + hold, end - 1) + 1):
+        exit_px, j, why = c[min(e0 + hold, end - 1)], min(e0 + hold, end - 1), "Zeit"
+        for k in range(e0, min(e0 + hold, end - 1) + 1):
             hit_stop = (l[k] <= stop) if side == 1 else (h[k] >= stop)
             hit_tp = (h[k] >= tp) if side == 1 else (l[k] <= tp)
             if hit_stop:
@@ -88,7 +93,7 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
                 exit_px, j, why = tp, k, "Ziel"
                 break
         move = side * (exit_px / entry - 1)
-        cost = 2 * rg.COST_ONE_WAY + 0.0003 * ((j - i) / 96)
+        cost = (2 * rg.COST_ONE_WAY + 0.0003 * ((j - i) / 96)) * cost_mult
         pnl_eur = g.notional * (move - cost)
         pnl_eur = max(pnl_eur, -g.margin)                    # isolierte Margin: Verlust höchstens die Margin
         pct = pnl_eur / eq
@@ -97,7 +102,7 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
         consec = consec + 1 if pnl_eur < 0 else 0
         if pnl_eur < 0:
             last_loss_i = j
-        trades.append({"zeit": str(times[i + 1]), "seite": side, "grund": why, "pct": pct, "eur": pnl_eur,
+        trades.append({"zeit": str(times[e0]), "aus": str(times[j]), "i_ein": int(e0), "i_aus": int(j), "seite": side, "grund": why, "pct": pct, "eur": pnl_eur,
                        "rr": g.reward_risk, "bars": j - i})
         if eq < peak * (1 - rg.MAX_DRAWDOWN):
             break

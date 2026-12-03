@@ -41,6 +41,8 @@ jobs:
         run: PAPER_DIR=results/obs python run_leverage.py && cat results/obs/hebel/journal.csv
       - name: Rückprüfung Gesamtsystem (Walk-Forward, Zufallstest, Monte Carlo)
         run: python run_system_backtest.py
+      - name: Agenten-Vergleich (Ablation)
+        run: python run_system_ablation.py
       - name: Stresstests
         run: python run_stress.py
       - name: Trockenlauf Paper-Trading mit Live-Daten (nur Test, kein Zustand)

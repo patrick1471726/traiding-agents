@@ -16,7 +16,7 @@ from core.ta import all_features, align_higher, resample_ohlcv, session_features
 TFS = {"1h": ("1h", pd.Timedelta(hours=1)), "4h": ("4h", pd.Timedelta(hours=4)), "1d": ("1D", pd.Timedelta(days=1))}
 
 
-def prepare(df15):
+def prepare(df15, agent_w=None):
     """Berechnet je Zeitschritt Score, Bias, Konflikt und Schwankung. Unabhängig von den Parametern."""
     base = all_features(df15)
     sess = session_features(df15)
@@ -35,7 +35,7 @@ def prepare(df15):
             r = recs[tf][i]
             ops += [(tf, ta_opinion(r)), (tf, structure_opinion(r)), (tf, flow_opinion(r))]
         ops.append(("15m", session_opinion(srec[i])))
-        d = combine(ops, threshold=0.0, max_conflict=9.0)
+        d = combine(ops, threshold=0.0, max_conflict=9.0, agent_w=agent_w)
         score[i], bias[i], conflict[i] = d.score, d.bias, d.conflict
     return {"df": df15, "score": score, "bias": bias, "conflict": conflict, "atr": atr}
 
@@ -60,6 +60,9 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
             i += 1
             continue
         side = 1 if s > 0 else -1
+        if params.get("sides", "both") == "long" and side < 0 or params.get("sides", "both") == "short" and side > 0:
+            i += 1
+            continue
         if rng is not None and rng.random() < 0.5:
             side = -side
         entry = o[i + 1]
@@ -99,7 +102,7 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None):
 
 
 GRID = {"threshold": [0.2, 0.3, 0.4], "max_conflict": [0.5], "atr_mult": [1.5, 2.0, 3.0], "rr": [2.0, 3.0],
-        "atr_tf": ["1h", "4h"], "max_hold": [96, 288]}
+        "atr_tf": ["1h", "4h"], "max_hold": [96, 288], "sides": ["both", "long", "short"]}
 
 
 def grid_params(grid=GRID):

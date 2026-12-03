@@ -2,6 +2,8 @@ name: Optimierung
 
 # Endlose Strategie-Optimierung (nur Rückprüfung). Stand liegt auf dem Branch "ergebnisse-opt" und wird beim nächsten Start fortgesetzt.
 on:
+  push:
+    branches: ['opt/**']
   workflow_dispatch:
     inputs:
       max_iter:

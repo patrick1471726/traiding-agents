@@ -34,7 +34,6 @@ jobs:
           PAPER_DIR: paper
         run: |
           python run_observer.py
-          python run_active.py
       - name: Zustand speichern (Branch paper-state)
         run: |
           set -e

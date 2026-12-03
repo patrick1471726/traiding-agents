@@ -157,29 +157,12 @@ def main():
     os.makedirs(paper_dir, exist_ok=True)
     candles = fetch_candles(CONFIG.MARKET, "1d", CONFIG.BOT_FETCH_DAYS,
                             include_open=True)
-    llm = None
-    if CONFIG.USE_LLM_AGENTS and os.environ.get("ANTHROPIC_API_KEY"):
-        from agents.llm_agents import ClaudeRiskAgent
-        llm = ClaudeRiskAgent(model=CONFIG.CLAUDE_MODEL, enabled=True)
-    elif CONFIG.USE_LLM_AGENTS:
-        print("Hinweis: Claude-Agent an, aber kein ANTHROPIC_API_KEY gesetzt: "
-              "läuft ohne (Faktor 1.0)")
     today = dt.datetime.now(dt.timezone.utc).date()
-    result = run_once(candles, today, paper_dir, llm)
-    print(json.dumps(result, indent=1, default=str))
-    # Zweites Demo-Konto mit schnellerem Trend-Agenten (eigener Zustand)
-    from agents.trend_agent import FAST_MEMBERS, TrendAgent
-    fast_dir = os.path.join(paper_dir, "schnell")
-    os.makedirs(fast_dir, exist_ok=True)
-    fast_bot = TradingBot(trend=TrendAgent(FAST_MEMBERS))
-    fast = run_once(candles, today, fast_dir, None, CONFIG, fast_bot)
-    print("SCHNELL-KONTO:", json.dumps(fast, indent=1, default=str))
-    # Drittes Demo-Konto: Long/Short (Short nur simuliert)
+    # Es gibt nur noch EIN Konto: Long und Short (Short nur simuliert).
+    # Die früheren Konten (Haupt, Schnell, Aktiv) sind eingefroren, ihre Daten bleiben erhalten.
     from run_short import run_short_once
-    try:
-        print("SHORT-KONTO:", run_short_once(candles, today, os.path.join(paper_dir, "short")))
-    except Exception as exc:     # Experiment darf das Hauptkonto nie stören
-        print("SHORT-KONTO Fehler:", exc)
+    result = run_short_once(candles, today, os.path.join(paper_dir, "short"))
+    print(json.dumps(result, indent=1, default=str))
     return 0
 
 

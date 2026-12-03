@@ -1,0 +1,47 @@
+name: Nachtbetrieb
+
+# Schwankungshandel (nur Simulation): prüft den Kurs jede Minute, läuft bis ca. 5,5 Stunden, danach übernimmt der nächste Lauf.
+# Braucht viele Actions-Minuten: sinnvoll nur bei öffentlichem Repository (dort kostenlos).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 */3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    # Läuft automatisch erst, wenn das Repository öffentlich ist (Actions dort kostenlos); von Hand immer möglich.
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Bisherigen Zustand holen
+        run: |
+          mkdir -p paper
+          if git ls-remote --exit-code --heads origin paper-state > /dev/null; then
+            git fetch origin paper-state
+            git --work-tree=paper checkout origin/paper-state -- .
+          fi
+      - name: Schwankungshandel
+        env:
+          PAPER_DIR: paper
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOOP_MINUTES: '335'
+        run: python run_scalp.py
+      - name: Zustand speichern
+        if: always()
+        env:
+          PAPER_DIR: paper
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/save_state.sh

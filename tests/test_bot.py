@@ -548,3 +548,32 @@ def test_claude_status_in_journal(tmp_path):
     bad = ClaudeRiskAgent(FakeClient(exc=RuntimeError("x")), "m", True)
     r = run_paper.run_once(df, df.index[-1].date(), str(tmp_path / "b"), bad)
     assert "Claude: Fehler" in r["row"]["reasons"]
+
+
+def test_fast_account_separate_state_and_trades(tmp_path):
+    import run_paper
+    from agents.trend_agent import FAST_MEMBERS
+    df = uptrend(420)
+    today = df.index[-1].date()
+    (tmp_path / "schnell").mkdir()
+    fast_bot = TradingBot(trend=TrendAgent(FAST_MEMBERS))
+    r1 = run_paper.run_once(df, today, str(tmp_path), bot=TradingBot())
+    r2 = run_paper.run_once(df, today, str(tmp_path / "schnell"), bot=fast_bot)
+    assert r1["status"] == "ok" and r2["status"] == "ok"
+    assert (tmp_path / "state.json").exists()
+    assert (tmp_path / "schnell" / "state.json").exists()
+    # getrennte Konten: eigene Dateien
+    a = load_state(tmp_path / "state.json")["account"]
+    b = load_state(tmp_path / "schnell" / "state.json")["account"]
+    assert a["cash"] > 0 and b["cash"] > 0
+
+
+def test_fast_trend_reacts_earlier_than_standard():
+    from agents.trend_agent import FAST_MEMBERS
+    n = 300
+    c = np.concatenate([100 * np.exp(np.linspace(0, -0.6, 300)),
+                        100 * np.exp(-0.6) * np.exp(np.linspace(0, 0.15, 20))])
+    df = frame(c)
+    fast = TrendAgent(FAST_MEMBERS).exposure_series(df).iloc[-1]
+    std = TrendAgent().exposure_series(df).iloc[-1]
+    assert fast > std

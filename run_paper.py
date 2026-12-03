@@ -55,7 +55,7 @@ def _last_date(path):
     return rows[-1][0] if len(rows) > 1 else None
 
 
-def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
+def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG, bot=None):
     """candles: Tageskerzen, letzte Zeile = heutige (laufende) Kerze.
     Gibt ein dict mit dem Ergebnis zurück."""
     if cfg.LIVE_TRADING or not cfg.PAPER_TRADING:
@@ -66,7 +66,7 @@ def run_once(candles, today, paper_dir, llm_agent=None, cfg=CONFIG):
 
     path = os.path.join(paper_dir, "state.json")
     state = load_state(path)
-    bot = TradingBot(cfg=cfg)
+    bot = bot or TradingBot(cfg=cfg)
     account = PaperAccount(cfg.START_CAPITAL, fee=cfg.FEE_RATE,
                            slippage=cfg.SLIPPAGE_RATE)
     if state:
@@ -167,6 +167,13 @@ def main():
     today = dt.datetime.now(dt.timezone.utc).date()
     result = run_once(candles, today, paper_dir, llm)
     print(json.dumps(result, indent=1, default=str))
+    # Zweites Demo-Konto mit schnellerem Trend-Agenten (eigener Zustand)
+    from agents.trend_agent import FAST_MEMBERS, TrendAgent
+    fast_dir = os.path.join(paper_dir, "schnell")
+    os.makedirs(fast_dir, exist_ok=True)
+    fast_bot = TradingBot(trend=TrendAgent(FAST_MEMBERS))
+    fast = run_once(candles, today, fast_dir, None, CONFIG, fast_bot)
+    print("SCHNELL-KONTO:", json.dumps(fast, indent=1, default=str))
     return 0
 
 

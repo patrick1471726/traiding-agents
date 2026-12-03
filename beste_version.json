@@ -1,0 +1,15 @@
+{
+ "threshold": 0.2,
+ "max_conflict": 0.5,
+ "atr_mult": 2.0,
+ "rr": 3.0,
+ "atr_tf": "1h",
+ "max_hold": 192,
+ "sides": "short",
+ "bias_block": 0.1,
+ "skip_hours": [],
+ "skip_weekend": true,
+ "cooldown": 0,
+ "aw": "A_basis",
+ "tw": "T_langsam"
+}

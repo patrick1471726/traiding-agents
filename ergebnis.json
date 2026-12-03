@@ -1,0 +1,129 @@
+{
+ "iterationen": 100,
+ "beste_parameter": {
+  "threshold": 0.2,
+  "max_conflict": 0.5,
+  "atr_mult": 2.0,
+  "rr": 3.0,
+  "atr_tf": "1h",
+  "max_hold": 192,
+  "sides": "short",
+  "bias_block": 0.1,
+  "skip_hours": [],
+  "skip_weekend": true,
+  "cooldown": 0,
+  "aw": "A_basis",
+  "tw": "T_langsam"
+ },
+ "start_parameter": {
+  "threshold": 0.2,
+  "max_conflict": 0.5,
+  "atr_mult": 2.0,
+  "rr": 3.0,
+  "atr_tf": "1h",
+  "max_hold": 96,
+  "sides": "both",
+  "bias_block": 0.1,
+  "skip_hours": [],
+  "skip_weekend": false,
+  "cooldown": 0,
+  "aw": "A_basis",
+  "tw": "T_basis"
+ },
+ "aufteilung": {
+  "training": [
+   "2025-08-10 21:30:00+00:00",
+   "2026-04-08 03:00:00+00:00"
+  ],
+  "validierung": [
+   "2026-04-08 03:15:00+00:00",
+   "2026-08-06 02:00:00+00:00"
+  ],
+  "test": [
+   "2026-08-06 02:15:00+00:00",
+   "2026-12-03 22:45:00+00:00"
+  ]
+ },
+ "test_start": {
+  "stats": {
+   "trades": 60,
+   "win_rate": 0.31666666666666665,
+   "expectancy": -0.0016404002201189398,
+   "profit_factor": 0.6377395438983892,
+   "sharpe_per_trade": -0.16292900497711757,
+   "sortino_per_trade": -0.22558876119617247,
+   "max_drawdown": -0.13557679673556378,
+   "total_return": -0.09650992844427153
+  },
+  "endkonto": 271.0470214667188,
+  "mc": {
+   "end_p5": -0.2040002447971045,
+   "end_p50": -0.09764024887427064,
+   "end_p95": 0.03223373519694772,
+   "dd_p50": -0.12516669298566407,
+   "dd_p95": -0.21597671402180363,
+   "prob_loss": 0.904
+  },
+  "long": {
+   "trades": 30,
+   "win_rate": 0.3,
+   "expectancy": -0.0015982646236754672,
+   "profit_factor": 0.6192309039444758,
+   "sharpe_per_trade": -0.18124340699257743,
+   "sortino_per_trade": -0.26446865680387754,
+   "max_drawdown": -0.08860732124434656,
+   "total_return": -0.047923152292610016
+  },
+  "short": {
+   "trades": 30,
+   "win_rate": 0.3333333333333333,
+   "expectancy": -0.0016825358165624123,
+   "profit_factor": 0.6537282825646377,
+   "sharpe_per_trade": -0.14844675288444917,
+   "sortino_per_trade": -0.20221389635739306,
+   "max_drawdown": -0.08995327415338694,
+   "total_return": -0.05103241011338466
+  }
+ },
+ "test_beste": {
+  "stats": {
+   "trades": 17,
+   "win_rate": 0.47058823529411764,
+   "expectancy": 0.0009990217765049867,
+   "profit_factor": 1.231926265612867,
+   "sharpe_per_trade": 0.0814252840654997,
+   "sortino_per_trade": 0.15143942515996026,
+   "max_drawdown": -0.03830292630792653,
+   "total_return": 0.015904454279350944
+  },
+  "endkonto": 304.7713362838051,
+  "mc": {
+   "end_p5": -0.0595814457569198,
+   "end_p50": 0.0129960930140397,
+   "end_p95": 0.09941513190892923,
+   "dd_p50": -0.0357273513993866,
+   "dd_p95": -0.07232216034354803,
+   "prob_loss": 0.386
+  },
+  "long": {
+   "trades": 0
+  },
+  "short": {
+   "trades": 17,
+   "win_rate": 0.47058823529411764,
+   "expectancy": 0.0009990217765049867,
+   "profit_factor": 1.231926265612867,
+   "sharpe_per_trade": 0.0814252840654997,
+   "sortino_per_trade": 0.15143942515996026,
+   "max_drawdown": -0.03830292630792653,
+   "total_return": 0.015904454279350944
+  }
+ },
+ "test_halten": -0.11084030752137064,
+ "zufallstest_test": {
+  "real": 0.016983370200584783,
+  "random_mean": -0.05233335557494188,
+  "p_value": 0.06666666666666667,
+  "trades": 17
+ }
+}

@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "iter": 0,
- "versuche": 0,
+ "iter": 67,
+ "versuche": 67,
  "champion": {
   "threshold": 0.2,
   "max_conflict": 0.5,
@@ -19,9 +19,168 @@
  },
  "champion_seit": 0,
  "champion_status": "Startwert = aktuelle Live-Konfiguration",
- "tried": [],
+ "tried": [
+  "sides='long'",
+  "sides='short'",
+  "atr_mult=1.0",
+  "atr_mult=1.5",
+  "atr_mult=2.5",
+  "atr_mult=3.0",
+  "atr_mult=4.0",
+  "rr=1.5",
+  "rr=2.0",
+  "rr=2.5",
+  "rr=2.5|sides='short'",
+  "rr=2.5|sides='long'",
+  "rr=3.5",
+  "rr=4.0",
+  "rr=5.0",
+  "skip_weekend=True",
+  "sides='short'|skip_weekend=True",
+  "sides='long'|skip_weekend=True",
+  "skip_hours=[0, 1, 2, 3, 4, 5]",
+  "skip_hours=[22, 23, 0, 1, 2]",
+  "skip_hours=[0, 1, 2, 3, 4, 5, 6, 7]",
+  "bias_block=0.0",
+  "bias_block=0.05",
+  "bias_block=0.2",
+  "bias_block=0.3",
+  "threshold=0.1",
+  "threshold=0.15",
+  "threshold=0.25",
+  "sides='short'|threshold=0.25",
+  "sides='long'|threshold=0.25",
+  "threshold=0.3",
+  "threshold=0.35",
+  "threshold=0.4",
+  "threshold=0.5",
+  "max_conflict=0.2",
+  "max_conflict=0.2|sides='short'",
+  "max_conflict=0.2|sides='long'",
+  "max_conflict=0.3",
+  "max_conflict=0.4",
+  "max_conflict=0.6",
+  "max_conflict=0.8",
+  "aw='A_struktur_stark'",
+  "aw='A_ohne_zeiten'",
+  "aw='A_nur_struktur_flow'",
+  "aw='A_technik_schwach'",
+  "aw='A_flow_stark'",
+  "aw='A_flow_stark'|sides='short'",
+  "aw='A_flow_stark'|sides='long'",
+  "tw='T_langsam'",
+  "sides='short'|tw='T_langsam'",
+  "sides='long'|tw='T_langsam'",
+  "tw='T_schnell'",
+  "tw='T_nur_hoch'",
+  "cooldown=4",
+  "cooldown=8",
+  "cooldown=8|sides='short'",
+  "cooldown=8|sides='long'",
+  "cooldown=16",
+  "cooldown=16|sides='short'",
+  "cooldown=16|sides='long'",
+  "cooldown=32",
+  "cooldown=96",
+  "cooldown=96|sides='short'",
+  "cooldown=96|sides='long'",
+  "atr_tf='4h'",
+  "max_hold=24",
+  "max_hold=48"
+ ],
  "queue": [],
- "near": [],
+ "near": [
+  {
+   "atr_mult": 1.0
+  },
+  {
+   "atr_mult": 1.5
+  },
+  {
+   "atr_mult": 2.5
+  },
+  {
+   "atr_mult": 3.0
+  },
+  {
+   "atr_mult": 4.0
+  },
+  {
+   "rr": 2.5
+  },
+  {
+   "rr": 3.5
+  },
+  {
+   "rr": 4.0
+  },
+  {
+   "rr": 5.0
+  },
+  {
+   "skip_weekend": true
+  },
+  {
+   "skip_hours": [
+    22,
+    23,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "skip_hours": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "threshold": 0.25
+  },
+  {
+   "max_conflict": 0.2
+  },
+  {
+   "max_conflict": 0.3
+  },
+  {
+   "aw": "A_technik_schwach"
+  },
+  {
+   "aw": "A_flow_stark"
+  },
+  {
+   "tw": "T_langsam"
+  },
+  {
+   "tw": "T_nur_hoch"
+  },
+  {
+   "cooldown": 4
+  },
+  {
+   "cooldown": 8
+  },
+  {
+   "cooldown": 16
+  },
+  {
+   "cooldown": 32
+  },
+  {
+   "cooldown": 96
+  },
+  {
+   "atr_tf": "4h"
+  }
+ ],
  "datenversion": "39411ccdfaf56a90",
  "daten": {
   "von": "2021-02-20 08:30:00+00:00",
@@ -40,10 +199,605 @@
    "erzwungen": true,
    "iter_start": 0,
    "zaehlt": true
+  },
+  {
+   "start": "2026-12-04T06:00:29.884799+00:00",
+   "commit": "9198cf1384dbaa50aa8fc611766ca87c42482458",
+   "kerzen": 202450,
+   "von": "2021-02-20 08:30:00+00:00",
+   "bis": "2026-12-04 05:30:00+00:00",
+   "datenversion": "39411ccdfaf56a90",
+   "erzwungen": true,
+   "iter_start": 0,
+   "zaehlt": true,
+   "sekunden_vorbereitung": 82.3
   }
  ],
- "trial_srs_diff": [],
- "trial_srs_abs": [],
+ "trial_srs_diff": [
+  0.12784716602713483,
+  0.10481803218645351,
+  0.05674193993789296,
+  0.021540401026961968,
+  0.014599611369126565,
+  0.02716914340896064,
+  0.04168280178209804,
+  0.18629053819011288,
+  0.1390676385909514,
+  0.07001622128476082,
+  0.12686209670796833,
+  0.1317368732687371,
+  0.02192626682884616,
+  0.015247692410380412,
+  0.031904428645034726,
+  0.05603512255297078,
+  0.11863314151757591,
+  0.13277809989138634,
+  -0.01723461561004808,
+  0.01266804807537511,
+  0.014884190351801078,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  -0.14738514641102254,
+  -0.09835845469528352,
+  0.0998756613940118,
+  0.13314330807667848,
+  0.15053710218768207,
+  0.11375512048360249,
+  0.14932110525038694,
+  0.18032467448593542,
+  0.19619798995552712,
+  0.04518615773476782,
+  0.12030668652650855,
+  0.12871456026021852,
+  0.014059422974132136,
+  0.0,
+  0.0,
+  0.0,
+  -0.025320263412033393,
+  -0.03746370680531658,
+  0.0031396216272444573,
+  0.017176102369003833,
+  0.09663177467552081,
+  0.13814678207569064,
+  0.1480226552852952,
+  0.05191000247318825,
+  0.12518860655630412,
+  0.10849763552334965,
+  -0.06944377496251773,
+  0.036129121922524834,
+  0.027566423100531808,
+  0.03022695052449073,
+  0.08595297534636027,
+  0.12818371513210775,
+  0.0125363270112159,
+  0.07719851957249858,
+  0.11383338651038914,
+  0.05678664211575237,
+  0.11344044968945038,
+  0.13651550279218091,
+  0.14186699028663816,
+  0.01996379947476213,
+  -0.11201743902053346,
+  -0.07261091172397319
+ ],
+ "trial_srs_abs": [
+  -0.12949002821864153,
+  -0.14558101625207898,
+  -0.15931126219483077,
+  -0.17747929802196988,
+  -0.14974360618940344,
+  -0.13846962938357757,
+  -0.1132763262987527,
+  0.0,
+  -0.05681225816782387,
+  -0.1365197682828613,
+  -0.1031224484756463,
+  -0.09605198452674486,
+  -0.17282798820898823,
+  -0.1773136488418267,
+  -0.16489440054753332,
+  -0.16225204617968428,
+  -0.12582960378775349,
+  -0.10725657243770105,
+  -0.20066300527379569,
+  -0.1800860429306162,
+  -0.180523626697,
+  -0.18629053819011288,
+  -0.18629053819011288,
+  -0.18629053819011288,
+  -0.18629053819011288,
+  -0.25398230075434197,
+  -0.2257125852091516,
+  -0.1202840312902917,
+  -0.09631276721945886,
+  -0.07757052280197929,
+  -0.1013923679030201,
+  -0.07485156757821125,
+  -0.025553854596770557,
+  0.02556549962824568,
+  -0.16776709542601037,
+  -0.11817191113991003,
+  -0.12167760963299101,
+  -0.18406544472430925,
+  -0.18629053819011288,
+  -0.18629053819011288,
+  -0.18629053819011288,
+  -0.2131992025032958,
+  -0.19385610879498377,
+  -0.18964046888209107,
+  -0.18899668299294864,
+  -0.1238774237832283,
+  -0.09202728970126374,
+  -0.08213062049569247,
+  -0.1320005446395294,
+  -0.0912109791195769,
+  -0.10993801438507071,
+  -0.22094724720595416,
+  -0.13957635641593036,
+  -0.15102204545927378,
+  -0.15435611975945268,
+  -0.12527396904751956,
+  -0.1085744198770334,
+  -0.16749615925944844,
+  -0.12951863768891717,
+  -0.12077515499737564,
+  -0.14523404213970165,
+  -0.09155971496430837,
+  -0.07774785324639835,
+  -0.08381250914559495,
+  -0.14741209113508869,
+  -0.2863486412956717,
+  -0.23792565999195944
+ ],
  "status": "läuft",
- "hinweis": "Nur Rückprüfung. champion.json ist ein Vorschlag und wird nie automatisch übernommen."
+ "hinweis": "Nur Rückprüfung. champion.json ist ein Vorschlag und wird nie automatisch übernommen.",
+ "champion_bewertung": {
+  "fit_oos": -9.558641997933048,
+  "fit_is": -18.499916454563436,
+  "oos": {
+   "trades": 749,
+   "total_return": -0.82163,
+   "profit_factor": 0.52473,
+   "max_drawdown": -0.82675,
+   "sharpe_per_trade": -0.23784,
+   "win_rate": 0.30975,
+   "expectancy": -0.00225
+  },
+  "folds": [
+   {
+    "nr": 1,
+    "test_trades": 19,
+    "test_summe": 0.00252,
+    "train_trades": 92,
+    "train_summe": -0.26153
+   },
+   {
+    "nr": 2,
+    "test_trades": 14,
+    "test_summe": -0.04576,
+    "train_trades": 101,
+    "train_summe": -0.14616
+   },
+   {
+    "nr": 3,
+    "test_trades": 9,
+    "test_summe": -0.00743,
+    "train_trades": 100,
+    "train_summe": -0.14512
+   },
+   {
+    "nr": 4,
+    "test_trades": 13,
+    "test_summe": -0.0456,
+    "train_trades": 93,
+    "train_summe": -0.13401
+   },
+   {
+    "nr": 5,
+    "test_trades": 8,
+    "test_summe": -0.03913,
+    "train_trades": 91,
+    "train_summe": -0.13961
+   },
+   {
+    "nr": 6,
+    "test_trades": 17,
+    "test_summe": -0.03228,
+    "train_trades": 87,
+    "train_summe": -0.13691
+   },
+   {
+    "nr": 7,
+    "test_trades": 9,
+    "test_summe": -0.01537,
+    "train_trades": 81,
+    "train_summe": -0.14822
+   },
+   {
+    "nr": 8,
+    "test_trades": 18,
+    "test_summe": 0.02465,
+    "train_trades": 69,
+    "train_summe": -0.18932
+   },
+   {
+    "nr": 9,
+    "test_trades": 23,
+    "test_summe": -0.05848,
+    "train_trades": 65,
+    "train_summe": -0.14845
+   },
+   {
+    "nr": 10,
+    "test_trades": 21,
+    "test_summe": -0.02286,
+    "train_trades": 81,
+    "train_summe": -0.1432
+   },
+   {
+    "nr": 11,
+    "test_trades": 15,
+    "test_summe": -0.01665,
+    "train_trades": 86,
+    "train_summe": -0.14718
+   },
+   {
+    "nr": 12,
+    "test_trades": 14,
+    "test_summe": -0.02515,
+    "train_trades": 96,
+    "train_summe": -0.10392
+   },
+   {
+    "nr": 13,
+    "test_trades": 11,
+    "test_summe": -0.01485,
+    "train_trades": 103,
+    "train_summe": -0.14171
+   },
+   {
+    "nr": 14,
+    "test_trades": 21,
+    "test_summe": -0.05083,
+    "train_trades": 102,
+    "train_summe": -0.13185
+   },
+   {
+    "nr": 15,
+    "test_trades": 5,
+    "test_summe": -0.00453,
+    "train_trades": 112,
+    "train_summe": -0.15252
+   },
+   {
+    "nr": 16,
+    "test_trades": 9,
+    "test_summe": -0.03928,
+    "train_trades": 90,
+    "train_summe": -0.15408
+   },
+   {
+    "nr": 17,
+    "test_trades": 11,
+    "test_summe": -0.02853,
+    "train_trades": 84,
+    "train_summe": -0.13759
+   },
+   {
+    "nr": 18,
+    "test_trades": 31,
+    "test_summe": -0.02954,
+    "train_trades": 68,
+    "train_summe": -0.17071
+   },
+   {
+    "nr": 19,
+    "test_trades": 22,
+    "test_summe": -0.04209,
+    "train_trades": 79,
+    "train_summe": -0.15342
+   },
+   {
+    "nr": 20,
+    "test_trades": 10,
+    "test_summe": -0.03776,
+    "train_trades": 95,
+    "train_summe": -0.13
+   },
+   {
+    "nr": 21,
+    "test_trades": 14,
+    "test_summe": -0.03451,
+    "train_trades": 87,
+    "train_summe": -0.16368
+   },
+   {
+    "nr": 22,
+    "test_trades": 23,
+    "test_summe": -0.07985,
+    "train_trades": 90,
+    "train_summe": -0.16122
+   },
+   {
+    "nr": 23,
+    "test_trades": 17,
+    "test_summe": -0.04937,
+    "train_trades": 106,
+    "train_summe": -0.20841
+   },
+   {
+    "nr": 24,
+    "test_trades": 14,
+    "test_summe": -0.07882,
+    "train_trades": 115,
+    "train_summe": -0.2326
+   },
+   {
+    "nr": 25,
+    "test_trades": 5,
+    "test_summe": -0.02643,
+    "train_trades": 105,
+    "train_summe": -0.30585
+   },
+   {
+    "nr": 26,
+    "test_trades": 23,
+    "test_summe": -0.06657,
+    "train_trades": 88,
+    "train_summe": -0.31179
+   },
+   {
+    "nr": 27,
+    "test_trades": 20,
+    "test_summe": -0.01223,
+    "train_trades": 91,
+    "train_summe": -0.3185
+   },
+   {
+    "nr": 28,
+    "test_trades": 17,
+    "test_summe": -0.08762,
+    "train_trades": 102,
+    "train_summe": -0.29503
+   },
+   {
+    "nr": 29,
+    "test_trades": 10,
+    "test_summe": -0.02452,
+    "train_trades": 95,
+    "train_summe": -0.28351
+   },
+   {
+    "nr": 30,
+    "test_trades": 21,
+    "test_summe": -0.00586,
+    "train_trades": 94,
+    "train_summe": -0.28286
+   },
+   {
+    "nr": 31,
+    "test_trades": 16,
+    "test_summe": -0.02448,
+    "train_trades": 89,
+    "train_summe": -0.23125
+   },
+   {
+    "nr": 32,
+    "test_trades": 14,
+    "test_summe": -0.02706,
+    "train_trades": 104,
+    "train_summe": -0.1977
+   },
+   {
+    "nr": 33,
+    "test_trades": 8,
+    "test_summe": -0.04284,
+    "train_trades": 98,
+    "train_summe": -0.19404
+   },
+   {
+    "nr": 34,
+    "test_trades": 22,
+    "test_summe": -0.03437,
+    "train_trades": 90,
+    "train_summe": -0.20732
+   },
+   {
+    "nr": 35,
+    "test_trades": 12,
+    "test_summe": -0.05045,
+    "train_trades": 85,
+    "train_summe": -0.16525
+   },
+   {
+    "nr": 36,
+    "test_trades": 11,
+    "test_summe": 0.01528,
+    "train_trades": 91,
+    "train_summe": -0.18501
+   },
+   {
+    "nr": 37,
+    "test_trades": 14,
+    "test_summe": -0.05203,
+    "train_trades": 86,
+    "train_summe": -0.18722
+   },
+   {
+    "nr": 38,
+    "test_trades": 7,
+    "test_summe": -0.01881,
+    "train_trades": 81,
+    "train_summe": -0.21863
+   },
+   {
+    "nr": 39,
+    "test_trades": 5,
+    "test_summe": 0.00113,
+    "train_trades": 76,
+    "train_summe": -0.17392
+   },
+   {
+    "nr": 40,
+    "test_trades": 10,
+    "test_summe": -0.03419,
+    "train_trades": 69,
+    "train_summe": -0.17023
+   },
+   {
+    "nr": 41,
+    "test_trades": 17,
+    "test_summe": -0.03477,
+    "train_trades": 69,
+    "train_summe": -0.12649
+   },
+   {
+    "nr": 42,
+    "test_trades": 18,
+    "test_summe": -0.06363,
+    "train_trades": 53,
+    "train_summe": -0.11971
+   },
+   {
+    "nr": 43,
+    "test_trades": 16,
+    "test_summe": -0.03591,
+    "train_trades": 70,
+    "train_summe": -0.1252
+   },
+   {
+    "nr": 44,
+    "test_trades": 10,
+    "test_summe": -0.02224,
+    "train_trades": 68,
+    "train_summe": -0.15449
+   },
+   {
+    "nr": 45,
+    "test_trades": 25,
+    "test_summe": 0.00595,
+    "train_trades": 74,
+    "train_summe": -0.15678
+   },
+   {
+    "nr": 46,
+    "test_trades": 16,
+    "test_summe": -0.11794,
+    "train_trades": 82,
+    "train_summe": -0.20887
+   },
+   {
+    "nr": 47,
+    "test_trades": 13,
+    "test_summe": -0.05865,
+    "train_trades": 97,
+    "train_summe": -0.2468
+   },
+   {
+    "nr": 48,
+    "test_trades": 15,
+    "test_summe": -0.05196,
+    "train_trades": 106,
+    "train_summe": -0.26382
+   },
+   {
+    "nr": 49,
+    "test_trades": 20,
+    "test_summe": -0.00017,
+    "train_trades": 90,
+    "train_summe": -0.27328
+   },
+   {
+    "nr": 50,
+    "test_trades": 12,
+    "test_summe": -0.02863,
+    "train_trades": 91,
+    "train_summe": -0.25789
+   },
+   {
+    "nr": 51,
+    "test_trades": 4,
+    "test_summe": -0.01803,
+    "train_trades": 94,
+    "train_summe": -0.21314
+   }
+  ],
+  "seiten": {
+   "long": {
+    "anteil_im_system": {
+     "trades": 393,
+     "total_return": -0.5014,
+     "profit_factor": 0.56795,
+     "max_drawdown": -0.51098,
+     "sharpe_per_trade": -0.21592,
+     "win_rate": 0.32061,
+     "expectancy": -0.00174
+    }
+   },
+   "short": {
+    "anteil_im_system": {
+     "trades": 356,
+     "total_return": -0.64226,
+     "profit_factor": 0.4901,
+     "max_drawdown": -0.65977,
+     "sharpe_per_trade": -0.26097,
+     "win_rate": 0.29775,
+     "expectancy": -0.00283
+    }
+   }
+  },
+  "phasen": {
+   "ab/hoch": {
+    "n": 77,
+    "summe": -0.32048
+   },
+   "ab/niedrig": {
+    "n": 87,
+    "summe": -0.21681
+   },
+   "auf/hoch": {
+    "n": 47,
+    "summe": 0.01332
+   },
+   "auf/niedrig": {
+    "n": 190,
+    "summe": -0.54214
+   },
+   "seit/hoch": {
+    "n": 43,
+    "summe": -0.18316
+   },
+   "seit/niedrig": {
+    "n": 305,
+    "summe": -0.43923
+   }
+  },
+  "seiten_getrennt": {
+   "long": {
+    "trades": 394,
+    "total_return": -0.52843,
+    "profit_factor": 0.56163,
+    "max_drawdown": -0.53147,
+    "sharpe_per_trade": -0.22501,
+    "win_rate": 0.3198,
+    "expectancy": -0.00187
+   },
+   "short": {
+    "trades": 356,
+    "total_return": -0.67336,
+    "profit_factor": 0.47901,
+    "max_drawdown": -0.69109,
+    "sharpe_per_trade": -0.27859,
+    "win_rate": 0.29775,
+    "expectancy": -0.00308
+   }
+  },
+  "h1": {
+   "huerde": "H1 Datenmenge",
+   "ok": true,
+   "detail": "749 Test-Trades (nötig 60), 50/51 Folds mit >= 5 Trades"
+  }
+ }
 }

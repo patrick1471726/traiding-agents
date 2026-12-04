@@ -11,7 +11,7 @@ Stand 04.12.2026. Prüfrahmen P2 für Tagesstrategien ist freigegeben (H1–H8 f
 | H-003 | Strategie A (Tages-Trend-Ensemble) unverändert unter P2 | **verworfen – P2-3 nicht bestanden** (endgültig). Strategie A archiviert als Forschungsreferenz (`forschung/referenzen/STRATEGIE_A.md`) | `forschung/hypothesen/H-003_strategie_a.md`, `H-003_ergaenzung_1.md` | Nettoerwartung > 0 signifikant (p 0,0002). Sharpe 1,55 vs Buy-and-hold 1,22 (p 0,027, Holm 0,136) und vs fester Anteil 23 % 1,30 (p 0,067). Rückgang 22 % vs 85 % | Timing-Vorteil gegenüber festem Anteil nicht nachgewiesen (schon unkorrigiert p > 0,05) | BTC/USD Bitstamp 2011–03.12.2026, SHA-256 `74eff91f…`; Stufe B entfällt, ETH/LTC/XRP unberührt | Bericht `forschung/berichte/H-003_stufe_a.md`. Keine ETH/LTC/XRP-Daten für H-003 |
 | H-004 | Kostensenkung durch Limit-Orders (Maker statt Taker) | Idee | – | – | – | braucht Gebührenstaffel und Ausführungsdaten | Gebühren und Füllquote klären, erst danach Prüfplan |
 | H-005 | Kurzfristige Gegenbewegung nach Extrembewegungen | Idee, zurückgestellt | – | Hinweis aus H-001a: 13–33 bp < 60 bp Kosten | – | – | nur sinnvoll, wenn H-004 die Kosten deutlich senkt |
-| **H-006** | Volatilitätsgesteuerter Anteil ohne Trendfilter (Strategie A ohne Trend-Agent) | **Prüfplan zur Freigabe** | `forschung/hypothesen/H-006_volatilitaetssteuerung.md` | – | – | Stufe A: BTC täglich (vorhanden, verbraucht, nur Vorstufe). Stufe B: ETH/LTC/XRP erst nach bestandener Stufe A | Freigabe des Plans und Wahl zur Notbremse |
+| H-006 | Volatilitätsgesteuerter Anteil ohne Trendfilter (Strategie A ohne Trend-Agent, Notbremse aus) | **verworfen – P2-3 nicht bestanden** (Stufe A) | `forschung/hypothesen/H-006_volatilitaetssteuerung.md`, `H-006_spezifikation.md` | Nettoerwartung > 0 (p 0,0004). Sharpe 1,18 unter allen Benchmarks: B&H 1,22, gleiche Quote 40 % 1,26, fest 23 % 1,30 (p 0,64/0,76/0,87). Rückgang 44,9 % | alle P2-3-Differenzen negativ | BTC/USD Bitstamp, vorhandene Datei `74eff91f…`; Stufe B entfällt, ETH/LTC/XRP unberührt | Bericht `forschung/berichte/H-006_stufe_a.md`; weitere Schritte nur nach Freigabe |
 | H-007 | Trend über mehrere Kryptowerte (Querschnitt) | Idee | – | – | – | braucht Prüfmenge X | nicht vor H-003, sonst wäre X verbraucht |
 
 ## Benchmarks für Tagesstrategien
@@ -37,7 +37,7 @@ Seit 04.12.2026 gilt in P2-3 zusätzlich der **feste BTC-Anteil von 23 %** (Band
 | BTC Tresor 15m 04.09.–04.12.2026 | **nie geöffnet** |
 | BTC Bitstamp täglich 2012–2020 | Entwurf von Strategie A |
 | BTC Bitstamp täglich 2021–2026 | Holdout von Strategie A, schon ausgewertet |
-| BTC Bitstamp täglich 2011–03.12.2026 | H-003 Stufe A (1 Strategie, Abbruch bei P2-3) |
+| BTC Bitstamp täglich 2011–03.12.2026 | H-003 Stufe A und H-006 Stufe A (je 1 Lauf, Abbruch bei P2-3). Künftig mindestens 37 Versuche zählen |
 | ETH, LTC, XRP täglich | **nie** |
 
 ## Verzeichnisse

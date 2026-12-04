@@ -1,0 +1,151 @@
+{
+ "hypothese": "H-006 Stufe A",
+ "commit": "e847eb2ac869608b0575837e7075233a77446d53",
+ "spezifikation": "forschung/hypothesen/H-006_spezifikation.md",
+ "daten": {
+  "datei_sha256": "74eff91f10ae8fcf7e1ff3a2bd5cf8c55986b5dee4163ddb2a42f1736d321209",
+  "kerzen": 5587,
+  "von": "2011-08-18",
+  "bis": "2026-12-03"
+ },
+ "parameter": {
+  "ziel": 0.5,
+  "fenster": 20,
+  "hoechstanteil": 0.5,
+  "risiko": {
+   "max_drawdown": 1.0
+  },
+  "band": 0.05,
+  "fest": 0.23,
+  "fest_band": 0.05
+ },
+ "huerden": [
+  {
+   "huerde": "P2-1",
+   "ok": true,
+   "detail": "14.6 Jahre, 729 Orders (nötig ≥ 3 Jahre, ≥ 30)"
+  },
+  {
+   "huerde": "P2-2",
+   "ok": true,
+   "detail": "Mittel +0.00081/Tag, p=0.0004, Holm 0.0032"
+  },
+  {
+   "huerde": "P2-3",
+   "ok": false,
+   "detail": "Sharpe 1.178: vs (a) 1.222 p=0.6413 Holm 1.0000; vs (b, 0.40) 1.262 p=0.7614 Holm 1.0000; vs (c, 23 %) 1.303 p=0.8738 Holm 1.0000"
+  }
+ ],
+ "beschreibung": {
+  "start": "2012-04-24",
+  "h006": {
+   "tage": 5336,
+   "sharpe": 1.1778409565009487,
+   "mittel_tag": 0.0008139399038648668,
+   "cagr": 0.30357790549419006,
+   "max_dd": 0.44858318023228716,
+   "gesamtrendite": 47.21788695669566,
+   "orders": 729,
+   "einstiege": 1,
+   "ausstiege": 0,
+   "gebuehren": 503.237161238694,
+   "mittlere_quote": 0.40114457447098095,
+   "min_quote": 0.03973986329629597,
+   "max_quote": 0.5655924119702223,
+   "notbremse": "nie",
+   "endkapital": 14476.234862939167
+  },
+  "a_buy_and_hold": {
+   "tage": 5336,
+   "sharpe": 1.2219959026083078,
+   "mittel_tag": 0.00252701914776507,
+   "cagr": 0.8825086889651996,
+   "max_dd": 0.8485790761565714,
+   "gesamtrendite": 10384.537401574797,
+   "orders": 1
+  },
+  "b_gleiche_quote": {
+   "tage": 5336,
+   "sharpe": 1.262123250648843,
+   "mittel_tag": 0.00105259293783667,
+   "cagr": 0.40174080695304415,
+   "max_dd": 0.4723002933210455,
+   "gesamtrendite": 138.3674863283845,
+   "quote": 0.40114457447098095,
+   "orders": 155
+  },
+  "c_fest_23": {
+   "tage": 5336,
+   "sharpe": 1.3027947574776608,
+   "mittel_tag": 0.0006221362441482157,
+   "cagr": 0.23595074145897543,
+   "max_dd": 0.28449549058960355,
+   "gesamtrendite": 21.12999810402332,
+   "quote": 0.23,
+   "orders": 105
+  },
+  "d_strategie_a": {
+   "tage": 5336,
+   "sharpe": 1.5527559121733872,
+   "mittel_tag": 0.0007868877395853002,
+   "cagr": 0.310038438343027,
+   "max_dd": 0.22146862203435758,
+   "gesamtrendite": 50.83179474721424,
+   "orders": 780
+  }
+ },
+ "vergleiche": {
+  "mittelwert": {
+   "mittel": 0.0008139399038648668,
+   "p": 0.0003999200159968006
+  },
+  "a_buy_and_hold": {
+   "diff": -0.04415494610735915,
+   "p": 0.6412717456508699,
+   "ci90": [
+    -0.23229880423717217,
+    0.13872986684652894
+   ]
+  },
+  "b_gleiche_quote": {
+   "diff": -0.08428229414789423,
+   "p": 0.7614477104579084,
+   "ci90": [
+    -0.27354443992785477,
+    0.10255255019831798
+   ]
+  },
+  "c_fest_23": {
+   "diff": -0.12495380097671216,
+   "p": 0.8738252349530093,
+   "ci90": [
+    -0.30515969937035353,
+    0.05912999176507662
+   ]
+  },
+  "d_strategie_a_nur_bericht": {
+   "diff": -0.3749149556724385,
+   "p": 0.9884023195360928,
+   "ci90": [
+    -0.6471614006257299,
+    -0.10260913833238287
+   ]
+  },
+  "holm_streng": {
+   "mittelwert": 0.003199360127974405,
+   "a": 1.0,
+   "b": 1.0,
+   "c": 1.0,
+   "hinweis": "Holm über 8, fehlende Stufe-B-Werte als p=1"
+  }
+ },
+ "nicht_berechnet": [
+  "P2-4",
+  "P2-5",
+  "P2-6",
+  "P2-7",
+  "P2-8"
+ ],
+ "status": "verworfen – P2-3 nicht bestanden",
+ "dauer_s": 2
+}

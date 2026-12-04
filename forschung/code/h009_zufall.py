@@ -1,6 +1,6 @@
 """H-009 V-4: reproduzierbare Zufallspfade des Trend-Anteils (9 Stufen 0/8 … 8/8) und p-Wert.
 
-Festlegung: forschung/hypothesen/H-009_vorwaertstest.md (Fassung 3), Abschnitt 5. Nur Rechnung, kein Datenzugriff.
+Festlegung: forschung/hypothesen/H-009_vorwaertstest.md (Fassung 4), Abschnitt 5. Nur Rechnung, kein Datenzugriff.
 - Zufallsquelle: Python random.Random(SEED). Laut Python-Dokumentation liefert random() bei gleichem Startwert über
   Python-Versionen dieselbe Folge (Abschnitt „Notes on Reproducibility“). NumPy wird bewusst nicht verwendet.
 - Ziehung aus ganzzahligen Zählern: m = int(x · Summe), gewählt wird die erste Stufe mit kumulierter Zahl > m.
@@ -11,7 +11,7 @@ import hashlib
 import random
 
 SEED = 20261205
-SIMULATIONEN = 9999          # α·(M+1) = 0,05 · 10 000 = 500, ganzzahlig
+SIMULATIONEN = 9999          # Grund: geringe Monte-Carlo-Streuung (±0,0022 bei p = 0,05), nicht ein „exaktes“ Niveau
 STUFEN = 9
 
 

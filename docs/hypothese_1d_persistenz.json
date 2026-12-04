@@ -1,0 +1,25 @@
+{
+ "zeitraum": [
+  "2021-10-28",
+  "2026-08-04"
+ ],
+ "tage": 1742,
+ "tage_long_signal": 399,
+ "anteil_long": 0.229,
+ "phasen": 42,
+ "dauer_tage": {
+  "median": 3.0,
+  "mittel": 9.5,
+  "p25": 2.0,
+  "p75": 7.75,
+  "max": 68,
+  "anteil_1_tag": 0.238
+ },
+ "short_signal_anteil": 0.232,
+ "atr_pct_median": {
+  "1h": 0.00663,
+  "4h": 0.01383,
+  "1d": 0.03684
+ },
+ "regel_max_hold_tage": 3
+}

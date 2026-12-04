@@ -15,7 +15,7 @@ bis 4 Stunden) zeigen im Mittel sogar leicht in die falsche Richtung.**
 | | |
 |---|---|
 | Daten | Bitvavo BTC-EUR, 15-Minuten-Kerzen, 20.02.2021 bis 04.12.2026 (202 450 Kerzen). Prüfsumme `39411ccdfaf56a90`, identisch mit dem Optimierungslauf |
-| Testfenster | dieselben 51 Walk-Forward-Testfenster zu je 30 Tagen (06/2022 bis 08/2026), ausschließlich diese |
+| Testfenster | dieselben 51 Walk-Forward-Testfenster zu je 30 Tagen (28.05.2022 bis 04.08.2026), ausschließlich diese |
 | Tresor | ab 04.09.2026, **nicht verwendet** |
 | Konfiguration | Live-Standardwerte: Schwelle 0,2, Konflikt ≤ 0,5, Stop 2 × ATR(1h), Ziel 3 × Stop, max. 24 h, Risk Gate wie live |
 | Kosten | Gebühr 0,25 % + Slippage 0,05 % je Seite (0,6 % Kursbewegung je Runde) + 0,03 %/Tag Leihgebühr |

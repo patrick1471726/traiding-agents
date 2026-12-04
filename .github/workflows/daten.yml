@@ -1,10 +1,9 @@
 name: Daten
 
-# Lädt alle verfügbaren 15-Minuten-Kerzen BTC-EUR von Bitvavo (nur Lesen) und legt sie als neuen Commit auf den
-# Branch "daten-kerzen-voll" (wird nie überschrieben). Für Auswertungen ohne Netzwerkzugang. Kein Handel, keine Optimierung.
+# Branch research/forschung: Tageskerzen von Bitstamp für Prüfrahmen P2 (nur Lesen, kein Handel).
+# H-003 Stufe A: ausschließlich BTC/USD (im Skript erzwungen). Ablage als neuer Commit auf dem Branch
+# "daten-tag" (wird nie überschrieben). Nur manueller Start.
 on:
-  push:
-    branches: ['daten/**']
   workflow_dispatch:
 
 permissions:
@@ -24,25 +23,28 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - name: Kerzen laden
+      - name: Tageskerzen BTC/USD laden
         env:
-          N_CANDLES: '250000'
-        run: python run_daten.py
-      - name: Auf Branch daten-kerzen-voll ablegen (neuer Commit, kein Überschreiben)
+          PAIR: btcusd
+          OUT: forschung_daten
+        run: python -m forschung.code.daten_tag
+      - name: Auf Branch daten-tag ablegen (neuer Commit, kein Überschreiben)
         run: |
           set -e
           git config --global user.name "github-actions"
           git config --global user.email "github-actions@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin daten-kerzen-voll > /dev/null; then
-            git fetch origin daten-kerzen-voll:refs/remotes/origin/daten-kerzen-voll
-            git worktree add -B daten-kerzen-voll /tmp/out origin/daten-kerzen-voll
+          if git ls-remote --exit-code --heads origin daten-tag > /dev/null; then
+            git fetch origin daten-tag:refs/remotes/origin/daten-tag
+            git worktree add -B daten-tag /tmp/out origin/daten-tag
           else
             git worktree add --detach /tmp/out
-            git -C /tmp/out checkout --orphan daten-kerzen-voll
+            git -C /tmp/out checkout --orphan daten-tag
             git -C /tmp/out rm -rfq . || true
           fi
-          cp results/candles_15m.csv.gz /tmp/out/
+          ts=$(date -u +%Y%m%dT%H%M)
+          mkdir -p /tmp/out/$ts
+          cp forschung_daten/* /tmp/out/$ts/
           cd /tmp/out
           git add -A
-          git commit -m "Kerzen 15m $(date -u +%FT%H:%M) [skip ci]"
-          git push origin HEAD:refs/heads/daten-kerzen-voll
+          git commit -m "Tageskerzen BTC/USD $ts [skip ci]"
+          git push origin HEAD:refs/heads/daten-tag

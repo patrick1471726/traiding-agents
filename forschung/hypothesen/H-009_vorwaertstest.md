@@ -1,10 +1,11 @@
-# H-009: Prospektiver Vorwärtstest Strategie A gegen festen Anteil 23 % (Prüfplan zur Freigabe, Fassung 3)
+# H-009: Prospektiver Vorwärtstest Strategie A gegen festen Anteil 23 % (Prüfplan zur Freigabe, Fassung 4)
 
-Stand 04.12.2026. **Prüfplan zur abschließenden Freigabe, noch nicht freigegeben.** Frühere Fassungen sind in der Git-Historie
-erhalten (Fassung 1 `a82dc52`, Fassung 2 `fe4496d`). Was sich geändert hat, steht in `forschung/berichte/H-009_aenderungsbericht.md`.
+Stand 04.12.2026. **Prüfplan zur abschließenden Freigabe, noch nicht freigegeben.** Frühere Fassungen sind in der
+Git-Historie erhalten (Fassung 1 `a82dc52`, Fassung 2 `fe4496d`, Fassung 3 `2be3a8f`). Was sich geändert hat, steht in
+`forschung/berichte/H-009_aenderungsbericht.md`. Der Freigabebericht steht in `forschung/berichte/H-009_freigabebericht.md`.
 
-Es wurden keine Daten geladen und keine Renditen berechnet. Es wurde nichts aktiviert, und auf `main` wurde nichts
-geändert. Die Funding-Beobachtung ist Teil F. Sie ist festgelegt in `H-009_ergaenzung_funding.md` (Fassung 4) und bleibt
+Es wurden keine Daten erhoben und keine Renditen berechnet. Es wurde nichts aktiviert, und auf `main` wurde nichts
+geändert. Die Funding-Beobachtung ist Teil F. Sie ist festgelegt in `H-009_ergaenzung_funding.md` (Fassung 5) und bleibt
 eine eigenständige Beobachtungsstudie.
 
 ## 0. Verbindliche Grenzen
@@ -13,9 +14,12 @@ eine eigenständige Beobachtungsstudie.
   Merges.
 - Strategie A bleibt unverändert. H-003 bleibt endgültig „verworfen – P2-3 nicht bestanden“. H-009 ändert daran nichts.
 - Es werden keine historischen BTC-Renditen ausgewertet. Daten vor dem 05.12.2026 dienen nur als Vorlauf der Indikatoren
-  und für die vorab festgelegten Eingangsgrößen in Abschnitt 4 und 5. Aus ihnen wird keine Rendite berechnet.
+  und für die bereits abgeschlossene Kalibrierung in Abschnitt 5.2. Aus ihnen wird keine Rendite berechnet.
 - ETH, LTC und XRP bleiben unberührt. Der Tresor bleibt geschlossen.
 - Kein Ergebnis wird automatisch übernommen.
+- **Alle Kalibrierungen, Startwerte, Schwellen und Entscheidungsregeln stehen vor der Freigabe fest.** Sie sind als Code
+  geschrieben und mit künstlichen Daten getestet (Abschnitt 12). **Nach der Freigabe wird nichts mehr kalibriert,
+  geschätzt oder angepasst.**
 - **Alle Regeln dieses Plans gelten ab Testbeginn unverändert.**
 
 ## 1. Hypothese
@@ -44,18 +48,19 @@ Timing.**
 | Konto | Startkapital 300, Gebühr 0,25 %, Slippage 0,05 % je Order. Nur Long, Spot |
 | Ausführung | Entscheidung aus Kerzen bis t−1, Order zur Eröffnung t |
 | Kontostart | 05.12.2026 zur Eröffnung, 100 % Bargeld. Aufbau in Schritten von höchstens 5 % je Tag, wie in H-003 |
-| Code-Stand | Commit der Freigabe, ausgewertet in einem Git-Worktree dieses Commits. Spätere Änderungen an `core/`, `agents/` oder `config.py` wirken nicht. Umsetzung über `h003_stufe_a.run_bot`, gegen `core/bot_backtest` auf Gleichheit getestet |
+| Code-Stand | Commit der Freigabe, ausgewertet in einem Git-Worktree dieses Commits mit `forschung/code/h009_auswertung.py`. Spätere Änderungen an `core/`, `agents/` oder `config.py` wirken nicht. Kontoführung über `h003_stufe_a.run_bot`, gegen `core/bot_backtest` auf Gleichheit getestet |
 
-## 3. Daten
+## 3. Daten und Renditedefinition
 
 | Merkmal | Festlegung |
 |---|---|
 | Quelle | Bitstamp BTC/USD, Tageskerzen, Eröffnung 00:00 UTC |
-| Prüfzeitraum | r_t = Eröffnung t+1 ÷ Eröffnung t − 1 für t = 05.12.2026 bis 04.12.2029, also 1 096 Tage |
-| Vorlauf | Kerzen vor dem 05.12.2026, nur für Indikatoren und die festen Eingangsgrößen aus Abschnitt 4 und 5 |
-| Abruf | einmalig nach dem 05.12.2029 mit dem bestehenden manuellen Workflow `daten.yml`. Kerzen danach werden abgeschnitten. Die Prüfsumme wird protokolliert |
+| Prüfzeitraum | Kerzen 05.12.2026 bis 04.12.2029 einschließlich, also **1 096 Tage** |
+| Kontorendite | **R_t = E_t ÷ E_{t−1} − 1**, E_t = Kontowert zum Schlusskurs der Kerze t, für t = 05.12.2026 … 04.12.2029. E am Schluss der letzten Kerze vor Beginn (04.12.2026) = 300 in bar. Die erste Rendite enthält also die erste Order samt Kosten. Gleiche Definition für A, alle Benchmarks, (d), Zufallsstrategien und Stresstests |
+| Vorlauf | Kerzen vor dem 05.12.2026, nur für Indikatoren |
+| Maßgeblicher Abruf | einmalig **frühestens am 06.12.2029** mit dem bestehenden manuellen Workflow `daten.yml` (dann ist auch die Kerze 05.12.2029 abgeschlossen, die Teil F braucht). Kerzen nach dem 04.12.2029 schneidet die Auswertung ab. Die Prüfsumme wird protokolliert. Fehlt die Kerze 04.12.2029, bricht die Auswertung ab |
 | Sicherungsabruf | einmal beim 12-Monats-Zwischenstand, nur zur Sicherung und zum Vergleich. Maßgeblich ist der Endabruf |
-| Lücken | Einzelne fehlende Kerzen werden protokolliert, die Position bleibt über die Lücke unverändert. Bei mehr als 2 % fehlenden Tagen: „nicht ausreichend bewertbar“. Kein Wechsel der Kursquelle |
+| Lücken | Eine fehlende Kerze wird protokolliert, die Position bleibt über die Lücke unverändert, die folgende Rendite umfasst die Lücke. **Mehr als 21 fehlende Tage** (2 % von 1 096 = 21,92): „nicht ausreichend bewertbar“. Kein Wechsel der Kursquelle |
 | Stichtag-Regel | Der Prüfzeitraum beginnt am 05.12.2026, auch bei späterer Freigabe. Bedingung: Der Plan wird unverändert freigegeben, und niemand hat die Kerzen ab 05.12.2026 angesehen. Wird der Plan danach inhaltlich geändert, beginnt der Zeitraum am Tag nach der Freigabe der Änderung und endet 3 Jahre später |
 | Sichtbarkeit | **Das Repository ist öffentlich.** Kursdaten auf `daten-tag` und Workflow-Protokolle sind öffentlich einsehbar |
 
@@ -91,9 +96,8 @@ Timing.**
    - 300 Pfade, 1 097 Tage, fette Ränder (t-Verteilung, 3 Freiheitsgrade), Tagesstreuung 3,5 %.
    - Absolute Sharpe-Differenz der beiden Konten: Median **0,00006**, 95-%-Quantil **0,025**, Höchstwert 0,090.
    - Das sind Zahlen zur Größenordnung, keine Marktdaten.
-   - Die Auflösung des Tests liegt bei etwa ±0,6 (90-%-Intervall). Der typische Unterschied liegt also um Größenordnungen
-     darunter, auch der seltene Höchstwert ist klein.
-   - Diese Streuung stammt allein aus der Zufälligkeit der Band-Tage. Sie steckt in jedem Band-Benchmark, auch in (c).
+   - Die Auflösung des Tests liegt bei etwa ±0,6 (90-%-Intervall). Der typische Unterschied liegt um Größenordnungen
+     darunter.
 3. **Folgerung:**
    - Ein eigener Test gegen (b) wäre praktisch derselbe Test wie gegen (c).
    - (b) wird nicht getrennt getestet. Der Vergleich gegen (c) erfüllt P2-3 (b) mit vorab bestimmter Quote.
@@ -103,12 +107,14 @@ Timing.**
 - Hält Strategie A in den Testjahren im Mittel deutlich mehr oder weniger als 23 %, ist (c) kein Vergleich mit gleicher
   Quote mehr.
 - Das wird hingenommen, weil eine nachträgliche Anpassung ausgeschlossen ist.
-- Der tatsächliche mittlere Anteil von A wird berichtet. Ebenso nachrichtlich der Sharpe eines 23,082-%-Kontos, ohne Test.
+- Der tatsächliche mittlere Anteil von A wird berichtet. Ebenso nachrichtlich der Sharpe eines 23,0823-%-Kontos, ohne
+  Test.
 
 ### 4.3 Nur berichtet
 
-- (d) **Trendfilter allein:** Anteil = Trend-Anteil × 0,5 über denselben Risiko-Agenten, ohne Schwankungsfaktor und
-  Bremse.
+- (d) **Trendfilter allein:** Zielanteil = Trend-Anteil der Kerze t−1 über denselben Risiko-Agenten (also × 0,5), ohne
+  Schwankungsfaktor und Bremse.
+- Kennzahlen je Kalenderjahr für A, (a) und (c).
 - Der Paper-Betrieb auf Bitvavo wird **nicht** ausgewertet.
 
 ## 5. V-4: Zufallsstrategie, vollständig und reproduzierbar festgelegt
@@ -124,159 +130,227 @@ V-4 prüft, ob das **Trend-Timing** von A besser ist als ein zufälliger Trend-A
 Beharrlichkeit. Schwankungsfaktor, Bremse, Risiko-Agent, Umschichtung, Konto und Kosten bleiben identisch. Getestet wird
 also gezielt der Trend-Baustein.
 
-### 5.2 Kalibrierung: Startverteilung und Übergänge
+### 5.2 Kalibrierung: abgeschlossen vor der Freigabe
+
+| Merkmal | Festlegung und Ergebnis |
+|---|---|
+| Code | `forschung/code/h009_kalibrierung.py` |
+| Eingabe | Datei der H-003-Prüfung (BTC/USD Bitstamp, SHA-256 `74eff91f…d321209`, geprüft), geladen mit `h003_stufe_a.load` (Kerzen ab 04.12.2026 abgeschnitten) |
+| Berechnet | nur u = `TrendAgent(MEMBERS).exposure_series(df)` und k = round(8·u). Abbruch bei NaN oder nicht ganzzahligem 8·u (trat nicht auf). **Keine Rendite, kein Kontowert, kein Sharpe** |
+| Zeitraum | Kerzen 24.04.2012 bis 03.12.2026 einschließlich: **5 337 Kerzen, 5 336 Übergänge, keine Lücke**. Fassung 3 nannte 5 336 und 5 335; das war ein Zählfehler |
+| Ergebnis | `forschung/ergebnisse/H-009/v4_kalibrierung.json` (ganzzahlig, mit Eingabe-SHA, Code-Commit und Python-Version) |
+| Prüfsumme aller 9 999 Pfade | SHA-256 **`5e84b30af3526dda555d2582d294c597457a23fea151435d589117060f3d26a9`**. Die Auswertung bricht ab, wenn die Pfade davon abweichen |
+
+**Startverteilung c (Häufigkeit der Stufen):**
+
+| Stufe k | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| c_k | 1018 | 618 | 225 | 221 | 189 | 262 | 437 | 792 | 1575 |
+
+**Übergänge C (Kerze d−1 → Kerze d):**
+
+| von \ nach | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Summe |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **0** | 971 | 44 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 1017 |
+| **1** | 43 | 522 | 42 | 6 | 3 | 2 | 0 | 0 | 0 | 618 |
+| **2** | 4 | 43 | 148 | 20 | 6 | 4 | 0 | 0 | 0 | 225 |
+| **3** | 0 | 7 | 25 | 165 | 18 | 5 | 1 | 0 | 0 | 221 |
+| **4** | 0 | 1 | 4 | 15 | 132 | 30 | 6 | 1 | 0 | 189 |
+| **5** | 0 | 1 | 2 | 11 | 22 | 184 | 38 | 4 | 0 | 262 |
+| **6** | 0 | 0 | 1 | 3 | 6 | 28 | 335 | 59 | 5 | 437 |
+| **7** | 0 | 0 | 1 | 0 | 2 | 6 | 49 | 692 | 42 | 792 |
+| **8** | 0 | 0 | 0 | 0 | 0 | 3 | 8 | 36 | 1528 | 1575 |
+
+Zeile 0 summiert sich auf 1 017 statt 1 018, weil die letzte Kerze (03.12.2026) Stufe 0 hat und keinen Nachfolger.
+
+### 5.3 Ziehung (Code `forschung/code/h009_zufall.py`)
 
 | Merkmal | Festlegung |
 |---|---|
-| Eingabe | Datei der H-003-Prüfung (BTC/USD Bitstamp, SHA-256 `74eff91f…d321209`), geladen mit `h003_stufe_a.load` (Prüfsumme geprüft, Kerzen ab 04.12.2026 abgeschnitten) |
-| Trend-Anteil | u = `TrendAgent(MEMBERS).exposure_series(df)`, Stufe k = round(8·u). Alle 8 Signale sind ja/nein, also k ∈ {0, …, 8}. Tritt ein anderer Wert oder NaN auf, wird abgebrochen und dir berichtet |
-| Zeitraum | Kerzen vom 24.04.2012 bis 03.12.2026 einschließlich, also 5 336 Kerzen und 5 335 Übergänge |
-| Startverteilung π | **ganzzahlige** Häufigkeiten c_k der Stufen über diese Kerzen |
-| Übergänge P | **ganzzahlige** Zählungen C[k][l] aller Paare (Kerze d−1 → Kerze d) in diesem Zeitraum |
-| Keine Rendite | Es wird keine Rendite berechnet, nur das Signal |
-| Ablage | c und C als Ganzzahlen in `forschung/ergebnisse/H-009/v4_kalibrierung.json`, mit Eingabe-SHA, Code-Commit und Python-Version. Committet **vor** jedem Abruf von Kerzen ab 05.12.2026 |
-
-### 5.3 Ziehung (Code `forschung/code/h009_zufall.py`, Tests `tests/test_h009_zufall.py`)
-
-| Merkmal | Festlegung |
-|---|---|
-| Zufallsquelle | Python `random.Random(20261205)`. Laut Python-Dokumentation („Notes on Reproducibility“) liefert `random()` bei gleichem Startwert über Python-Versionen dieselbe Folge. NumPy wird bewusst **nicht** verwendet, weil dessen `Generator` keine solche Garantie über Versionen gibt |
-| Ziehungsregel | x = `random()`, m = int(x · Summe der Zeile), gewählt wird die erste Stufe mit kumulierter Zahl > m. Gerechnet wird nur mit den ganzzahligen Zählern, ohne gerundete Wahrscheinlichkeiten |
+| Zufallsquelle | Python `random.Random(20261205)`, nur `random()`. Laut Python-Dokumentation („Notes on Reproducibility“) liefert `random()` bei gleichem Startwert über Python-Versionen dieselbe Folge. NumPy wird für Zufallszahlen **nicht** verwendet |
+| Ziehungsregel | x = `random()`, m = int(x · Summe der Zeile), gewählt wird die erste Stufe mit kumulierter Zahl > m. Nur ganzzahlige Zähler |
 | Reihenfolge | Simulation 1 bis 9 999. Je Simulation: eine Zufallszahl für den Start (aus c), dann 1 095 Zahlen für die Übergänge. Jeder Schritt verbraucht genau eine Zahl, auch in einer Zeile ohne Beobachtung; dort bleibt die Stufe gleich |
-| Zeitbezug | Der Pfad belegt die Kerzen 04.12.2026 bis 03.12.2029. Die Stufe der Kerze t−1 bestimmt wie bei A den Zielanteil zur Eröffnung t |
-| Prüfbarkeit | SHA-256 über alle 9 999 Pfade im Ergebnis. Festwerte für eine Testkonfiguration sind als Regressionstest festgeschrieben |
+| Zeitbezug | Pfadstelle j gehört zur Kerze 04.12.2026 + j Tage (j = 0 … 1 095). Die Stufe der Kerze t−1 bestimmt wie bei A den Zielanteil zur Eröffnung t. Fehlt eine Kerze, gilt wie bei A die Stufe der letzten vorhandenen Kerze |
+| Prüfbarkeit | Prüfsumme siehe 5.2. Festwerte für eine Testkonfiguration sind als Regressionstest festgeschrieben |
 
 ### 5.4 Position, Umschichtung, Kosten, Vorgriff
 
-- **Zielanteil:** k/8 × min(1; 0,5 ÷ σ20) × Bremse × 0,5. σ20 und Bremse kommen aus Kerzen bis t−1, wie bei A.
-- **Umsetzung:** `TradingBot` mit einem Trend-Agenten, dessen einziges Mitglied den Zufallsanteil liefert. Ausführung über
-  `run_bot`:
-  - Band 5 Prozentpunkte, Kauf- und Verkaufsschritt je 5 %,
-  - Mindestorder 5, Tagesverlustgrenze 2 %, Notbremse 30 %,
-  - Order zur Eröffnung.
+- **Zielanteil:** (k/8 × min(1; 0,5 ÷ σ20)) × Bremse, danach wie bei A × 0,5 im Risiko-Agenten. σ20 und Bremse kommen
+  aus Kerzen bis t−1.
+- **Gleichheit mit A ist getestet:** Setzt man statt des Zufallspfads die Stufen von A ein, entsteht exakt Strategie A
+  (gleiche Orders, gleiche Renditen).
+- **Umsetzung:** `run_bot` mit Band 5 Prozentpunkten, Kauf- und Verkaufsschritt je 5 %, Mindestorder 5,
+  Tagesverlustgrenze 2 %, Notbremse 30 %, Order zur Eröffnung.
 - **Kosten und Konto:** 0,25 % Gebühr und 0,05 % Slippage. Start am 05.12.2026 mit 300 in bar. Zielanteile vor diesem
-  Tag werden für **alle** Varianten (A, Benchmarks, Zufall) verworfen.
-- **Kein Vorgriff:**
-  - Der Zufallsanteil hängt von keinem Kurs ab.
-  - c und C stammen nur aus Kerzen bis 03.12.2026.
-  - σ20 und Bremse nutzen nur Kerzen bis t−1.
+  Tag werden für **alle** Varianten verworfen.
+- **Kein Vorgriff:** Der Zufallsanteil hängt von keinem Kurs ab. c und C stammen nur aus Kerzen bis 03.12.2026. σ20 und
+  Bremse nutzen nur Kerzen bis t−1. Ein Test prüft, dass spätere Kursänderungen keine frühere Rendite verändern.
 
-### 5.5 Auswertung
+### 5.5 p-Wert und Entscheidung
 
-- **Maßstab:** Sharpe der täglichen Kontorenditen im Prüfzeitraum, für A und jede Zufallsstrategie identisch berechnet
-  (`tagesbewertung.sharpe`, ×√365).
-- **p-Wert:** p = (Anzahl{Sharpe(R_j) ≥ Sharpe(A)} + 1) ÷ 10 000. Ein Gleichstand zählt gegen A. **Bestanden bei
-  p < 0,05**, also höchstens 498 Treffer.
+- **Prüfgröße:** Sharpe der Kontorenditen R_t im Prüfzeitraum (`tagesbewertung.sharpe`: Mittel ÷ Standardabweichung
+  mit ddof 1, × √365), für A und jede Zufallsstrategie identisch.
+- **Treffer:** T = Anzahl der Zufallsstrategien j mit Sharpe_j **≥** Sharpe_A. Ein Gleichstand zählt gegen A.
+- **p-Wert:** **p = (T + 1) ÷ (9 999 + 1)**. Nur diese Formel gilt.
+- **Entscheidung:** bestanden genau dann, wenn **p < 0,05**, also T ≤ 498 und p ≤ 0,0499. Verglichen wird der
+  ungerundete Wert.
 - V-4 steht außerhalb der Holm-Familie, wie P2-4.
 - **Nur berichtet:** Median und 95-%-Quantil der Zufalls-Sharpes, mittlere Orderzahl und mittlerer Anteil der
-  Zufallsstrategien gegenüber A.
+  Zufallsstrategien gegenüber A, Monte-Carlo-Intervall (Abschnitt 7.2).
 
-### 5.6 Reichen die Simulationen?
+### 5.6 Was 9 999 Simulationen leisten und was nicht
 
-**Ergebnis: 1 000 reichen nicht sicher. Festgelegt werden 9 999.**
+**Korrektur gegenüber Fassung 3:** Dort stand, 9 999 Simulationen hielten das Fehlerniveau exakt ein. Das ist so nicht
+richtig.
 
-| Simulationen M | Monte-Carlo-Streuung bei p = 0,05 | Fehlentscheid bei wahrem p = 0,045 | α·(M+1) |
+1. **Exaktheit hängt nicht an der Simulationszahl, sondern an der Austauschbarkeit.** Ein Monte-Carlo-Test hat nur dann
+   ein bekanntes Fehlerniveau, wenn die Prüfgröße von A unter der Nullhypothese genauso verteilt ist wie die der
+   Zufallsstrategien. Hier ist der Pfad von A aus Kursen gebildet und kein Zug aus der Markov-Kette. Die Annahme gilt
+   deshalb nur näherungsweise. **Das wahre Fehlerniveau von V-4 ist unbekannt.** Es kann über oder unter 5 % liegen.
+2. **Selbst bei Austauschbarkeit sind es 4,99 %, nicht 5 %.** Unter Austauschbarkeit ist der Rang von A unter den
+   10 000 Werten gleichverteilt. Mit der Regel p < 0,05 (T ≤ 498) wird mit Wahrscheinlichkeit 499 ÷ 10 000 = **4,99 %**
+   abgelehnt. Genau 5,00 % ergäbe nur die Regel p ≤ 0,05. Die Ganzzahligkeit von 0,05 · 10 000 = 500 spielt bei der
+   Regel „<“ keine Rolle. Das ist als Test festgeschrieben.
+3. **Was 9 999 tatsächlich verbessern:** die Übereinstimmung des berechneten p mit dem p bei unendlich vielen
+   Simulationen. Die Monte-Carlo-Streuung bei p = 0,05 beträgt ±0,0022 (eine Standardabweichung) statt ±0,0069 bei
+   1 000.
+
+| Simulationen M | Streuung bei p = 0,05 | Fehlentscheid bei wahrem p = 0,045 | Größe unter Austauschbarkeit (Regel p < 0,05) |
 |---|---|---|---|
-| 1 000 | ±0,0069 | etwa 25 % | 50,05 (nicht ganzzahlig) |
-| **9 999** | **±0,0022** | **etwa 1 %** | **500 (ganzzahlig)** |
+| 1 000 | ±0,0069 | etwa 25 % | 50 ÷ 1 001 = 4,995 % |
+| **9 999** | **±0,0022** | **etwa 1 %** | **499 ÷ 10 000 = 4,99 %** |
 
-- **Exaktes Fehlerniveau:** Ist α·(M+1) ganzzahlig, hält ein solcher Simulationstest das Fehlerniveau genau ein, sofern A
-  unter der Nullhypothese mit den Zufallsstrategien austauschbar ist. Ein Test mit künstlichen Zahlen bestätigt das.
-- **Fehlentscheide:** Bei M = 1 000 würde ein wahres p von 0,045 in etwa jedem vierten Lauf als „nicht bestanden“
-  gewertet. Das ist für eine einmalige Entscheidung zu unsicher. Bei 9 999 liegt dieser Fehler bei etwa 1 %.
-- **Rechenzeit:** Ein Kontolauf über 1 500 künstliche Tage dauerte hier 0,05 s. 9 999 Läufe brauchen also grob
-  10 Minuten.
+**Zur Grenze „4,9 %“:** Eine Grenze von 4,9 % gibt es in diesem Plan nicht. Die wirksame Grenze ist **p ≤ 0,0499
+(4,99 %)**. Sie ist keine gewählte Schwelle, sondern der größte erreichbare p-Wert unter 0,05, weil p nur Vielfache von
+1 ÷ 10 000 annehmen kann. Statistisch ist das sauber: Unter Austauschbarkeit liegt das Fehlerniveau bei 4,99 % ≤ 5 %. Die
+strikte Regel „<“ wird beibehalten, weil alle P2-Hürden sie verwenden. Der Unterschied zu „≤“ beträgt 0,01 Prozentpunkte.
+Die Tabelle zeigt auch: Das Niveau unter Austauschbarkeit ist bei 1 000 und 9 999 praktisch gleich. **Der Grund für
+9 999 ist allein die geringere Monte-Carlo-Streuung**, nicht ein „exakteres“ Niveau.
+
+**Rechenzeit:** Ein Probelauf auf künstlichen Kursen mit allen 9 999 Simulationen ist in Abschnitt 12 dokumentiert.
 
 ### 5.7 Grenzen von V-4
 
-- **Markov-Kette erster Ordnung:**
-  - Sie trifft die Häufigkeit und die mittlere Verweildauer jeder Stufe genau.
-  - Längere Muster des echten Trend-Anteils trifft sie nicht, etwa monatelange Phasen zwischen 6/8 und 8/8.
-  - Die Zufallsstrategien können deshalb etwas häufiger umschichten als A. Orderzahl und Anteil werden zur Kontrolle
-    berichtet.
-- **Austauschbarkeit gilt nur näherungsweise.** Das exakte Fehlerniveau setzt voraus, dass der Pfad von A unter der
-  Nullhypothese wie ein Zufallspfad behandelt werden kann. Bei einem deterministisch aus Kursen gebildeten Signal ist das
-  nur annähernd erfüllt.
-- **Mögliche Alternative:** Blockweises Ziehen aus dem historischen Trend-Anteil (2012–2026). Das erhält längere Muster,
-  erzeugt aber künstliche Sprünge an den Blockgrenzen. Ich empfehle bei der Markov-Kette zu bleiben, weil sie einfacher
-  und vollständig prüfbar ist.
+- **Markov-Kette erster Ordnung:** Sie trifft Häufigkeit und mittlere Verweildauer jeder Stufe. Längere Muster des
+  echten Trend-Anteils trifft sie nicht. Die Zufallsstrategien können deshalb häufiger umschichten als A. Orderzahl und
+  Anteil werden zur Kontrolle berichtet.
+- **Austauschbarkeit nur näherungsweise** (5.6, Punkt 1). Ein bestandenes V-4 heißt: A schneidet besser ab als 95 % der
+  Zufallsstrategien dieses Modells. Es ist kein exakter Fehlerbeweis.
+- **Alternative** (blockweises Ziehen aus dem historischen Trend-Anteil) wird nicht verwendet: künstliche Sprünge an
+  Blockgrenzen, schwerer prüfbar.
 
-## 6. V-6: Deflated Sharpe Ratio, Vergleich N = 1, 2 und 38
+## 6. V-6: Probabilistic Sharpe Ratio gegen 0
 
-### 6.1 Rechnung (`core/significance.py`)
+### 6.1 Formel geprüft (`core/significance.py`)
 
-- **PSR:** PSR(SR*) = Φ( (SR̂ − SR*) · √(T − 1) ÷ √(1 − γ₃·SR̂ + (γ₄ − 1)/4 · SR̂²) )
-- **Schwelle:** SR* = √V · ( (1 − γ)·Φ⁻¹(1 − 1/N) + γ·Φ⁻¹(1 − 1/(N·e)) ), mit γ = 0,5772
-- Für N < 2 setzt der Code SR* = 0.
+- **PSR(SR*) = Φ( (SR̂ − SR*) · √(T − 1) ÷ √(1 − γ̂₃·SR̂ + (γ̂₄ − 1)/4 · SR̂²) )** nach Bailey und López de Prado (2012).
+  - SR̂ = Mittel ÷ Standardabweichung der **täglichen** Renditen, nicht annualisiert. T = Anzahl der Tage.
+  - γ̂₃ = Schiefe, γ̂₄ = Wölbung als **vierter standardisierter Moment (nicht Exzess)**; die Normalverteilung hat
+    γ̂₄ = 3. Der Code rechnet `mean(z**4)`, also genau diese Größe. Die Formel ist damit richtig umgesetzt.
+  - Kleiner Unterschied ohne praktische Bedeutung: SR̂ nutzt ddof 1, Schiefe und Wölbung ddof 0.
+- **DSR-Schwelle:** SR* = √V · ( (1 − γ)·Φ⁻¹(1 − 1/N) + γ·Φ⁻¹(1 − 1/(N·e)) ), γ = 0,5772 (Bailey und López de Prado
+  2014). V ist die Varianz der Sharpe-Schätzungen der Kandidaten, im selben Tagesmaßstab wie SR̂.
 
-| N | SR* (je Tag) | Bedeutung | erforderlicher Jahres-Sharpe, hypothetisch* |
-|---|---|---|---|
-| **1** | **0** | DSR = PSR gegen 0: Ist der wahre Sharpe von A größer als null? | etwa **0,95** |
-| 2 | 0,52·√V | Ist A besser als das erwartete Maximum zweier Varianten ohne Vorteil? | etwa 1,11 |
-| 38 | 2,17·√V | Ist A besser als das erwartete Maximum von 38 Varianten ohne Vorteil? | etwa 1,60 |
+### 6.2 N = 1 ist faktisch eine PSR-Prüfung
 
-\* Annahme √V = 0,30 jährlich, 3 Jahre, ohne Schiefe und Wölbung. Das ist nur eine Veranschaulichung, keine Datenaussage.
+- **Ja.** Bei N = 1 ist die Formel für SR* nicht definiert, denn Φ⁻¹(1 − 1/1) = Φ⁻¹(0) = −∞. Der Code setzt für N < 2
+  SR* = 0. Das entspricht der Theorie: Das erwartete Maximum eines einzigen Kandidaten ohne Vorteil ist 0.
+- Damit ist **DSR(N = 1) = PSR(0)**, rechnerisch identisch (als Test festgeschrieben). V geht nicht ein.
+- **V-6 wird deshalb direkt als PSR(0) festgelegt:** `h009_statistik.psr0` ruft `significance.psr(x, 0.0)`. Die
+  Bezeichnung „DSR“ entfällt für die Hürde.
+- **Begründung für N = 1** (unverändert gegenüber Fassung 3): Der DSR korrigiert eine Auswahl unter Kandidaten auf
+  **derselben** Stichprobe. Auf den neuen Daten wird nur die vorab festgelegte Strategie A bewertet. (d), die
+  Zufallsstrategien und die 30 Rasterkandidaten werden nicht ausgewählt. Die 37 früheren Versuche fanden auf anderen
+  Daten statt und verzerren den Sharpe von A auf neuen Daten nicht. Sie sind ein Grund zur zurückhaltenden Deutung,
+  gehören aber nicht in die Formel.
 
-### 6.2 Welche Zahl ist richtig? Begründung aus der Testmethodik
+### 6.3 Statistische Deutung von PSR(0)
 
-- **Was N zählt:** Der DSR korrigiert die Verzerrung, die entsteht, wenn **das berichtete Ergebnis als bestes von N
-  Kandidaten auf derselben Stichprobe ausgewählt** wird. N ist die Zahl der Kandidaten, unter denen auf diesen Daten
-  ausgewählt wird oder werden könnte. Es ist nicht die Zahl aller Rechnungen im Projekt.
-- **Was in H-009 auf den neuen Daten geschieht:**
-  - Bewertet wird **ausschließlich Strategie A**, die vor Testbeginn festgelegt ist.
-  - (d) Trendfilter wird nur berichtet. Er kann nach den Regeln dieses Plans nie zum Ergebnis von H-009 werden, auch wenn
-    er besser abschneidet.
-  - Die 9 999 Zufallsstrategien bilden nur die Nullverteilung von V-4.
-  - Die 30 Rasterkandidaten liefern nur die Streuung V für die nachrichtlichen Werte.
-  - Unter keiner dieser Rechnungen wird ausgewählt.
-- **Daraus folgt N = 1.** Es gibt keine Auswahl auf den neuen Daten, also keine Auswahlverzerrung, die zu korrigieren
-  wäre.
-- **Warum nicht N = 2:**
-  - In der letzten Fassung hatte ich N = 2 empfohlen. Dabei habe ich den Bericht über (d) mit einer Auswahl verwechselt.
-  - (d) zählt im **Versuchsregister** als Rechnung auf diesen Daten. Das Register ist Buchführung für **spätere**
-    Bewertungen: Wollte jemand später (d) oder eine andere Variante auf diesen Daten bewerten, müsste dort mit N ≥ 2
-    gerechnet werden.
-  - Für die heutige, vorab festgelegte Prüfung von A ist (d) kein Kandidat.
-  - N = 2 wäre also nicht „etwas vorsichtiger“, sondern ebenso falsch formuliert wie N = 38, nur weniger stark.
-- **Warum nicht N = 38:**
-  - Die 37 Versuche fanden auf der alten Stichprobe statt. Ihr Rauschen ist von dem der neuen Daten unabhängig.
-  - Der Sharpe von A auf neuen Daten ist unverzerrt.
-  - N = 38 testete gegen 38 Auswahlversuche, die auf diesen Daten nie stattfanden. Das echte Fehlerniveau läge weit
-    unter 5 %, und die Teststärke sänke ohne Grund.
-  - Die 37 Versuche sind Grund genug, ein positives Ergebnis zurückhaltend zu **deuten**. Für die Formel sind sie
-    nicht die richtige Größe.
+- PSR(0) ist **keine Wahrscheinlichkeit dafür, dass A einen positiven Sharpe hat**, im Sinne einer
+  Bayes-Wahrscheinlichkeit.
+- Es ist eins minus dem einseitigen, asymptotischen p-Wert eines z-Tests von H0: SR ≤ 0. Der Standardfehler des Sharpe
+  ist dabei um Schiefe und Wölbung korrigiert. **PSR(0) ≥ 0,95 bedeutet: dieser z-Test lehnt H0 zum Niveau 5 % ab.**
+- **Annahmen:** unabhängige, gleich verteilte Tagesrenditen und große Stichprobe. Serielle Abhängigkeit wird **nicht**
+  berücksichtigt.
+- Grob nötig wäre nach 3 Jahren ein Jahres-Sharpe von etwa 0,95 (ohne Schiefe und Wölbung: 1,645 ÷ √3).
 
-### 6.3 Folge für V-6
+### 6.4 Verhältnis von V-6 zu V-2: kein unabhängiger Test
 
-- **V-6 = DSR mit N = 1, also PSR gegen 0, Anforderung ≥ 0,95.**
-- **Ehrliche Einordnung:**
-  - Mit N = 1 prüft V-6 dieselbe Frage wie V-2 (wahrer Sharpe bzw. Mittelwert > 0).
-  - V-2 nutzt einen Bootstrap ohne Verteilungsannahme. V-6 ist eine parametrische Gegenprobe, die Schiefe und Wölbung
-    berücksichtigt.
-  - V-6 wird als zusätzliche Bedingung beibehalten. Er kann ein Bestehen nur verhindern, nie erleichtern; deshalb ist
-    keine weitere Korrektur nötig.
-- **Nur berichtet, ohne Hürde:** DSR mit N = 2 und N = 38. Damit sind die 37 historischen Versuche offen ausgewiesen.
-  V stammt aus den 30 Rasterkandidaten (`h003_stufe_a.trial_sharpes`) auf dem Prüfzeitraum. Sie werden nicht einzeln
-  berichtet und nicht ausgewählt.
-- **Entscheidung:** bei dir, vor der Freigabe. Meine Empfehlung ist N = 1, begründet in 6.2.
+- **Dieselbe Nullhypothese:** Mittel ≤ 0 ist gleichbedeutend mit Sharpe ≤ 0.
+- **Dieselben Daten, stark abhängige Prüfgrößen:** Beide steigen mit dem Stichprobenmittel. Die Ergebnisse sind daher
+  **stark positiv korreliert und nicht unabhängig.** Es wird nicht so getan, als wären es zwei unabhängige Belege.
+- **Eigenständiger Informationswert,** gering, aber vorhanden. Beide Verfahren fehlen an verschiedenen Stellen:
 
-## 7. Hürden
+| | V-2 (Block-Bootstrap des Mittels) | V-6 (PSR gegen 0) |
+|---|---|---|
+| Serielle Abhängigkeit | berücksichtigt (Blöcke von 20 Tagen) | nicht berücksichtigt |
+| Schiefe und Wölbung | nur implizit über die Stichprobe | ausdrücklich im Standardfehler |
+| Verteilungsannahme | keine | asymptotische Normalität |
+| Holm-Korrektur | ja (Familie mit V-3) | nein |
 
-Die Hürden werden in dieser Reihenfolge geprüft. Bei der ersten nicht bestandenen wird abgebrochen.
+- V-6 schlägt also an, wenn das Mittel zwar nach dem Bootstrap signifikant ist, die Renditen aber so schief oder
+  dickschwänzig sind, dass der Sharpe unsicherer ist, als das Mittel vermuten lässt. Das ist der einzige Fall, in dem
+  V-6 eine andere Entscheidung bringt.
+- **Fehlerniveau:** H-009 gilt nur als bestätigt, wenn **alle** Hürden bestehen. Eine weitere verpflichtende Bedingung
+  kann das Gesamtfehlerniveau nicht erhöhen, nur die Teststärke senken. Deshalb ist keine zusätzliche Korrektur nötig.
+- **Nur berichtet:** DSR mit N = 2 und N = 38. V stammt aus den 30 Rasterkandidaten (`h003_stufe_a.trial_sharpes`)
+  auf dem Prüfzeitraum. Sie werden nicht einzeln berichtet und nicht ausgewählt.
 
-| Hürde | Anforderung |
-|---|---|
-| **V-1** Datenmenge (P2-1) | 3 Jahre, mindestens 30 Orders von A, höchstens 2 % fehlende Tage. Sonst „nicht ausreichend bewertbar“ |
-| **V-2** Nettoerwartung (P2-2) | mittlere Tagesrendite nach Kosten > 0. Kreis-Blockbootstrap mit Block 20 und 5 000 Ziehungen. Holm-korrigiert p < 0,05 |
-| **V-3** Benchmarks (P2-3) | Sharpe-Differenz gegen (a) und (c), gepaarter Kreis-Blockbootstrap mit Block 20 und 5 000 Ziehungen, einseitig. **Holm über 3 p-Werte** (V-2, (a), (c)), jeder korrigiert < 0,05 |
-| **V-4** Zufallstiming | Abschnitt 5: 9 999 Simulationen, p < 0,05 |
-| **V-5** Kosten und Verzögerung (P2-5) | Kosten × 1,5, × 2 und 1 Tag später: Nettoerwartung > 0 und Sharpe ≥ Buy-and-hold (Punktschätzung) |
-| **V-6** PSR (P2-7) | DSR mit N nach 6.3 (Empfehlung N = 1) ≥ 0,95 |
+## 7. Hürden und Entscheidungsregeln
 
-**Nicht angewendet:**
-- P2-6 Phasen: nur Bericht je Kalenderjahr.
-- P2-8 Nachbarn: Auf neuen Daten wird nichts gewählt.
-- P2-9 entfällt: H-009 ist selbst die Bestätigung.
+### 7.1 Hürden
+
+Die Hürden werden in dieser Reihenfolge geprüft. Bei der ersten nicht bestandenen wird abgebrochen. Code:
+`h009_auswertung.auswerten`.
+
+| Hürde | Verfahren | Bestanden, wenn |
+|---|---|---|
+| **V-1** Datenmenge (P2-1) | Zählung | höchstens 21 fehlende Tage und mindestens 30 Orders von A im Prüfzeitraum. Sonst „nicht ausreichend bewertbar“ |
+| **V-2** Nettoerwartung (P2-2) | Kreis-Blockbootstrap der R_t von A. **Block 20, 9 999 Ziehungen, Startwert 2026120502.** T₂ = #{m* − m̂ ≥ m̂}, p₂ = (T₂ + 1) ÷ 10 000 | Holm-korrigiertes p₂ < 0,05 |
+| **V-3** Benchmarks (P2-3) | gepaarter Kreis-Blockbootstrap (gleiche Tage für A und Benchmark) der Sharpe-Differenz. **Block 20, 9 999 Ziehungen, Startwerte 2026120503 (gegen a) und 2026120504 (gegen c).** T = #{d* − d̂ ≥ d̂}, p = (T + 1) ÷ 10 000 | beide Holm-korrigierten p < 0,05 |
+| Holm | über genau **3 p-Werte**: p₂, p₃a, p₃c (`tagesbewertung.holm`), gemeinsam berechnet | |
+| **V-4** Zufallstiming | Abschnitt 5: 9 999 Simulationen, Startwert 20261205 | p < 0,05 (T ≤ 498) |
+| **V-5** Kosten und Verzögerung (P2-5) | Kosten (Gebühr und Slippage) × 1,5 und × 2, außerdem Zielanteil 1 Tag später; Buy-and-hold mit denselben Kosten | in allen drei Fällen Mittel > 0 und Sharpe ≥ Buy-and-hold (Punktschätzungen) |
+| **V-6** PSR (P2-7) | PSR(0) der täglichen R_t von A | PSR(0) ≥ 0,95 |
+
+**Bootstrap-Verfahren (`forschung/code/h009_statistik.py`):**
+- Zufallsquelle Python `random.Random(Startwert)`, nur `random()`. NumPy wird nur zum Rechnen verwendet.
+- Je Ziehung ⌈1 096 ÷ 20⌉ = 55 Blockstarts s = int(random() · n). Jeder Block umfasst die Tage s, s+1, … s+19,
+  über das Ende hinaus wieder vom Anfang (Kreis). Die Folge wird auf n Tage gekürzt.
+- **Zentrierung:** Die Bootstrap-Verteilung wird um den beobachteten Wert verschoben, damit sie die Nullhypothese
+  darstellt. Gezählt wird, wie oft die verschobene Größe den beobachteten Wert erreicht.
+- **Neu gegenüber Fassung 3:** 9 999 statt 5 000 Ziehungen, fester Startwert je Test, Python- statt NumPy-Zufallszahlen
+  (wegen der zugesicherten Wiederholbarkeit, wie bei V-4).
+- **Grenze:** Ein Bootstrap-p ist eine Näherung und kein exakter Test. Die Formel (T + 1) ÷ (B + 1) ist eine übliche,
+  leicht vorsichtige Schreibweise und begründet keine Exaktheit.
+
+### 7.2 Monte-Carlo-Fehler und Ergebnisse nahe der Schwelle
+
+**Grundsatz:** Entschieden wird ausschließlich über den einen, mit festem Startwert und fester Ziehungszahl berechneten
+p-Wert. Der Monte-Carlo-Fehler wird berichtet und kenntlich gemacht, aber er verschiebt keine Schwelle.
+
+**Warum das statistisch vertretbar ist:**
+- Bei einem Monte-Carlo-Test hebt die Zufälligkeit der Simulation das Fehlerniveau nicht an. Die Formel (T + 1) ÷ (M + 1)
+  berücksichtigt die endliche Simulationszahl bereits (Barnard 1963, Dufour 2006). Unter Austauschbarkeit bleibt das
+  Niveau bei höchstens 5 %, für jedes M.
+- Der Monte-Carlo-Fehler kostet nur Teststärke und Übereinstimmung mit dem „idealen“ p. Beides ist bei 9 999 klein.
+- Eine strengere Regel, zum Beispiel „obere Intervallgrenze < 0,05“, würde das Niveau nicht verbessern, sondern nur die
+  Teststärke senken. Sie wird deshalb nicht verwendet.
+
+**Feste Regeln für alle Monte-Carlo- und Bootstrap-Tests (V-2, V-3, V-4, Teil F1):**
+1. **Keine Wiederholung** mit anderem Startwert, **keine zusätzlichen Ziehungen**, kein Wechsel des Verfahrens, auch
+   nicht knapp an der Schwelle. Das schließt ein nachträgliches Nachrechnen bis zu einem gewünschten Ergebnis aus.
+2. **Keine Rundung vor dem Vergleich.**
+3. **Monte-Carlo-Intervall wird berichtet:** 99-%-Clopper-Pearson-Intervall für T ÷ M, also das p bei unendlich vielen
+   Ziehungen.
+4. **Kennzeichnung „grenznah“:**
+   - V-4 und F1: wenn das Intervall die Schwelle 0,05 enthält. Bei 9 999 Simulationen gilt das für T = 445 … 557, also
+     p = 0,0446 … 0,0558.
+   - V-2 und V-3: wenn sich die Holm-Entscheidung ändern würde, falls alle drei Roh-p am unteren oder am oberen Rand
+     ihres Intervalls lägen. Holm ist in jedem Roh-p monoton, daher genügen diese beiden Rechnungen.
+5. **Folge von „grenznah“:** Der Status bleibt, wie er nach Regel 1 entschieden ist. Im Bericht steht dann zum Beispiel
+   „V-3 bestanden (grenznah)“. Ein grenznah bestandenes Ergebnis wird ausdrücklich als schwacher Beleg gedeutet.
+6. **Keine Kennzeichnung** bei V-1, V-5 und V-6. Sie enthalten keinen Zufall.
 
 **Status:**
 - „bestätigt auf neuen Daten“
@@ -285,14 +359,19 @@ Die Hürden werden in dieser Reihenfolge geprüft. Bei der ersten nicht bestande
 
 Es wird nichts automatisch übernommen.
 
+**Nicht angewendet:**
+- P2-6 Phasen: nur Bericht je Kalenderjahr.
+- P2-8 Nachbarn: Auf neuen Daten wird nichts gewählt.
+- P2-9 entfällt: H-009 ist selbst die Bestätigung.
+
 ## 8. Zeitplan
 
 | Zeitpunkt | Inhalt |
 |---|---|
-| nach Freigabe | Kalibrierung c und C für V-4 (Abschnitt 5.2), Auswertungscode `h009_auswertung.py` mit Tests auf künstlichen Daten. Die Ziehung `h009_zufall.py` ist schon fertig und getestet. Committet **vor** jedem Abruf von Kerzen ab 05.12.2026 |
-| frühestens 05.12.2027 | 12-Monats-Zwischenstand, nur beschreibend: Abdeckung, Nettorendite, Sharpe, größter Rückgang von A, (a) und (c). Keine Tests, keine Statusänderung, kein Abbruch, keine Änderung. **Keine Funding-Zustände** |
-| frühestens 05.12.2029 | Endabruf, V-1 bis V-6, Bericht `forschung/berichte/H-009_vorwaertstest.md`, committet |
-| danach | Funding-Auswertung (Teil F), eigener Bericht |
+| **vor der Freigabe (erledigt)** | V-4-Kalibrierung, Pfad-Prüfsumme, Statistikverfahren, Auswertungscode `h009_auswertung.py`, F1-Auswertung `funding_auswertung.py`, alle Tests mit künstlichen Daten, Probelauf in voller Größe. **Nach der Freigabe wird nichts mehr kalibriert** |
+| frühestens 05.12.2027 | 12-Monats-Zwischenstand mit `h009_auswertung.zwischenstand`, nur beschreibend: Abdeckung, Nettorendite, Sharpe, größter Rückgang von A, (a) und (c). Keine Tests, keine Statusänderung, kein Abbruch, keine Änderung. **Keine Funding-Zustände** |
+| frühestens 06.12.2029 | Endabruf, `h009_auswertung.py` im Worktree des Freigabe-Commits, Bericht `forschung/berichte/H-009_vorwaertstest.md`, committet |
+| danach | Funding-Auswertung (Teil F) mit `funding_auswertung.py`, eigener Bericht |
 
 ## 9. Versuchsregister für die künftigen Daten
 
@@ -313,21 +392,53 @@ Jede weitere Rechnung auf Daten ab 05.12.2026 zählt als neuer Versuch und brauc
   - Tageswert = Summe der Abrechnungen eines vollständigen UTC-Tages, sonst fehlend.
   - Signal = Mittel der **gültigen** Tageswerte aus t−30 … t−1, geteilt durch ihre Anzahl, mindestens 27.
   - „Erhöht“ bedeutet über 0,06 % je Tag.
-- **Test:** einseitig, Block-Bootstrap mit Block 30, eigene Familie.
+- **Test:** einseitig, Kreis-Blockbootstrap mit Block 30, **9 999 Ziehungen, Startwert 2026120510**, gleiche Regeln
+  wie 7.2, eigene Familie.
 - **Reihenfolge:** Ausgewertet wird erst nach dem committeten H-009-Bericht. Teil F ist kein Bestandteil des H-009-Status.
-- **Ablage:** in einem **eigenen privaten Repository**. Dort läuft auch der Workflow, mit getrennten Rechten für Abruf (nur Lesen) und Ablage (nur dieses Repository). Im Handels-Repository und auf dessen `main` wird nichts geändert.
-- **Workflow:** liegt nur als inaktiver Entwurf vor. Einzelheiten in der Ergänzung, Fassung 4.
+- **Ablage:** in einem **eigenen privaten Repository** mit getrennten Rechten für Abruf (nur Lesen) und Ablage (nur
+  dieses Repository). Im Handels-Repository und auf dessen `main` wird nichts geändert.
+- **Workflow:** liegt nur als inaktiver Entwurf vor. Einzelheiten in der Ergänzung, Fassung 5.
 
 ## 11. Benötigte Entscheidungen und Freigaben
 
-1. **N für V-6** (Abschnitt 6.3, Empfehlung N = 1).
-2. **Dieser Plan** einschließlich:
+1. **Dieser Plan (Fassung 4)** einschließlich:
+   - V-6 = PSR(0), also N = 1,
    - fester Quote (b) = 0,230823, getestet über den unveränderten 23-%-Benchmark,
-   - V-4 mit 9 999 Simulationen nach Abschnitt 5,
+   - V-2 und V-3 mit 9 999 Ziehungen und festen Startwerten,
+   - V-4 mit der abgeschlossenen Kalibrierung und der Pfad-Prüfsumme aus 5.2,
+   - Entscheidungsregeln aus 7.2,
    - Stichtag-Regel.
-3. **Ergänzung F, Fassung 4** (privates Daten-Repository).
-4. **Später und getrennt, jeweils mit deiner ausdrücklichen Zustimmung:**
+2. **Ergänzung F, Fassung 5.**
+3. **Später und getrennt, jeweils mit deiner ausdrücklichen Zustimmung:**
    - Anlegen des privaten Repositorys
    - Übertragung von Code und Workflow
    - Verbindungstest
    - Aktivierung
+
+Eine Kalibrierung ist nach der Freigabe nicht mehr vorgesehen und nicht zulässig.
+
+## 12. Festwerte und Nachweise vor der Freigabe
+
+| Größe | Wert | Ort |
+|---|---|---|
+| Prüfzeitraum | 05.12.2026 – 04.12.2029, 1 096 Tage | `h009_auswertung.START`, `ENDE`, `TAGE` |
+| Fehlende Tage höchstens | 21 | `MAX_FEHLEND` |
+| Orders mindestens | 30 | `MIN_ORDERS` |
+| Benchmark (c) | 0,23, Band 0,05 | `tagesbewertung.FESTER_ANTEIL`, `FESTER_ANTEIL_BAND` |
+| (b) nur Bericht | 0,230823, Band 0,05 | `h009_auswertung.auswerten` |
+| Bootstrap | Block 20, 9 999 Ziehungen | `h009_statistik.BLOCK`, `ZIEHUNGEN` |
+| Startwerte | V-2 2026120502, V-3a 2026120503, V-3c 2026120504, V-4 20261205, F1 2026120510 (Block-60-Bericht 2026120511) | `h009_statistik.SEEDS`, `h009_zufall.SEED` |
+| Holm | 3 p-Werte, α = 0,05 | `h009_statistik.holm_mit_grenzen` |
+| V-4 | 9 999 Simulationen, p < 0,05, Pfad-Prüfsumme `5e84b30a…3d26a9` | `h009_zufall`, `v4_kalibrierung.json` |
+| V-5 | Kosten × 1,5, × 2; 1 Tag später | `h009_auswertung.STRESS` |
+| V-6 | PSR(0) ≥ 0,95 | `h009_statistik.PSR_SCHWELLE` |
+| Monte-Carlo-Intervall | 99 %, Clopper-Pearson | `h009_statistik.MC_NIVEAU` |
+| DSR nur Bericht | N = 2 und N = 38 | `h009_auswertung.DSR_NUR_BERICHT` |
+| Rechenumgebung | Python 3.13.18, NumPy 2.5.3, pandas 3.0.5 (Stand der Tests und der Kalibrierung) | Endauswertung in einer Umgebung mit genau diesen Versionen. Sind sie 2029 nicht installierbar, gelten die nächstliegenden; die Abweichung wird berichtet. Die Zufallspfade sichert die Prüfsumme unabhängig davon ab |
+
+**Tests mit künstlichen Daten** (`tests/test_h009_statistik.py`, `tests/test_h009_auswertung.py`,
+`tests/test_h009_zufall.py`, `tests/test_funding_auswertung.py`): Festwerte, Regressionswerte der Ziehungen,
+p-Formeln, Grenze T ≤ 498, Größe 4,99 % unter Austauschbarkeit, Clopper-Pearson-Intervall, Grenzkennzeichnung, PSR(0) =
+DSR(N = 1), Gleichheit der Zufallsstrategie mit A bei A-Pfad, kein Vorgriff, Kontostart in bar, Hürdenreihenfolge,
+V-1-Abbruch, Abbruch bei falscher Pfad-Prüfsumme und bei fehlender Kerze 04.12.2029, Zwischenstand ohne Tests,
+Wiederholbarkeit. Ergebnisse und Probelauf: `forschung/berichte/H-009_freigabebericht.md`.

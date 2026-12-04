@@ -1,6 +1,6 @@
 """H-009 Teil F: Berechnung der Funding-Größen (reine Rechnung, kein Netzwerk, kein Bezug zu Bot, Paper oder Live).
 
-Festlegung: forschung/hypothesen/H-009_ergaenzung_funding.md (Fassung 4), Abschnitte 4 bis 6.
+Festlegung: forschung/hypothesen/H-009_ergaenzung_funding.md (Fassung 5), Abschnitte 4 bis 6.
 - Tageswert F_d = Summe aller Abrechnungen mit Nominalzeit im UTC-Tag d, nur bei vollständigem Raster, sonst NaN.
 - Signal S_t = Mittel der GÜLTIGEN F_d, d = t-30 ... t-1, geteilt durch die Zahl der gültigen Tage (nicht durch 30),
   nur bei mindestens 27 gültigen Tagen, sonst NaN. Fehlende Tage werden weder als null gezählt noch hochgerechnet.

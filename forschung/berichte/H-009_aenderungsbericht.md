@@ -60,3 +60,18 @@ geändert.
 | V-4 | Kalibrierung mit ganzzahligen Zählern. Zufallsquelle Python `random.Random(20261205)`, statt NumPy, wegen der dokumentierten Wiederholbarkeit. Feste Ziehungsregel, Pfad-Hash, Code `h009_zufall.py` mit 8 Tests. **9 999 statt 1 000 Simulationen:** exaktes Fehlerniveau, Fehlentscheid nahe der Schwelle etwa 1 % statt 25 %. Grenzen offen benannt |
 | Repository | **Eigenes privates Repository**, Workflow läuft dort. Kein Secret, Token nur für dieses Repository. Abruf ohne Schreibrecht, Ablage ohne Projektcode. Im Handels-Repository und auf dessen `main` wird nichts geändert. Befund: Das Ruleset „Protect Main Branch“ ist deaktiviert und hat ein leeres Ziel. Rulesets in privaten Repositories erst ab GitHub Pro |
 | Tests | 336 bestanden. Neu: 8 Tests zu V-4, Workflow-Test auf die neue Rechteteilung umgestellt |
+
+---
+
+# Runde 3 (04.12.2026): Hauptplan Fassung 4, Ergänzung F Fassung 5
+
+| Punkt | Änderung |
+|---|---|
+| DSR / V-6 | Formel geprüft und richtig umgesetzt (Wölbung als vierter Moment, nicht Exzess). Bei N = 1 ist die DSR-Formel nicht definiert (Φ⁻¹(0) = −∞); der Code setzt SR* = 0. **V-6 ist deshalb direkt PSR(0)**, rechnerisch gleich DSR(N = 1). Deutung: eins minus einseitiger asymptotischer p-Wert, kein Bayes-Wert. Verhältnis zu V-2 offen dargestellt: gleiche Nullhypothese, **nicht unabhängig**; eigener Beitrag nur über Schiefe und Wölbung, dafür ohne serielle Abhängigkeit |
+| V-4 | **Korrektur:** 9 999 Simulationen halten das Niveau nicht „automatisch exakt“ ein. Exaktheit setzt Austauschbarkeit voraus, die nur näherungsweise gilt. Mit der Regel p < 0,05 beträgt die Größe unter Austauschbarkeit 499 ÷ 10 000 = 4,99 %. Die wirksame Grenze ist p ≤ 0,0499, keine gewählte „4,9 %“. p-Formel eindeutig: p = (T + 1) ÷ 10 000, T = #{Sharpe_j ≥ Sharpe_A} |
+| Monte-Carlo-Fehler | Neue Regeln (Hauptplan 7.2): Entscheidung nur über den festen p-Wert, keine Wiederholung, keine Zusatzziehungen, keine Rundung. 99-%-Clopper-Pearson-Intervall wird berichtet, Kennzeichnung „grenznah“ ohne andere Entscheidung |
+| V-2 und V-3 | 9 999 statt 5 000 Ziehungen. Feste Startwerte 2026120502, 2026120503, 2026120504. Zufallsquelle Python `random.Random` statt NumPy. Verfahren, Zentrierung und Holm über 3 p-Werte festgeschrieben in `h009_statistik.py` |
+| Kalibrierung | **vor der Freigabe abgeschlossen** (`v4_kalibrierung.json`, Code-Commit `a34199a`). Zählfehler korrigiert: 5 337 Kerzen und 5 336 Übergänge statt 5 336 und 5 335. Pfad-Prüfsumme `5e84b30a…3d26a9` steht im Plan. Aus der Liste der Schritte nach der Freigabe gestrichen |
+| Auswertungscode | `h009_auswertung.py` (V-1 bis V-6, Zwischenstand) und `funding_auswertung.py` (F1) **vor der Freigabe** geschrieben und mit künstlichen Daten getestet. Probelauf in voller Größe |
+| Widersprüche | Renditedefinition vereinheitlicht (Kontowert zum Schluss, erster Tag eingeschlossen); Endabruf frühestens 06.12.2029; V-1 = höchstens 21 fehlende Tage; F1 mit Startwert, Zufallsquelle, 9 999 Ziehungen und Regel für ungültige Ziehungen. Einzelheiten im Freigabebericht |
+| Tests | 368 bestanden (vorher 336). Neu: 13 Statistik-, 12 Auswertungs-, 7 F1-Auswertungstests |

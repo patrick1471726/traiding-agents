@@ -1,7 +1,7 @@
 """H-009 Teil F: tägliche Erfassung der Binance-BTCUSDT-Funding-Abrechnungen (nur Lesen, öffentliche Endpunkte).
 
 ENTWURF. Nicht aktiviert. Nur Standardbibliothek, keine Importe aus dem Projekt (core/, agents/, config.py), kein
-API-Schlüssel, keine Orders. Festlegung: forschung/hypothesen/H-009_ergaenzung_funding.md (Fassung 4).
+API-Schlüssel, keine Orders. Festlegung: forschung/hypothesen/H-009_ergaenzung_funding.md (Fassung 5).
 
 Modi (Umgebungsvariable MODUS):
 - verbindungstest: nur GET /fapi/v1/ping und GET /fapi/v1/time. Keine Funding-Daten, keine Ablage.

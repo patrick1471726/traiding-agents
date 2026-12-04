@@ -1,12 +1,13 @@
-# H-009, Ergänzung F: Vorab festgelegte Beobachtung von Funding Rates (Fassung 4)
+# H-009, Ergänzung F: Vorab festgelegte Beobachtung von Funding Rates (Fassung 5)
 
-Stand 04.12.2026. **Entwurf zur abschließenden Freigabe**, zusammen mit `H-009_vorwaertstest.md` (Fassung 3). Die
-Fassungen 1 bis 3 sind in der Git-Historie erhalten (Commits `c94248a`, `a82dc52`, `fe4496d`). Die Änderungen stehen in
+Stand 04.12.2026. **Entwurf zur abschließenden Freigabe**, zusammen mit `H-009_vorwaertstest.md` (Fassung 4). Die
+Fassungen 1 bis 4 sind in der Git-Historie erhalten (Commits `c94248a`, `a82dc52`, `fe4496d`, `2be3a8f`). Die Änderungen stehen in
 `forschung/berichte/H-009_aenderungsbericht.md`.
 
 Es wurden keine Funding-Daten geladen und keine Renditen berechnet. Es wurde nichts aktiviert, und auf `main` wurde nichts
-geändert. Berechnungscode, Erfassungsskript und Workflow liegen als **inaktiver Entwurf** vor, mit Tests auf künstlichen
-Daten (`tests/test_funding.py`, 18 Tests).
+geändert. Berechnungscode, Auswertungscode, Erfassungsskript und Workflow liegen als **inaktiver Entwurf** vor, mit Tests auf
+künstlichen Daten (`tests/test_funding.py`, 18 Tests; `tests/test_funding_auswertung.py`, 7 Tests). Alle Parameter,
+Startwerte und Entscheidungsregeln stehen damit vor der Freigabe fest; **es gibt keine spätere Kalibrierung**.
 
 ## 0. Verbindliche Grenzen
 
@@ -129,13 +130,26 @@ Daten (`tests/test_funding.py`, 18 Tests).
   zeitlicher Reihenfolge.
 - **Prüfgröße:** D̂ = Mittel(r | erhöht) − Mittel(r | nicht erhöht).
 - **Hypothesen:** H0: D ≥ 0. H1: D < 0. α = 0,05.
-- **Hauptverfahren:** Kreis-Blockbootstrap der Paare (r_t, Zustand_t) gemeinsam.
-  - **Block 30** (= Fensterlänge, deckt die Abhängigkeit durch überlappende Fenster ab), 10 000 Ziehungen, Startwert 0.
-  - p = (Anzahl{D* − D̂ ≤ D̂} + 1) ÷ 10 001.
-  - Eine Ziehung ohne einen der beiden Zustände ist ungültig und wird neu gezogen. Sind mehr als 5 % ungültig:
-    „nicht auswertbar“.
-- **Nur berichtet:** Block 60, 90-%-Intervall, Verschiebungstest (Versatz 60 bis N − 60), Mittel bei „negativ“, Zeiträume
-  vor und nach Änderungen.
+- **Hauptverfahren** (Code `forschung/code/funding_auswertung.py` mit `h009_statistik.gruppen_diff_test`):
+  Kreis-Blockbootstrap der Paare (r_t, Zustand_t) gemeinsam.
+  - **Block 30** (= Fensterlänge, deckt die Abhängigkeit durch überlappende Fenster ab).
+  - **9 999 gültige Ziehungen, Startwert 2026120510**, Zufallsquelle Python `random.Random`, nur `random()`, Blockstart
+    = int(random() · n). Gleiches Verfahren wie V-2 und V-3 im Hauptplan. Fassung 4 nannte 10 000 Ziehungen und
+    „Startwert 0“ ohne Zufallsquelle; das war nicht eindeutig.
+  - **p = (Anzahl{D* − D̂ ≤ D̂} + 1) ÷ 10 000.** Entscheidung: „Zusammenhang nachgewiesen“ genau dann, wenn p < 0,05,
+    ungerundet verglichen.
+  - **Ungültige Ziehungen:** Eine Ziehung ohne einen der beiden Zustände ist ungültig. Sie wird verworfen, und es wird
+    aus **demselben** Zufallsstrom weitergezogen, bis 9 999 gültige vorliegen. Sind es mehr als 499 ungültige (5 % von
+    9 999): „nicht auswertbar“.
+  - **Monte-Carlo-Fehler und grenznahe Ergebnisse:** wie Hauptplan Abschnitt 7.2. Keine Wiederholung, keine
+    zusätzlichen Ziehungen, kein anderer Startwert. 99-%-Clopper-Pearson-Intervall wird berichtet; enthält es 0,05,
+    heißt das Ergebnis „… (grenznah)“, ohne andere Entscheidung.
+- **Nur berichtet:**
+  - Block 60 mit Startwert 2026120511,
+  - 90-%-Intervall der Bootstrap-Werte D*,
+  - Verschiebungstest: alle zyklischen Versätze 60 bis N − 60 der Zustandsfolge, Anteil mit D ≤ D̂, ohne Zufall,
+  - Mittel bei „negativ“,
+  - Zeiträume vor und nach Änderungen, nur beschreibend.
 - **Getrennte Episoden:**
   - Zwischen zwei Läufen „erhöht“ müssen mindestens **30 Tage mit definiertem, nicht erhöhtem Zustand** liegen.
     Funding-Fenster getrennter Episoden überschneiden sich dann nicht.

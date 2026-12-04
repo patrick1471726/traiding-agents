@@ -1,5 +1,8 @@
 # H-009: Abschlussbericht vor der Freigabe
 
+> **Überholt** durch `forschung/berichte/H-009_freigabebericht.md` (Hauptplan Fassung 4, Ergänzung F Fassung 5).
+> Insbesondere ist die Aussage „9 999 Simulationen: exaktes Fehlerniveau“ unten **falsch**; siehe dort.
+
 Stand 04.12.2026. Gegenstand:
 - Hauptplan `forschung/hypothesen/H-009_vorwaertstest.md`, Fassung 3
 - Ergänzung `H-009_ergaenzung_funding.md`, Fassung 4

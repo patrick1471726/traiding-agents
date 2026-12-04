@@ -31,7 +31,10 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 1. ~~Prüfplan-Entwurf H-008~~ erledigt: `forschung/hypothesen/H-008_trendfilter_altcoins.md` (wartet auf Freigabe)
 2. ~~Entwurf H-011~~ erledigt: `forschung/hypothesen/H-011_risikoschicht_entwurf.md` (wartet auf Freigabe)
 3. ~~A8~~ erledigt: Zustand speichern und laden, Wiederanlauf ohne doppelte Ausführung.
-4. **Blockiert:** Alle weiteren Schritte mit Renditeberechnung oder Datenerhebung (H-008, H-009, H-011, neue Datenarten)
+4. ~~H-011~~ erledigt: kein Kandidat (`forschung/berichte/H-011_ergebnis.md`).
+5. ~~Entscheidung H-008~~ getroffen: nicht durchgeführt, Daten bleiben Reserve (E5).
+6. Abschlussbericht: `forschung/berichte/ABSCHLUSSBERICHT_2026-12-04.md`.
+7. **Blockiert:** Alle weiteren Schritte mit Renditeberechnung oder Datenerhebung (H-008, H-009, H-011, neue Datenarten)
    brauchen deine Freigabe. Ohne sie gibt es keine sinnvolle weitere Aufgabe in Gruppe A, die keine bloße Verfeinerung wäre.
 
 Zusätzlich: Recherche zur Datenverfügbarkeit, `forschung/berichte/DATENQUELLEN_MACHBARKEIT.md`.

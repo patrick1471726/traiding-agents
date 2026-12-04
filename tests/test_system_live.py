@@ -32,7 +32,7 @@ def test_account_stop_ziel_zeit():
     assert acc.check(46900.0, 10.0)["why"] == "ZIEL"
     acc.open_trade(1, evaluate(1, 50000.0, 49000.0, 53000.0, acc.equity(50000.0), 300.0, 300.0, 0), 50000.0, 49000.0, 53000.0, "t", 60)
     acc.check(50100.0, 1000.0)
-    assert acc.check(50100.0, 1100.0)["why"] == "ZEIT"
+    assert acc.check(50100.0, 10 ** 9) is None          # kein Zeitlimit mehr
 
 
 def test_loop_schreibt_entscheidung_und_zustand(tmp_path):

@@ -1,5 +1,5 @@
 """Gesamtsystem live (nur Simulation, Spielgeld): EIN Konto, Long und Short, Hebel 10.
-Jede Minute: Position überwachen (Stop-Loss, Ziel, Zeitlimit). Alle 15 Minuten: Agenten -> Decision Engine -> Risk Gate.
+Jede Minute: Position überwachen (nachgezogener Stop-Loss, Ziel); alle 5 Minuten Ausstieg, wenn das Signal dreht. Alle 15 Minuten: Agenten -> Decision Engine -> Risk Gate.
 Jeder Trade hat Stop-Loss und eine Begründung (decisions.csv). Zustand in PAPER_DIR/system."""
 
 import csv
@@ -105,6 +105,13 @@ def run_loop(paper, get_price, get_df15, get_df1d, get_fng, now_fn=lambda: dt.da
                     msl = (ts - st["last_loss_ts"]) / 60 if st["last_loss_ts"] else 1e9
                     d, stop, tp, g = plan_trade(ops, atr, price, params, eq, st["day_equity"], st["peak"],
                                                 st["consec_losses"], msl, open_positions=1 if acc.pos else 0)
+                    ev = acc.signal_exit(d.score, params["threshold"], price, stamp)
+                    if ev:
+                        _append(os.path.join(sdir, "trades.csv"), TRADES, _trade_row(ev))
+                        st["consec_losses"] = st["consec_losses"] + 1 if ev["pnl"] < 0 else 0
+                        if ev["pnl"] < 0:
+                            st["last_loss_ts"] = ts
+                        eq = acc.equity(price)
                     if acc.pos:
                         d.no_trade = d.no_trade or "Position offen"
                     traded = False

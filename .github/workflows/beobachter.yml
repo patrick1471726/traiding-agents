@@ -3,8 +3,7 @@ name: Beobachter
 # Stündliche Aufzeichnung von Kurs, Trend und Warnsignalen (kein Handel).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 * * * *'
+  # Kein Zeitplan mehr: auch übersprungene Läufe verdrängen in der Gruppe 'paper-trading' den wartenden Nachtbetrieb.
 
 permissions:
   contents: write

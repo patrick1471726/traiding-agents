@@ -1,0 +1,45 @@
+# Forschungsübersicht
+
+Zentrale Liste aller Hypothesen. Frühere Ergebnisse werden nie überschrieben, neue Zeilen kommen dazu.
+Stand 04.12.2026.
+
+| ID | Strategie | Status | Prüfplan | Ergebnis | Abbruchgrund | Daten | Nächster Schritt |
+|---|---|---|---|---|---|---|---|
+| H-001 | System v1 (Strategie B), Optimierung Lauf 1 und 2 | **verworfen** | `docs/OPTIMIERUNG.md` (H1–H8) | 500 Versuche, kein Champion-Wechsel. Champion: Profitfaktor 0,52, −0,23 % Konto je Trade | Gescheitert an H1 210×, an H2 98×, an H5 92× (Lauf 2) | Bitvavo 15m, 51 Testfenster 05/2022–08/2026, Prüfsumme `39411ccdfaf56a90` | abgeschlossen |
+| H-001a | Ursachenanalyse System v1 | **abgeschlossen** | – | Vor Kosten kein Vorteil. 15m-Signale zeigen in die falsche Richtung, Short ist vor Kosten negativ | – | wie H-001, nur Testfenster | – |
+| H-002 | System v1, Long-only, nur 1d, 3 Tage Haltedauer | **nicht ausreichend bewertbar** | `docs/HYPOTHESE_1D.md` | H1: 22/51 Fenster mit ≥ 5 Trades (nötig 34) | H1 nicht bestanden, Tresor geschlossen | wie H-001 | abgeschlossen (`docs/ABSCHLUSS_SYSTEM_V1.md`) |
+| **H-003** | Strategie A (Tages-Trend-Ensemble) unverändert unter P2 | **Prüfplan zur Freigabe** | `forschung/hypothesen/H-003_strategie_a.md` | – | – | BTC 2012–2026 (nicht unabhängig), neu: ETH, LTC, XRP 2018–2026, Vorwärtstest | Freigabe von P2, Prüfplan und Datenladen |
+| H-004 | Kostensenkung durch Limit-Orders (Maker statt Taker) | Idee | – | – | – | braucht Gebührenstaffel und Ausführungsdaten | Gebühren und Füllquote klären, erst danach Prüfplan |
+| H-005 | Kurzfristige Gegenbewegung nach Extrembewegungen | Idee, zurückgestellt | – | Hinweis aus H-001a: 13–33 bp < 60 bp Kosten | – | – | nur sinnvoll, wenn H-004 die Kosten deutlich senkt |
+| H-006 | Volatilitätsgesteuerter Anteil ohne Trendfilter | Idee | – | – | – | wie H-003 | erst nach H-003, denn sie ist ein Bestandteil von Strategie A |
+| H-007 | Trend über mehrere Kryptowerte (Querschnitt) | Idee | – | – | – | braucht Prüfmenge X | nicht vor H-003, sonst wäre X verbraucht |
+
+## Priorität und Begründung
+
+1. **H-003 zuerst.** Strategie A ist die einzige Strategie mit Tageshorizont, und dieser Horizont ist kostenverträglich.
+   Sie ist unverändert prüfbar, ohne Suchraum. Sie wurde nie signifikanzgeprüft, und ihr Ergebnis entscheidet, ob
+   Trendfolge im Projekt einen eigenen Vorteil hat.
+2. **H-004 als Voraussetzung für alles Kurzfristige.** Die Kosten von 60 bp je Runde sind der stärkste Hebel, wie
+   H-001a gezeigt hat. Bevor es eine kurzfristige Hypothese geben kann, müssen die tatsächlichen Maker-Gebühren und
+   eine realistische Füllquote geklärt sein. Beides ist **nicht** verifiziert. Ich nenne hier bewusst keine Zahlen.
+3. **H-005 und H-007 bewusst zurückgestellt.** H-005 liegt nach heutigem Stand unter den Kosten. H-007 würde die
+   unabhängige Prüfmenge X verbrauchen, die H-003 braucht.
+
+## Verbrauchte Daten (wichtig gegen Data-Snooping)
+
+| Daten | Wofür schon angesehen |
+|---|---|
+| BTC Bitvavo 15m 2021–08/2026 | H-001 (518 Versuche), H-001a, H-002 |
+| BTC Tresor 15m 04.09.–04.12.2026 | **nie geöffnet** |
+| BTC Bitstamp täglich 2012–2020 | Entwurf von Strategie A |
+| BTC Bitstamp täglich 2021–2026 | Holdout von Strategie A, schon ausgewertet |
+| ETH, LTC, XRP täglich | **nie** |
+
+## Verzeichnisse
+
+- `forschung/hypothesen/`: Prüfpläne
+- `forschung/ergebnisse/`: Rohergebnisse je Hypothese
+- `forschung/berichte/`: Berichte
+- `forschung/code/`: neuer Prüfcode
+
+Ältere Dateien unter `docs/`, `core/` und `results/` bleiben an ihrem Ort.

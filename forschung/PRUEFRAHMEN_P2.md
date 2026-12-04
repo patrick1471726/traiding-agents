@@ -1,7 +1,7 @@
 # Prüfrahmen P2 für Tagesstrategien (Entwurf, braucht Freigabe)
 
-Stand 04.12.2026. Status: **zur Freigabe vorgelegt**. Bis zur Freigabe gilt für Tagesstrategien nichts davon, und es
-wird keine Rendite einer Tagesstrategie berechnet.
+Stand 04.12.2026. Status: **freigegeben am 04.12.2026** als Prüfrahmen für Tagesstrategien. H1 bis H8 bleiben für
+Intraday-Strategien unverändert.
 
 ## Warum ein eigener Rahmen
 

@@ -42,7 +42,7 @@ P2 ist **keine Lockerung von H1 bis H8**:
 |---|---|
 | P2-1 Datenmenge | Prüfzeitraum ≥ 3 Jahre je Prüfmenge **und** ≥ 30 Positionswechsel insgesamt. Sonst „nicht ausreichend bewertbar“ |
 | P2-2 Positive Nettoerwartung | mittlere Tagesrendite nach Kosten > 0, Blockbootstrap (20 Tage) p < 0,05 |
-| P2-3 Benchmarks | Sharpe nach Kosten besser als (a) Buy-and-hold und (b) gleiche mittlere Quote ohne Timing; je gepaarter Blockbootstrap. **Holm-korrigiert** p < 0,05 über alle Hauptvergleiche des Prüfplans |
+| P2-3 Benchmarks | Sharpe nach Kosten besser als (a) Buy-and-hold, (b) gleiche mittlere Quote ohne Timing und (c) **fester BTC-Anteil 23 %** (ab 04.12.2026, siehe unten); je gepaarter Blockbootstrap. **Holm-korrigiert** p < 0,05 über alle Hauptvergleiche des Prüfplans |
 | P2-4 Zufallstiming | zyklisch verschobene Kopien derselben Positionsfolge (gleiche Quote, Haltedauer, Kosten), p < 0,05 |
 | P2-5 Kosten und Verzögerung | Kosten × 1,5, × 2 und 1 Tag später: Nettoerwartung > 0 und Sharpe ≥ Buy-and-hold |
 | P2-6 Phasen | in keiner vorab genannten Marktphase (Ära) ein Sharpe mehr als 0,5 unter Buy-and-hold |
@@ -66,3 +66,15 @@ P2 ist **keine Lockerung von H1 bis H8**:
 - Zufallstiming
 - Holm-Korrektur
 - erwartetes Höchst-Sharpe für den DSR
+
+## Ergänzung vom 04.12.2026: fester BTC-Anteil 23 % als eigener Benchmark
+
+Freigegeben nach H-003. Für jede künftige Tagesstrategie gilt zusätzlich ein Benchmark (c):
+- **fester Anteil von 23 %** des Kontos im jeweiligen Wert,
+- gekauft zur Eröffnung des ersten Prüftags,
+- nachgekauft oder verkauft nur, wenn der Anteil zur Eröffnung um mehr als 5 Prozentpunkte abweicht,
+- gleiche Kosten wie die Strategie, kein Timing.
+
+Der Wert 23 % ist der mittlere BTC-Anteil von Strategie A in H-003 und wird **nicht** mehr angepasst. Umsetzung:
+`forschung/code/tagesbewertung.py` (`FESTER_ANTEIL`) und `forschung/code/h003_stufe_a.constant_account`. Der Benchmark
+kommt zu (a) und (b) hinzu und verschärft P2-3 damit. Er ersetzt nichts.

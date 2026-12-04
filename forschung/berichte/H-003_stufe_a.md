@@ -1,6 +1,6 @@
 # H-003 Stufe A: Ergebnisbericht
 
-Stand 04.12.2026. Status: **verworfen – P2-3 nicht bestanden**. Laut Ergänzung 1 entfällt damit Stufe B: ETH, LTC und
+Stand 04.12.2026. Status: **verworfen – P2-3 nicht bestanden (endgültig)**. Laut Ergänzung 1 entfällt damit Stufe B: ETH, LTC und
 XRP wurden nicht geladen und bleiben für spätere Hypothesen unberührt. Stufe C (Vorwärtstest) ist gegenstandslos.
 
 ## 1. Ergebnis in einem Satz
@@ -29,7 +29,7 @@ besser ist als ein einfacher fester BTC-Anteil von 23 %, ist statistisch nicht n
 | mittlere Tagesrendite | +0,079 % | +0,253 % | +0,062 % |
 | mittlerer BTC-Anteil | 23,1 % | 100 % | 23,1 % |
 | Orders | 780 | 1 | 105 |
-| Gebühren und Slippage | 663 (bei 100 Startkapital) | – | – |
+| Gebühren (ohne Slippage, Startkapital 300, Endkapital 15 561) | 663,54 | – | – |
 | Notbremse ausgelöst | nie | – | – |
 
 Der feste Anteil wird nur nachgekauft oder verkauft, wenn er um mehr als das Band der Strategie (5 Prozentpunkte)
@@ -84,3 +84,9 @@ p = 1. Diese Wahl ändert das Ergebnis also nicht.
 - Am Paper-Betrieb von Strategie A ändert sich nichts. Ob ein fester Anteil die einfachere Alternative wäre, ist eine
   Frage des Risikoprofils und entscheidest du.
 - Mögliche nächste Forschungsrichtungen nennt die Übersicht. Bearbeitet wird keine ohne Freigabe.
+
+## Korrekturen
+
+- 04.12.2026: In Abschnitt 3 stand „Gebühren und Slippage 663 (bei 100 Startkapital)“. Richtig ist: 663,54 sind nur
+  die Gebühren, ohne Slippage. Das Startkapital beträgt 300 (`config.START_CAPITAL`), das Endkapital 15 561. Alle
+  Hürden und p-Werte sind davon nicht berührt. Die Slippage ist in jedem Ergebnis enthalten.

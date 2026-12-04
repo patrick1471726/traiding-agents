@@ -12,6 +12,8 @@ import numpy as np
 import pandas as pd
 
 DAYS = 365
+FESTER_ANTEIL = 0.23        # Benchmark (c) in P2-3: fester Anteil, Band 5 Prozentpunkte, gleiche Kosten (ab 04.12.2026)
+FESTER_ANTEIL_BAND = 0.05
 
 
 def position(state, delay=0):

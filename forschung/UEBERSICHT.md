@@ -15,7 +15,7 @@ Stand 04.12.2026. Prüfrahmen P2 für Tagesstrategien ist freigegeben (H1–H8 f
 | H-007 | Trend über mehrere Kryptowerte (Querschnitt) | Idee | – | – | – | braucht Prüfmenge X | nicht vor H-003, sonst wäre X verbraucht |
 | H-008 | Trendfilter allein (8 Signale von Strategie A, ohne Volatilität und Bremse), nur auf ETH/LTC/XRP | **Vorschlag, Priorität 1** | – | – | – | ETH/LTC/XRP täglich (unberührt, einmal) | Prüfplan erst nach Freigabe |
 | H-009 | Prospektiver Vorwärtsvergleich Strategie A gegen festen Anteil 23 % ab 05.12.2026 | **Vorschlag, Priorität 2** | – | – | – | künftige BTC-Tagesdaten, Auswertung nach 3 Jahren | Prüfplan erst nach Freigabe |
-| H-010 | Positionierung am Derivatemarkt (Finanzierungssätze von Perpetual-Futures) | **Vorschlag, Priorität 3** | – | – | – | neue Datenquelle, Verfügbarkeit ungeprüft | zuerst Machbarkeit der Daten, nur nach Freigabe |
+| H-010 | Positionierung am Derivatemarkt (Finanzierungssätze von Perpetual-Futures) | **Machbarkeit geprüft – Daten verfügbar, historische BTC-Timing-Hypothese nur eingeschränkt fair, zurückgestellt** | – (kein historischer Backtest) | keine Rendite berechnet | – | keine Funding-Daten geladen; Quellen und Lizenzen: `forschung/berichte/H-010_machbarkeit.md` | nur prospektive Beobachtung im Rahmen von H-009 möglich: Entwurf `forschung/hypothesen/H-009_ergaenzung_funding.md`, nicht freigegeben |
 
 ## Gemeinsame Auswertung H-003 und H-006 (BTC/USD täglich 2012–2026, nach Kosten)
 

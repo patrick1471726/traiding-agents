@@ -1,0 +1,25 @@
+Daten 2011-08-18 bis 2026-12-03, f=0.5, Kosten 0,3 % je Seite, Rückgang ohne Notbremse
+
+Basis (bestehend)  Training  48.2%/J Rückgang 22.1% Calmar 2.17 | Prüfzeit   9.4%/J Rückgang 21.0% Calmar 0.45 | Orders 780
+MACD-Bremse        Training  48.1%/J Rückgang 17.0% Calmar 2.83 | Prüfzeit   7.2%/J Rückgang 17.6% Calmar 0.41 | Orders 1080
+ATR-Stopp          Training  47.9%/J Rückgang 20.7% Calmar 2.31 | Prüfzeit   7.5%/J Rückgang 20.3% Calmar 0.37 | Orders 992
+Volumen-Bremse     Training  43.5%/J Rückgang 22.6% Calmar 1.92 | Prüfzeit   8.5%/J Rückgang 19.8% Calmar 0.43 | Orders 1041
+
+Im Training ausgewählt: MACD-Bremse
+
+--- Stresstest (alle, nur zur Information) ---
+MACD-Bremse     Kosten x2      6.1%/J Rückgang 18.8% Calmar 0.32  (Basis   8.5%/J Rückgang 21.9% Calmar 0.39)
+MACD-Bremse     1 Tag später   7.2%/J Rückgang 16.2% Calmar 0.45  (Basis   8.7%/J Rückgang 20.7% Calmar 0.42)
+MACD-Bremse     Bootstrap    höhere Rendite in 15 % der Pfade; 95-%-Rückgang 32.7 % (Basis 39.6 %); Notbremse nie
+MACD-Bremse     Kriterien [Prüfzeit, Kosten x2, Verzögerung, Bootstrap-Rendite, Bootstrap-Rückgang]: [False, False, False, False, True]
+ATR-Stopp       Kosten x2      6.5%/J Rückgang 22.0% Calmar 0.30  (Basis   8.5%/J Rückgang 21.9% Calmar 0.39)
+ATR-Stopp       1 Tag später   7.9%/J Rückgang 19.5% Calmar 0.41  (Basis   8.7%/J Rückgang 20.7% Calmar 0.42)
+ATR-Stopp       Bootstrap    höhere Rendite in 5 % der Pfade; 95-%-Rückgang 41.0 % (Basis 39.6 %); Notbremse nie
+ATR-Stopp       Kriterien [Prüfzeit, Kosten x2, Verzögerung, Bootstrap-Rendite, Bootstrap-Rückgang]: [False, False, False, False, False]
+Volumen-Bremse  Kosten x2      7.3%/J Rückgang 21.1% Calmar 0.35  (Basis   8.5%/J Rückgang 21.9% Calmar 0.39)
+Volumen-Bremse  1 Tag später   8.2%/J Rückgang 20.0% Calmar 0.41  (Basis   8.7%/J Rückgang 20.7% Calmar 0.42)
+Volumen-Bremse  Bootstrap    höhere Rendite in 27 % der Pfade; 95-%-Rückgang 38.3 % (Basis 39.6 %); Notbremse nie
+Volumen-Bremse  Kriterien [Prüfzeit, Kosten x2, Verzögerung, Bootstrap-Rendite, Bootstrap-Rückgang]: [False, False, False, False, True]
+
+ERGEBNIS: MACD-Bremse nicht aufnehmen
+Mehrfachtest-Vorbehalt: 3 neue Ideen, dazu viele frühere Tests auf derselben Prüfzeit.

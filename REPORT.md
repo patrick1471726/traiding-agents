@@ -4,7 +4,7 @@
 
 - Status: **läuft**
 - Daten: 2021-02-20 08:30:00+00:00 bis 2026-12-04 05:30:00+00:00 (202450 Kerzen, Version 39411ccdfaf56a90)
-- Iterationen gesamt: 67, Versuche gesamt (für die Mehrfachtest-Korrektur): 67
+- Iterationen gesamt: 141, Versuche gesamt (für die Mehrfachtest-Korrektur): 141
 - Walk-Forward: 51 Testfenster, Embargo 960 Kerzen, Tresor 2026-09-04 00:00:00+00:00 bis 2026-12-04 05:30:00+00:00 (Blicke: 0 von 3)
 
 ## Champion
@@ -91,9 +91,9 @@ Marktphasen (Testfenster):
 
 ## Wo Versuche scheitern
 
-- H2 besser als Champion: 32
-- H1 Datenmenge: 26
-- H5 Long/Short getrennt: 9
+- H1 Datenmenge: 73
+- H2 besser als Champion: 43
+- H5 Long/Short getrennt: 25
 
 ## Läufe (Laufzeit und Budget)
 
@@ -173,5 +173,79 @@ Marktphasen (Testfenster):
 | 65 | `{"atr_tf": "4h"}` | verworfen | verworfen | H2 besser als Champion | -8.178 | -9.559 |
 | 66 | `{"max_hold": 24}` | verworfen | verworfen | H2 besser als Champion | -14.159 | -9.559 |
 | 67 | `{"max_hold": 48}` | verworfen | verworfen | H2 besser als Champion | -11.471 | -9.559 |
+| 68 | `{"max_hold": 192}` | verworfen | verworfen | H2 besser als Champion | -7.617 | -9.559 |
+| 69 | `{"max_hold": 288}` | verworfen | verworfen | H5 Long/Short getrennt | -7.228 | -9.559 |
+| 70 | `{"max_hold": 288, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.266 | -9.559 |
+| 71 | `{"max_hold": 288, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -4.504 | -9.559 |
+| 72 | `{"max_hold": 480}` | verworfen | verworfen | H5 Long/Short getrennt | -6.930 | -9.559 |
+| 73 | `{"max_hold": 480, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.120 | -9.559 |
+| 74 | `{"max_hold": 480, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -3.690 | -9.559 |
+| 75 | `{"atr_mult": 1.0, "rr": 2.5}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -4.836 | -9.559 |
+| 76 | `{"atr_mult": 1.0, "rr": 3.5}` | verworfen | verworfen | H2 besser als Champion | -11.012 | -9.559 |
+| 77 | `{"atr_mult": 1.0, "rr": 4.0}` | verworfen | verworfen | H2 besser als Champion | -11.752 | -9.559 |
+| 78 | `{"atr_mult": 1.0, "rr": 5.0}` | verworfen | verworfen | H2 besser als Champion | -11.524 | -9.559 |
+| 79 | `{"atr_mult": 1.0, "skip_weekend": true}` | verworfen | verworfen | H5 Long/Short getrennt | -7.354 | -9.559 |
+| 80 | `{"atr_mult": 1.0, "skip_weekend": true, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.670 | -9.559 |
+| 81 | `{"atr_mult": 1.0, "skip_weekend": true, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -4.752 | -9.559 |
+| 82 | `{"atr_mult": 1.0, "skip_hours": [22, 23, 0, 1, 2]}` | verworfen | verworfen | H2 besser als Champion | -8.597 | -9.559 |
+| 83 | `{"atr_mult": 1.0, "skip_hours": [0, 1, 2, 3, 4, 5, 6, 7]}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -7.797 | -9.559 |
+| 84 | `{"atr_mult": 1.0, "threshold": 0.25}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -7.216 | -9.559 |
+| 85 | `{"atr_mult": 1.0, "max_conflict": 0.2}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.884 | -9.559 |
+| 86 | `{"atr_mult": 1.0, "max_conflict": 0.3}` | verworfen | verworfen | H2 besser als Champion | -8.518 | -9.559 |
+| 87 | `{"atr_mult": 1.0, "aw": "A_technik_schwach"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -7.385 | -9.559 |
+| 88 | `{"atr_mult": 1.0, "aw": "A_flow_stark"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.408 | -9.559 |
+| 89 | `{"atr_mult": 1.0, "tw": "T_langsam"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -9.164 | -9.559 |
+| 90 | `{"atr_mult": 1.0, "tw": "T_nur_hoch"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -8.807 | -9.559 |
+| 91 | `{"atr_mult": 1.0, "cooldown": 4}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.922 | -9.559 |
+| 92 | `{"atr_mult": 1.0, "cooldown": 8}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.949 | -9.559 |
+| 93 | `{"atr_mult": 1.0, "cooldown": 16}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.258 | -9.559 |
+| 94 | `{"atr_mult": 1.0, "cooldown": 32}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.331 | -9.559 |
+| 95 | `{"atr_mult": 1.0, "cooldown": 96}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -4.727 | -9.559 |
+| 96 | `{"atr_mult": 1.0, "atr_tf": "4h"}` | verworfen | verworfen | H2 besser als Champion | -9.324 | -9.559 |
+| 97 | `{"atr_mult": 1.0, "max_hold": 192}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -7.904 | -9.559 |
+| 98 | `{"atr_mult": 1.0, "max_hold": 288}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.864 | -9.559 |
+| 99 | `{"atr_mult": 1.0, "max_hold": 480}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.776 | -9.559 |
+| 100 | `{"atr_mult": 1.5, "rr": 2.5}` | verworfen | verworfen | H5 Long/Short getrennt | -7.685 | -9.559 |
+| 101 | `{"atr_mult": 1.5, "rr": 2.5, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.273 | -9.559 |
+| 102 | `{"atr_mult": 1.5, "rr": 2.5, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -4.421 | -9.559 |
+| 103 | `{"atr_mult": 1.5, "rr": 3.5}` | verworfen | verworfen | H2 besser als Champion | -9.734 | -9.559 |
+| 104 | `{"atr_mult": 1.5, "rr": 4.0}` | verworfen | verworfen | H2 besser als Champion | -9.527 | -9.559 |
+| 105 | `{"atr_mult": 1.5, "rr": 5.0}` | verworfen | verworfen | H2 besser als Champion | -9.425 | -9.559 |
+| 106 | `{"atr_mult": 1.5, "skip_weekend": true}` | verworfen | verworfen | H5 Long/Short getrennt | -8.078 | -9.559 |
+| 107 | `{"atr_mult": 1.5, "skip_weekend": true, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.797 | -9.559 |
+| 108 | `{"atr_mult": 1.5, "skip_weekend": true, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.905 | -9.559 |
+| 109 | `{"atr_mult": 1.5, "skip_hours": [22, 23, 0, 1, 2]}` | verworfen | verworfen | H5 Long/Short getrennt | -8.604 | -9.559 |
+| 110 | `{"atr_mult": 1.5, "skip_hours": [22, 23, 0, 1, 2], "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.473 | -9.559 |
+| 111 | `{"atr_mult": 1.5, "skip_hours": [22, 23, 0, 1, 2], "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -7.880 | -9.559 |
+| 112 | `{"atr_mult": 1.5, "skip_hours": [0, 1, 2, 3, 4, 5, 6, 7]}` | verworfen | verworfen | H5 Long/Short getrennt | -8.766 | -9.559 |
+| 113 | `{"atr_mult": 1.5, "skip_hours": [0, 1, 2, 3, 4, 5, 6, 7], "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.926 | -9.559 |
+| 114 | `{"atr_mult": 1.5, "skip_hours": [0, 1, 2, 3, 4, 5, 6, 7], "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.946 | -9.559 |
+| 115 | `{"atr_mult": 1.5, "threshold": 0.25}` | verworfen | verworfen | H5 Long/Short getrennt | -7.100 | -9.559 |
+| 116 | `{"atr_mult": 1.5, "threshold": 0.25, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.153 | -9.559 |
+| 117 | `{"atr_mult": 1.5, "threshold": 0.25, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -4.249 | -9.559 |
+| 118 | `{"atr_mult": 1.5, "max_conflict": 0.2}` | verworfen | verworfen | H5 Long/Short getrennt | -7.921 | -9.559 |
+| 119 | `{"atr_mult": 1.5, "max_conflict": 0.2, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.120 | -9.559 |
+| 120 | `{"atr_mult": 1.5, "max_conflict": 0.2, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.928 | -9.559 |
+| 121 | `{"atr_mult": 1.5, "max_conflict": 0.3}` | verworfen | verworfen | H2 besser als Champion | -8.717 | -9.559 |
+| 122 | `{"atr_mult": 1.5, "aw": "A_technik_schwach"}` | verworfen | verworfen | H5 Long/Short getrennt | -8.487 | -9.559 |
+| 123 | `{"atr_mult": 1.5, "aw": "A_technik_schwach", "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.804 | -9.559 |
+| 124 | `{"atr_mult": 1.5, "aw": "A_technik_schwach", "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.701 | -9.559 |
+| 125 | `{"atr_mult": 1.5, "aw": "A_flow_stark"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.321 | -9.559 |
+| 126 | `{"atr_mult": 1.5, "tw": "T_langsam"}` | verworfen | verworfen | H5 Long/Short getrennt | -8.307 | -9.559 |
+| 127 | `{"atr_mult": 1.5, "tw": "T_langsam", "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.418 | -9.559 |
+| 128 | `{"atr_mult": 1.5, "tw": "T_langsam", "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.838 | -9.559 |
+| 129 | `{"atr_mult": 1.5, "tw": "T_nur_hoch"}` | verworfen | verworfen | H5 Long/Short getrennt | -9.301 | -9.559 |
+| 130 | `{"atr_mult": 1.5, "tw": "T_nur_hoch", "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.885 | -9.559 |
+| 131 | `{"atr_mult": 1.5, "tw": "T_nur_hoch", "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -7.053 | -9.559 |
+| 132 | `{"atr_mult": 1.5, "cooldown": 4}` | verworfen | verworfen | H5 Long/Short getrennt | -8.796 | -9.559 |
+| 133 | `{"atr_mult": 1.5, "cooldown": 4, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.730 | -9.559 |
+| 134 | `{"atr_mult": 1.5, "cooldown": 4, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.117 | -9.559 |
+| 135 | `{"atr_mult": 1.5, "cooldown": 8}` | verworfen | verworfen | H5 Long/Short getrennt | -8.167 | -9.559 |
+| 136 | `{"atr_mult": 1.5, "cooldown": 8, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.894 | -9.559 |
+| 137 | `{"atr_mult": 1.5, "cooldown": 8, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -6.162 | -9.559 |
+| 138 | `{"atr_mult": 1.5, "cooldown": 16}` | verworfen | verworfen | H5 Long/Short getrennt | -8.514 | -9.559 |
+| 139 | `{"atr_mult": 1.5, "cooldown": 16, "sides": "short"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -5.206 | -9.559 |
+| 140 | `{"atr_mult": 1.5, "cooldown": 16, "sides": "long"}` | verworfen | nicht ausreichend bewertbar | H1 Datenmenge | -7.422 | -9.559 |
+| 141 | `{"atr_mult": 1.5, "cooldown": 32}` | verworfen | verworfen | H5 Long/Short getrennt | -8.530 | -9.559 |
 
 Details je Versuch (alle Hürden, Folds, Phasen, Long/Short): `iterations.jsonl`.

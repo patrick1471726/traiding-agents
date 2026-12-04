@@ -41,6 +41,6 @@ Zusätzlich: Recherche zur Datenverfügbarkeit, `forschung/berichte/DATENQUELLEN
 
 ## Offene Entscheidungen beim Nutzer
 
-- Freigabe H-009 (Hauptplan Fassung 4, Ergänzung F Fassung 5).
+- ~~Freigabe H-009~~ erteilt 04.12.2026 („mach alles selbst“), siehe `forschung/berichte/H-009_freigabe.md`. Offen beim Nutzer: Ruleset für `main` aktivieren (aus der Sitzung nicht möglich).
 - Ob die Zielbeschreibung die bisherigen Grenzen ändern soll. Bis zu einer ausdrücklichen Änderung gelten sie
   unverändert, siehe `forschung/FORSCHUNGSPLAN.md`.

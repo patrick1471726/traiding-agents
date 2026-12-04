@@ -1,6 +1,6 @@
 # H-009: Prospektiver Vorwärtstest Strategie A gegen festen Anteil 23 % (Prüfplan zur Freigabe, Fassung 4)
 
-Stand 04.12.2026. **Prüfplan zur abschließenden Freigabe, noch nicht freigegeben.** Frühere Fassungen sind in der
+Stand 04.12.2026. **Freigegeben am 04.12.2026, unverändert** (`forschung/berichte/H-009_freigabe.md`). Vorher: Prüfplan zur abschließenden Freigabe. Frühere Fassungen sind in der
 Git-Historie erhalten (Fassung 1 `a82dc52`, Fassung 2 `fe4496d`, Fassung 3 `2be3a8f`). Was sich geändert hat, steht in
 `forschung/berichte/H-009_aenderungsbericht.md`. Der Freigabebericht steht in `forschung/berichte/H-009_freigabebericht.md`.
 

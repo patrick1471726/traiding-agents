@@ -68,6 +68,11 @@ class Order:
     gruppe: str = ""
 
 
+@dataclass(frozen=True)
+class Schliessen:
+    id: str                         # Kennung der zu schließenden Position; Ausführung zur nächsten Eröffnung
+
+
 @dataclass
 class Position:
     id: str
@@ -302,7 +307,12 @@ class Simulator:
                 z["tag"] = str(tage[t])
                 z["tagesstart"] = self.kontowert(o)
             for order in z["wartend"]:
-                self.eroeffnen(t, order, o, tage[t])
+                if isinstance(order, Schliessen):
+                    for p in [q for q in self.pos if q.id == order.id]:
+                        self.schliessen(t, p, o, "SIGNAL", tage[t])
+            for order in z["wartend"]:
+                if isinstance(order, Order):
+                    self.eroeffnen(t, order, o, tage[t])
             z["wartend"] = []
             for p in list(self.pos):
                 self._pruefe_kerze(t, p, o, h, l, c, tage[t])
@@ -354,7 +364,7 @@ class Simulator:
                 "tag_sperre": None if self.tag_sperre is None else str(self.tag_sperre),
                 "gebuehren": self.gebuehren, "funding": self.funding,
                 "lauf": {**{k: v for k, v in z.items() if k != "wartend"},
-                         "wartend": [asdict(o) for o in z["wartend"]]}}
+                         "wartend": [{"typ": type(o).__name__, **asdict(o)} for o in z["wartend"]]}}
 
     @classmethod
     def aus_zustand(cls, d: dict, kosten: Kosten, limits: Limits, ausfall=None, datenausfall=None) -> "Simulator":
@@ -372,7 +382,8 @@ class Simulator:
         sim.tag_sperre = None if d["tag_sperre"] is None else pd.Timestamp(d["tag_sperre"]).date()
         sim.gebuehren, sim.funding = float(d["gebuehren"]), float(d["funding"])
         lauf = dict(d["lauf"])
-        lauf["wartend"] = [Order(**o) for o in lauf["wartend"]]
+        typen = {"Order": Order, "Schliessen": Schliessen}
+        lauf["wartend"] = [typen[o["typ"]](**{k: v for k, v in o.items() if k != "typ"}) for o in lauf["wartend"]]
         lauf["verlauf"] = [tuple(x) for x in lauf["verlauf"]]
         sim._z = lauf
         return sim

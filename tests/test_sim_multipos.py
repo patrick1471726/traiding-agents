@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from forschung.sim import risiko as R
-from forschung.sim.multipos import Kosten, Limits, Order, Simulator
+from forschung.sim.multipos import Kosten, Limits, Order, Schliessen, Simulator
 
 OHNE = Kosten(gebuehr=0.0, slippage=0.0, wartungsmarge=0.005)
 
@@ -262,3 +262,24 @@ def test_zustand_mit_anderen_limits_oder_daten_abgelehnt():
         Simulator.aus_zustand(sim.zustand(), Kosten(), Limits(kill_drawdown=0.5))
     with pytest.raises(ValueError, match="beginnen"):
         Simulator.aus_zustand(sim.zustand(), Kosten(), Limits()).lauf(df.iloc[1:], _strat_zufall)
+
+
+def test_schliessen_zur_naechsten_eroeffnung():
+    df = kerzen(flach(2) + [(100, 101, 99, 105), (106, 107, 104, 104)] + flach(1, 104))
+    def strat(k):
+        return {0: [Order("a", 1, 0.01, 0.05)], 2: [Schliessen("a"), Schliessen("gibt-es-nicht")]}.get(k["t"], [])
+    e = Simulator(300, OHNE).lauf(df, strat)
+    t = e.trades[0]
+    assert t["grund"] == "SIGNAL" and t["bis"] == 3 and t["ausstieg"] == pytest.approx(106)
+    assert t["ergebnis"] == pytest.approx(0.6 * 6)
+
+
+def test_zustand_mit_wartender_schliessung():
+    import json
+    df = kerzen(flach(6))
+    strat = lambda k: {0: [Order("a", 1, 0.01, 0.05)], 2: [Schliessen("a")]}.get(k["t"], [])
+    sim = Simulator(300, OHNE)
+    sim.lauf(df.iloc[:3], strat)
+    neu = Simulator.aus_zustand(json.loads(json.dumps(sim.zustand())), OHNE, Limits())
+    e = neu.lauf(df, strat)
+    assert e.trades[0]["grund"] == "SIGNAL" and e.trades[0]["bis"] == 3

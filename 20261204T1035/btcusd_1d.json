@@ -1,0 +1,10 @@
+{
+ "paar": "btcusd",
+ "quelle": "Bitstamp /api/v2/ohlc, step 86400",
+ "abgerufen_utc": "2026-12-04T10:35:18.494147",
+ "kerzen": 5587,
+ "erste": "2011-08-18 00:00:00+00:00",
+ "letzte": "2026-12-03 00:00:00+00:00",
+ "sha256_csv": "74eff91f10ae8fcf7e1ff3a2bd5cf8c55986b5dee4163ddb2a42f1736d321209",
+ "hinweis": "nur abgeschlossene Tageskerzen; laufende Kerze verworfen"
+}

@@ -48,3 +48,15 @@ geändert.
   - `forschung/workflows_entwurf/funding.yml`
   - `tests/test_funding.py`
   - dieser Bericht
+
+---
+
+# Runde 2 (04.12.2026): Hauptplan Fassung 3, Ergänzung F Fassung 4
+
+| Punkt | Änderung |
+|---|---|
+| DSR | N = 1, 2 und 38 verglichen. **N = 1 ist richtig**, weil auf den neuen Daten nicht ausgewählt wird. Meine frühere Empfehlung N = 2 beruhte auf einer Verwechslung von Bericht und Auswahl. V-6 = PSR gegen 0, also eine parametrische Gegenprobe zu V-2. N = 2 und 38 werden nur berichtet |
+| Benchmark | Abweichung (b) zu (c) dokumentiert: 0,082 Prozentpunkte. Begründung über die Unabhängigkeit des Sharpe von der Anteilshöhe, dazu eine Größenordnung aus künstlichen Daten (Median 0,00006, 95 % ≤ 0,025). Der feste 23-%-Benchmark bleibt **unverändert** |
+| V-4 | Kalibrierung mit ganzzahligen Zählern. Zufallsquelle Python `random.Random(20261205)`, statt NumPy, wegen der dokumentierten Wiederholbarkeit. Feste Ziehungsregel, Pfad-Hash, Code `h009_zufall.py` mit 8 Tests. **9 999 statt 1 000 Simulationen:** exaktes Fehlerniveau, Fehlentscheid nahe der Schwelle etwa 1 % statt 25 %. Grenzen offen benannt |
+| Repository | **Eigenes privates Repository**, Workflow läuft dort. Kein Secret, Token nur für dieses Repository. Abruf ohne Schreibrecht, Ablage ohne Projektcode. Im Handels-Repository und auf dessen `main` wird nichts geändert. Befund: Das Ruleset „Protect Main Branch“ ist deaktiviert und hat ein leeres Ziel. Rulesets in privaten Repositories erst ab GitHub Pro |
+| Tests | 336 bestanden. Neu: 8 Tests zu V-4, Workflow-Test auf die neue Rechteteilung umgestellt |

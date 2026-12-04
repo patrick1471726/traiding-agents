@@ -1,7 +1,7 @@
-# H-009, Ergänzung F: Vorab festgelegte Beobachtung von Funding Rates (Fassung 3)
+# H-009, Ergänzung F: Vorab festgelegte Beobachtung von Funding Rates (Fassung 4)
 
-Stand 04.12.2026. **Entwurf zur abschließenden Freigabe**, zusammen mit `H-009_vorwaertstest.md` (Fassung 2). Die
-Fassungen 1 und 2 sind in der Git-Historie erhalten (Commits `c94248a` und `a82dc52`). Die Änderungen stehen in
+Stand 04.12.2026. **Entwurf zur abschließenden Freigabe**, zusammen mit `H-009_vorwaertstest.md` (Fassung 3). Die
+Fassungen 1 bis 3 sind in der Git-Historie erhalten (Commits `c94248a`, `a82dc52`, `fe4496d`). Die Änderungen stehen in
 `forschung/berichte/H-009_aenderungsbericht.md`.
 
 Es wurden keine Funding-Daten geladen und keine Renditen berechnet. Es wurde nichts aktiviert, und auf `main` wurde nichts
@@ -49,7 +49,7 @@ Daten (`tests/test_funding.py`, 18 Tests).
 | Endpunkte | `GET /fapi/v1/fundingRate` (symbol, startTime, endTime) und `GET /fapi/v1/fundingInfo`, nur als Metadaten zum Intervall. Für den Verbindungstest nur `GET /fapi/v1/ping` und `GET /fapi/v1/time`. Andere Endpunkte lehnt der Code ab |
 | Intervall | Standard 8 h, um 00:00, 08:00 und 16:00 UTC ([Binance FAQ](https://www.binance.com/en/support/faq/360033525031)). Abweichungen werden nach 4.2 erkannt |
 | Erfassungszeitpunkt | täglich **01:15 UTC** für den Vortag d. Fenster von max(d 00:00 − 30 min; Beobachtungsbeginn 00:00) bis d+1 00:30 |
-| Ablage | Branch `daten-funding`, nur Anhängen (Abschnitt 8) |
+| Ablage | Branch `daten-funding` in einem **eigenen privaten Repository**, nur Anhängen (Abschnitt 8) |
 | Nachholen | nur innerhalb der Beobachtungsperiode, höchstens 14 Tage später, markiert. Ältere Lücken bleiben Lücken |
 
 ## 4. Funding-Berechnung (`forschung/code/funding_berechnung.py`)
@@ -157,96 +157,119 @@ Daten (`tests/test_funding.py`, 18 Tests).
   Live.
 - Auch ein „nachgewiesen“ ändert nichts. Eine Nutzung wäre eine neue Hypothese auf Daten nach deren Freigabe.
 
-## 8. Workflow, Rechte und Schutz
+## 8. Ablage im eigenen privaten Repository: Rechte und Schutz
 
-### 8.1 Geplanter Inhalt von `.github/workflows/funding.yml`
+### 8.1 Gewählte Lösung und Alternativen
 
-Der vollständige Entwurf liegt in **`forschung/workflows_entwurf/funding.yml`**. Er liegt bewusst außerhalb von
-`.github/workflows` und ist damit **inaktiv**. Erst nach deiner Freigabe würde genau dieser Inhalt auf `main` abgelegt;
-einzige Ergänzung wäre der feste Code-Commit in `CODE_COMMIT`.
+Gewünscht ist: Funding-Daten in einem eigenen privaten Repository, Token mit möglichst wenig Zugriff.
 
-Kurzbeschreibung:
-- **Auslöser:** Zeitplan täglich 01:15 UTC (Erfassung) und manueller Start mit Modus `verbindungstest` oder `erfassung`
-  (Nachholen). Kein `push`, kein `pull_request`.
-- **Schritt 1:** Checkout des **festen Commits** von `research/forschung`, mit `persist-credentials: false`. Es wird
-  kein Branch-Name verwendet; spätere Änderungen am Forschungs-Branch wirken also nicht.
-- **Schritt 2:** Python 3.11.
-- **Schritt 3:** `python -I forschung/code/funding_erfassung.py`.
-  - Nur Standardbibliothek, nur die vier erlaubten Binance-Endpunkte, nur GET.
-  - **Kein Token** in diesem Schritt.
-- **Schritt 4:** nur bei Erfassung.
-  - Klont `daten-funding` und kopiert den neuen Tagesordner hinein.
-  - Bricht ab, wenn irgendeine bestehende Datei geändert oder gelöscht würde (nur Status „A“ erlaubt).
-  - Push ausschließlich nach `refs/heads/daten-funding`, ohne `--force`. Nur dieser Schritt erhält das Token.
+| Möglichkeit | Zugriff des Schlüssels | Geheimnis nötig | Bewertung |
+|---|---|---|---|
+| **A. Workflow läuft im privaten Repository selbst (Empfehlung)** | automatisches GitHub-Token **nur für dieses eine Repository**, gültig nur während des Laufs | **keines** | geringste Rechte, kein Schlüssel zu verwalten, keine Änderung am Handels-Repository |
+| B. Workflow im Handels-Repository, Schreiben per persönlichem Token (fine-grained) | auf das Daten-Repository beschränkbar, aber langlebig | ja, als Secret im öffentlichen Repository | Ablaufdatum muss erneuert werden; ein Leck wirkt bis zum Ablauf |
+| C. wie B, mit GitHub-App | kurzlebige Tokens, auf ein Repository beschränkbar | ja, privater App-Schlüssel | sicher, aber deutlich mehr Einrichtung |
+| D. wie B, mit Deploy-Key | ein Repository, kein Ablauf | ja, SSH-Schlüssel | einfach, aber dauerhaft gültig |
 
-### 8.2 Berechtigungen, gelesene und geschriebene Dateien
+**Keine Variante kann ein Token auf einen einzelnen Branch beschränken.** GitHub vergibt Schreibrechte immer für ein
+ganzes Repository. Branch-genauen Schutz geben nur Rulesets (8.4).
 
-| | Inhalt |
+Variante A hält diesen Rest klein: Das Repository enthält nur den Erfassungscode und die Funding-Daten. Mit seinem Token
+ist **kein** Zugriff auf das Handels-Repository, Paper, Live oder Risiko möglich.
+
+### 8.2 Aufbau des privaten Repositorys (Vorschlag `btc-funding-beobachtung`)
+
+| Branch | Inhalt |
 |---|---|
-| Token-Rechte | `permissions: contents: write`, sonst nichts. Keine Issues, keine Actions-Rechte, keine Secrets, kein Binance-Schlüssel |
-| liest | den festen Code-Commit (nur `forschung/code/funding_erfassung.py` wird ausgeführt), öffentliche Binance-Antworten, den Branch `daten-funding` |
-| schreibt | nur neue Dateien `<tag>/fundingRate.json`, `<tag>/fundingInfo.json` und `<tag>/meta.json` auf `daten-funding` |
-| Paper, Live, Risiko | werden weder gelesen noch geschrieben: kein `config.py`, kein `core/`, kein `agents/`, kein `paper-state` |
+| `main` (Standard) | `.github/workflows/funding.yml` und `funding_erfassung.py`, eine **byte-gleiche Kopie** des geprüften Skripts. Die SHA-256 wird bei der Übertragung protokolliert und hier im Forschungs-Branch festgehalten |
+| `daten-funding` | nur Tagesordner `<tag>/fundingRate.json`, `fundingInfo.json`, `meta.json` |
 
-### 8.3 Schutz von `daten-funding`, mit ehrlicher Grenze
+- Angelegt wird das Repository **nur auf deine ausdrückliche Anweisung**. Bisher ist nichts angelegt.
+- Zeitgesteuerte Workflows laufen vom Standard-Branch. Das ist hier `main` des privaten Repositorys. **`main` des
+  Handels-Repositorys wird nicht berührt.**
 
-- **Durch den Code:**
-  - festes Push-Ziel,
-  - kein Force-Push,
-  - Abbruch bei jeder Änderung bestehender Dateien,
-  - eigene Concurrency-Gruppe.
-- **Durch GitHub (deine Einstellung, von mir nicht vorgenommen):** ein Ruleset für `daten-funding` mit „Restrict
-  deletions“ und „Block force pushes“. Rulesets sind für öffentliche Repositories verfügbar.
-- **Grenze:**
-  - Ein GitHub-Token mit `contents: write` lässt sich **nicht auf einen einzelnen Branch beschränken**. Technisch
-    könnte der Ablageschritt jeden ungeschützten Branch beschreiben, auch `main`.
-  - Dagegen schützen der feste, geprüfte Inhalt des Workflows und die Tests.
-  - Auf GitHub-Seite schützt nur ein **aktives** Ruleset für `main`. Das vorhandene Ruleset „Protect Main Branch“ ist
-    derzeit **deaktiviert**.
-  - Der Paper-Workflow hat heute schon dieselbe Fähigkeit.
-  - Meine Empfehlung, über die nur du entscheidest: das Ruleset für `main` aktivieren.
+### 8.3 Workflow (Entwurf `forschung/workflows_entwurf/funding.yml`, inaktiv)
 
-### 8.4 Öffentliche Sichtbarkeit (Korrektur und Entscheidung)
+| Teil | Rechte | was er tut |
+|---|---|---|
+| Grundeinstellung | `permissions: {}` | keine Rechte, solange ein Job nicht ausdrücklich welche verlangt |
+| Job **abruf** | `contents: read`, nur für den Checkout des eigenen Codes; gespeicherte Zugangsdaten werden nicht behalten | führt `python3 -I funding_erfassung.py` aus: nur Standardbibliothek, nur die vier erlaubten Binance-Endpunkte, nur GET. **Kein Schreibrecht.** Übergibt das Ergebnis als Artefakt (7 Tage Aufbewahrung) |
+| Job **ablage** | `contents: write`, nur dieses private Repository | führt **keinen** Projektcode aus, auch kein Python. Lädt das Artefakt, klont `daten-funding`, bricht ab, wenn eine bestehende Datei geändert oder gelöscht würde, und pusht nur nach `refs/heads/daten-funding`, ohne `--force` |
+| Aktionen | – | nur GitHub-eigene: `actions/checkout`, `actions/upload-artifact`, `actions/download-artifact`. Bei der Umsetzung auf geprüfte Commit-SHAs festgelegt. Python kommt aus dem Runner-Abbild, ohne zusätzliche Aktion |
+| Auslöser | – | Zeitplan 01:15 UTC und manueller Start (`verbindungstest` oder `erfassung`). Kein `push`, kein `pull_request` |
+| Secrets | – | keine |
 
-- **Das Repository ist öffentlich.** Meine Aussage im H-010-Bericht und in Fassung 1, es sei privat, war **falsch**.
-- **Folge:** Funding-Rohdaten auf `daten-funding` und die Workflow-Protokolle wären öffentlich einsehbar. Das gilt heute
-  schon für die Bitstamp-Kerzen auf `daten-tag`.
-- **Lizenz:** Eine ausdrückliche Regel von Binance zur Weitergabe öffentlicher API-Daten habe ich nicht gefunden.
-  Öffentliches Ablegen ist eine Form der Veröffentlichung. Das Risiko kann ich nicht abschließend bewerten.
-- **Möglichkeiten:**
-  1. Öffentlich ablegen wie `daten-tag`. Das ist am einfachsten.
-  2. Ein **eigenes privates Repository** nur für die Daten. Dafür bräuchte der Workflow ein zusätzliches Token mit Zugriff
-     darauf, als Secret gespeichert. Das ist mehr Aufwand und eine weitere Zugangsberechtigung.
-  3. GitHub-Artefakte. Ungeeignet, weil die Aufbewahrung begrenzt ist und für 3 Jahre nicht reicht.
-- Die Entscheidung liegt bei dir. Fachlich sind 1 und 2 gleichwertig.
+**Gelesen werden:** der eigene `main`-Stand, öffentliche Binance-Antworten, `daten-funding`.
+**Geschrieben werden:** nur neue Dateien auf `daten-funding`.
+
+### 8.4 Schutz von `main` und `daten-funding`
+
+**Im privaten Repository (deine Einstellungen; ich nehme dort nichts vor):**
+
+| Maßnahme | Wirkung | Voraussetzung |
+|---|---|---|
+| Ruleset für `daten-funding`: Löschen verbieten, Force-Push verbieten | Die Historie der Daten kann nicht umgeschrieben oder entfernt werden | Rulesets für **private** Repositories gibt es laut GitHub-Dokumentation erst ab **GitHub Pro**. Bei GitHub Free stehen sie dort nicht zur Verfügung. Deinen Tarif kann ich nicht einsehen |
+| Ruleset für `main`: Löschen und Force-Push verbieten, **Änderungen nur für Repository-Admin** (Bypass) | Das Workflow-Token kann den Code auf `main` nicht ändern, du als Inhaber schon | ebenfalls GitHub Pro |
+| Actions-Einstellungen: Standardrechte „Read repository contents“, nur GitHub-eigene Aktionen erlaubt, keine Pull-Request-Freigabe durch Actions | begrenzt alle Workflows auf das Nötigste | auch bei Free möglich |
+| keine weiteren Mitarbeiter, keine Deploy-Keys, keine Secrets | kein zusätzlicher Zugang | – |
+
+**Ohne GitHub Pro** schützen nur der geprüfte Workflow-Inhalt und eine **Integritätsprüfung**:
+- Monatlich wird der Hash des letzten Commits auf `daten-funding` im Forschungs-Branch protokolliert.
+- Vor der Auswertung wird die gesamte Historie geprüft. `git log --diff-filter=MDR daten-funding` muss leer sein, es darf
+  also nur hinzugefügt worden sein.
+- Jede `meta.json` muss zu ihrer SHA-256 passen.
+
+Manipulation wäre damit erkennbar, aber nicht verhindert.
+
+**Im Handels-Repository (öffentlich):**
+- Für die Funding-Beobachtung wird dort **nichts** geändert, auch nicht `main`.
+- **Befund:** Das vorhandene Ruleset „Protect Main Branch“ ist **deaktiviert**. Außerdem ist seine Zielbedingung
+  **leer**; es würde selbst aktiviert keinen Branch schützen.
+- **Empfehlung, über die nur du entscheidest:**
+  - Ziel „Default branch“ eintragen und aktivieren.
+  - Regeln „Restrict deletions“ und „Block force pushes“ (sind schon enthalten).
+- **Verträglichkeit geprüft:**
+  - Kein Workflow auf `main` pusht nach `main`.
+  - `paper.yml` und `beobachter.yml` schreiben mit Force-Push nach `paper-state`, `research.yml` nach `ergebnisse`.
+  - Diese Abläufe bleiben unberührt, solange das Ruleset nur `main` betrifft.
 
 ### 8.5 Weitere Hinweise
 
-- **Inaktivität:** GitHub deaktiviert Zeitpläne in öffentlichen Repositories nach längerer Inaktivität. Ich kenne das aus
-  der Dokumentation als Frist von 60 Tagen, habe es aber **nicht geprüft**. Die monatliche Kontrolle prüft deshalb auch,
-  ob der Workflow noch aktiv ist.
-- **Länderzugriff:** Binance sperrt Zugriffe aus bestimmten Ländern, die GitHub-Server stehen überwiegend in den USA. Der
-  Verbindungstest kann scheitern. Dann wird nicht aktiviert.
+- **Inaktivität:**
+  - Die 60-Tage-Abschaltung zeitgesteuerter Workflows gilt laut GitHub-Dokumentation für **öffentliche** Repositories.
+  - Im privaten Repository entfällt dieses Risiko nach diesem Wortlaut. Die monatliche Kontrolle prüft trotzdem, ob der
+    Workflow läuft.
+- **Actions-Minuten:**
+  - Private Repositories haben ein monatliches Freikontingent. Die genaue Höhe für deinen Tarif ist ungeprüft.
+  - Bedarf: zwei kurze Jobs täglich, grob 60 bis 90 Minuten im Monat.
+- **Länderzugriff:** Binance kann Zugriffe von GitHub-Servern sperren. Ist der Verbindungstest erfolglos, wird nicht
+  aktiviert.
+- **Spätere Auswertung:** Für die Auswertung 2029 muss das private Repository dieser Sitzung oder einer späteren
+  freigegeben werden. Das geschieht durch dich.
 - **Tests** (`tests/test_funding.py`) sichern ab:
-  - Der Funding-Code importiert nichts aus dem Projekt.
-  - Er enthält keine Order-, Konto- oder Schlüsselbegriffe.
-  - `core/`, `agents/`, `config.py`, alle Skripte im Hauptordner und alle aktiven Workflows kennen weder die
-    Funding-Module noch `daten-funding`.
-  - Der Workflow-Entwurf ist inaktiv, hat nur `contents: write`, nur ein Push-Ziel und keinen Force-Push.
-  - Das Token liegt nur im Ablageschritt.
-  - Ohne gesetzten Beobachtungsbeginn ist keine Erfassung möglich.
+  - Der Funding-Code importiert nichts aus dem Projekt und enthält keine Order-, Konto- oder Schlüsselbegriffe.
+  - `core/`, `agents/`, `config.py`, alle Skripte im Hauptordner und alle aktiven Workflows kennen die Funding-Module
+    nicht.
+  - Der Workflow-Entwurf ist inaktiv. Er hat Grundrechte `{}`, `abruf` nur Lesen ohne Token, `ablage` nur Schreiben ohne
+    Projektcode, nur GitHub-eigene Aktionen, nur ein Push-Ziel, keinen Force-Push, keine Secrets und keinen Verweis auf
+    das Handels-Repository.
+  - Ohne Beobachtungsbeginn ist keine Erfassung möglich.
   - Der Verbindungstest ruft nur ping und time auf.
 
 ## 9. Ablauf bis zur Aktivierung
 
-1. **Freigabe** dieser Fassung und des Hauptplans, einschließlich der Entscheidung aus 8.4.
-2. **Ablage** von `funding.yml` auf `main` mit eingetragenem `CODE_COMMIT`. Erst nach deiner ausdrücklichen Zustimmung
-   für diesen Schritt.
-3. **Verbindungstest:** ein manueller Lauf, nur ping und time, keine Ablage. Erfolg heißt: beide HTTP 200, und die
+Jeder Schritt erfolgt nur mit deiner ausdrücklichen Zustimmung, und ich berichte nach jedem Schritt.
+
+1. **Freigabe** dieser Fassung und des Hauptplans.
+2. **Privates Repository anlegen.** Danach stellst du die Einstellungen aus 8.4 ein, soweit dein Tarif es zulässt.
+3. **Übertragung:**
+   - `funding_erfassung.py` byte-gleich übertragen, SHA-256 protokolliert.
+   - `funding.yml` mit Aktionen auf geprüften Commit-SHAs.
+   - Im Handels-Repository wird nichts geändert.
+4. **Verbindungstest:** ein manueller Lauf, nur ping und time, keine Ablage. Erfolg heißt: beide HTTP 200, und die
    Serverzeit weicht weniger als 60 s ab.
-4. **Bei Misserfolg:** keine Aktivierung, Bericht an dich.
-5. **Bei Erfolg:** ein eigener Commit setzt `BEOBACHTUNGSBEGINN` auf den ersten vollen UTC-Tag nach der Aktivierung,
-   frühestens 05.12.2026. Ab dann läuft der Zeitplan. Ende nach dem 04.12.2029.
+5. **Bei Misserfolg:** keine Aktivierung, Bericht an dich.
+6. **Bei Erfolg:** Ein Commit im privaten Repository setzt `BEOBACHTUNGSBEGINN` auf den ersten vollen UTC-Tag nach der
+   Aktivierung, frühestens 05.12.2026. Seine SHA wird hier protokolliert. Ende nach dem 04.12.2029.
 
 ## 10. Laufende Kontrolle
 

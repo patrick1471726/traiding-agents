@@ -1,7 +1,15 @@
 # ENTWURF für H-009 Teil F (Funding-Beobachtung). NICHT AKTIV.
-# Liegt bewusst nicht unter .github/workflows und wird von GitHub daher nie ausgeführt.
-# Erst nach deiner Freigabe würde genau diese Datei als .github/workflows/funding.yml auf main abgelegt,
-# mit eingetragenem CODE_COMMIT. Sonst ändert sich auf main nichts.
+# Liegt bewusst nicht unter .github/workflows und wird hier nie ausgeführt.
+# Zielort nach Freigabe: ein EIGENES PRIVATES Repository (Vorschlag: btc-funding-beobachtung), Datei
+# .github/workflows/funding.yml auf dessen Standard-Branch main, zusammen mit einer byte-gleichen Kopie von
+# forschung/code/funding_erfassung.py (SHA-256 wird bei der Übertragung protokolliert).
+# Im Handels-Repository wird dafür NICHTS geändert, auch nicht main.
+#
+# Rechte:
+# - Job "abruf": nur Lesen des eigenen privaten Repositorys (für den Checkout). Führt den Netzwerkcode aus, OHNE Schreibrecht.
+# - Job "ablage": Schreibrecht nur auf das eigene private Repository, führt keinen Projektcode aus,
+#   hängt nur neue Dateien an den Branch daten-funding an. Kein Force-Push.
+# - Keine Secrets, kein persönliches Token, kein Zugriff auf andere Repositories.
 name: Funding-Beobachtung H-009
 
 on:
@@ -20,61 +28,80 @@ on:
         required: false
         default: ''
 
-permissions:
-  contents: write                       # einzige Berechtigung: Anhängen an den Branch daten-funding
+permissions: {}                         # Grundsatz: keine Rechte; jeder Job erhält nur, was er braucht
 
 concurrency:
   group: funding-beobachtung
   cancel-in-progress: false
 
 jobs:
-  funding:
+  abruf:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      CODE_COMMIT: 'WIRD_BEI_FREIGABE_EINGETRAGEN'   # fester Commit von research/forschung, kein Branch-Name
+    permissions:
+      contents: read                    # nur Checkout des eigenen privaten Repositorys
+    outputs:
+      erfassung: ${{ steps.modus.outputs.erfassung }}
     steps:
-      - name: Freigegebenen Code holen (ohne gespeicherte Zugangsdaten)
-        uses: actions/checkout@v4
+      - name: Code holen (ohne gespeicherte Zugangsdaten)
+        uses: actions/checkout@v4       # bei Umsetzung auf den geprüften Commit-SHA festgelegt
         with:
-          ref: ${{ env.CODE_COMMIT }}
           persist-credentials: false
-          path: code
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+      - id: modus
+        name: Modus festlegen
+        run: echo "erfassung=${{ github.event_name == 'schedule' || inputs.modus == 'erfassung' }}" >> "$GITHUB_OUTPUT"
 
-      - name: Abruf (nur öffentliche Binance-Endpunkte, kein Schlüssel, kein Token)
-        working-directory: code
+      - name: Abruf (nur öffentliche Binance-Endpunkte, ohne Schlüssel und ohne Schreibrecht)
         env:
           MODUS: ${{ github.event_name == 'schedule' && 'erfassung' || inputs.modus }}
           TAG: ${{ inputs.tag }}
-          OUT: ${{ runner.temp }}/funding_out
-        run: python -I forschung/code/funding_erfassung.py
+          OUT: funding_out
+        run: python3 -I funding_erfassung.py
+
+      - name: Ergebnis für die Ablage übergeben
+        if: steps.modus.outputs.erfassung == 'true'
+        uses: actions/upload-artifact@v4   # bei Umsetzung auf den geprüften Commit-SHA festgelegt
+        with:
+          name: funding_out
+          path: funding_out
+          retention-days: 7
+          if-no-files-found: error
+
+  ablage:
+    needs: abruf
+    if: needs.abruf.outputs.erfassung == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write                   # nur dieses private Repository; einziges Push-Ziel: daten-funding
+    steps:
+      - name: Ergebnis übernehmen
+        uses: actions/download-artifact@v4   # bei Umsetzung auf den geprüften Commit-SHA festgelegt
+        with:
+          name: funding_out
+          path: funding_out
 
       - name: An Branch daten-funding anhängen (nur neue Dateien, kein Force-Push)
-        if: github.event_name == 'schedule' || inputs.modus == 'erfassung'
         env:
           GH_TOKEN: ${{ github.token }}
-          OUT: ${{ runner.temp }}/funding_out
         run: |
           set -euo pipefail
           REPO="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git config --global user.name github-actions
           git config --global user.email github-actions@users.noreply.github.com
           if git ls-remote --exit-code --heads "$REPO" daten-funding > /dev/null; then
-            git clone --quiet --depth 1 --single-branch --branch daten-funding "$REPO" ziel
+            git clone --quiet --single-branch --branch daten-funding "$REPO" ziel
           else
             git init -q ziel
             git -C ziel checkout -q --orphan daten-funding
           fi
-          cp -r "$OUT"/. ziel/
+          cp -r funding_out/. ziel/
           cd ziel
           git add -A
           if git diff --cached --name-status | grep -v '^A'; then
             echo "ABBRUCH: eine bestehende Datei würde geändert oder gelöscht"
             exit 1
           fi
-          git commit -q -m "Funding BTCUSDT $(ls "$OUT") [skip ci]"
+          git commit -q -m "Funding BTCUSDT $(ls ../funding_out) [skip ci]"
           git push "$REPO" HEAD:refs/heads/daten-funding

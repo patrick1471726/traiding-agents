@@ -1,10 +1,10 @@
-# H-009: Prospektiver Vorwärtstest Strategie A gegen festen Anteil 23 % (Prüfplan zur Freigabe, Fassung 2)
+# H-009: Prospektiver Vorwärtstest Strategie A gegen festen Anteil 23 % (Prüfplan zur Freigabe, Fassung 3)
 
-Stand 04.12.2026. **Prüfplan zur abschließenden Freigabe, noch nicht freigegeben.** Fassung 1 ist in der Git-Historie
-erhalten (Commit `a82dc52`). Was sich geändert hat, steht in `forschung/berichte/H-009_aenderungsbericht.md`.
+Stand 04.12.2026. **Prüfplan zur abschließenden Freigabe, noch nicht freigegeben.** Frühere Fassungen sind in der Git-Historie
+erhalten (Fassung 1 `a82dc52`, Fassung 2 `fe4496d`). Was sich geändert hat, steht in `forschung/berichte/H-009_aenderungsbericht.md`.
 
 Es wurden keine Daten geladen und keine Renditen berechnet. Es wurde nichts aktiviert, und auf `main` wurde nichts
-geändert. Die Funding-Beobachtung ist Teil F. Sie ist festgelegt in `H-009_ergaenzung_funding.md` (Fassung 3) und bleibt
+geändert. Die Funding-Beobachtung ist Teil F. Sie ist festgelegt in `H-009_ergaenzung_funding.md` (Fassung 4) und bleibt
 eine eigenständige Beobachtungsstudie.
 
 ## 0. Verbindliche Grenzen
@@ -68,124 +68,197 @@ Timing.**
 | (a) Buy-and-hold | 100 % BTC, gekauft zur Eröffnung am 05.12.2026. Kosten einmal beim Kauf |
 | (c) fester Anteil 23 % | gekauft zur Eröffnung am 05.12.2026. Zur Eröffnung jedes Tages auf genau 23 % zurückgesetzt, wenn der Anteil um mehr als 5 Prozentpunkte abweicht (`h003_stufe_a.constant_account`). Gleiche Kosten. Der Wert ist unveränderlich |
 
-### 4.2 Gleiche mittlere Quote (b): Bestimmung und Abgrenzung
+### 4.2 Gleiche mittlere Quote (b) und fester Anteil 23 % (c)
 
-- **Exakte Festlegung:**
-  - Quote q_b = mittlerer BTC-Anteil von Strategie A in H-003 Stufe A: **0,23082** (24.04.2012–03.12.2026, Feld
-    `mittlere_quote` in `forschung/ergebnisse/H-003/stufe_a.json`).
-  - Der Wert stammt ausschließlich aus Daten vor dem Testbeginn. Er ist hiermit festgeschrieben und wird **nicht** aus
-    den drei Testjahren berechnet oder angepasst.
-- **Umsetzung:** wie (c), mit derselben Bandregel von 5 Prozentpunkten.
-- **Ist (b) von (c) verschieden?** **Praktisch nein.**
-  - Der 23-%-Benchmark wurde aus genau dieser Quote abgeleitet und gerundet.
-  - Der Unterschied beträgt 0,08 Prozentpunkte, also weniger als 2 % der Bandbreite.
-  - Beide Konten kaufen am selben Tag und schichten bei gleicher Kursentwicklung fast immer an denselben Tagen um.
-  - Zwei getrennte Tests wären nahezu dieselbe Frage zweimal.
-- **Festlegung:**
-  - (b) wird **nicht als eigener Vergleich** gerechnet. Der Vergleich gegen (c) erfüllt die Anforderung „gleiche mittlere
-    Quote ohne Timing“ aus P2-3, mit einer vorab bestimmten Quote.
-  - Die Holm-Korrektur läuft deshalb über **3** p-Werte statt 4: Mittelwert, (a) und (c).
-  - Das ist eine geringfügig mildere Korrektur. Sie ist richtig, weil kein inhaltlich verschiedener Vergleich entfällt.
-- **Grenze dieser Festlegung:**
-  - Hält Strategie A in den Testjahren im Mittel deutlich mehr oder weniger als 23 %, vergleicht (c) nicht mehr mit
-    gleicher Quote.
-  - Das wird bewusst hingenommen. Eine Anpassung im Nachhinein wäre genau die Nutzung künftiger Information, die
-    ausgeschlossen ist.
-  - Der tatsächliche mittlere Anteil von A im Testzeitraum wird nur **berichtet**.
+**Festlegung von (b):**
+- q_b = mittlerer BTC-Anteil von Strategie A in H-003 Stufe A = **0,230823**. Quelle: Feld `mittlere_quote` in
+  `forschung/ergebnisse/H-003/stufe_a.json`, Daten 24.04.2012–03.12.2026.
+- Der Wert steht vor Testbeginn fest. Er wird nicht aus den Testjahren berechnet und nicht angepasst.
+
+**Der feste 23-%-Benchmark (c) bleibt unverändert:**
+- 0,23 mit Band 0,05 Prozentpunkte, Code `tagesbewertung.FESTER_ANTEIL = 0.23`, `FESTER_ANTEIL_BAND = 0.05`.
+- Er wird für H-009 weder auf 23,082 % gesetzt noch sonst verändert.
+
+**Abweichung von (b) zu (c):**
+- absolut 0,082 Prozentpunkte, relativ 0,36 % der Quote, 1,6 % der Bandbreite von 5 Prozentpunkten.
+
+**Warum (c) die Quote (b) ausreichend abbildet:**
+1. **Der Sharpe hängt nicht von der Höhe eines festen Anteils ab.** Bei einem konstanten Anteil q ist die Tagesrendite
+   q·r. Mittelwert und Streuung skalieren gleich, der Sharpe bleibt gleich. Unterschiede entstehen nur über
+   - die Tage, an denen das Band eine Umschichtung auslöst (Schwellen 0,082 Prozentpunkte versetzt),
+   - die dadurch minimal anderen Kosten.
+2. **Größenordnung mit künstlichen Daten:**
+   - 300 Pfade, 1 097 Tage, fette Ränder (t-Verteilung, 3 Freiheitsgrade), Tagesstreuung 3,5 %.
+   - Absolute Sharpe-Differenz der beiden Konten: Median **0,00006**, 95-%-Quantil **0,025**, Höchstwert 0,090.
+   - Das sind Zahlen zur Größenordnung, keine Marktdaten.
+   - Die Auflösung des Tests liegt bei etwa ±0,6 (90-%-Intervall). Der typische Unterschied liegt also um Größenordnungen
+     darunter, auch der seltene Höchstwert ist klein.
+   - Diese Streuung stammt allein aus der Zufälligkeit der Band-Tage. Sie steckt in jedem Band-Benchmark, auch in (c).
+3. **Folgerung:**
+   - Ein eigener Test gegen (b) wäre praktisch derselbe Test wie gegen (c).
+   - (b) wird nicht getrennt getestet. Der Vergleich gegen (c) erfüllt P2-3 (b) mit vorab bestimmter Quote.
+   - Holm läuft über 3 p-Werte: Mittelwert, (a), (c).
+
+**Grenze:**
+- Hält Strategie A in den Testjahren im Mittel deutlich mehr oder weniger als 23 %, ist (c) kein Vergleich mit gleicher
+  Quote mehr.
+- Das wird hingenommen, weil eine nachträgliche Anpassung ausgeschlossen ist.
+- Der tatsächliche mittlere Anteil von A wird berichtet. Ebenso nachrichtlich der Sharpe eines 23,082-%-Kontos, ohne Test.
 
 ### 4.3 Nur berichtet
 
-- (d) **Trendfilter allein:** Anteil = Trend-Anteil × 0,5 über denselben Risiko-Agenten, ohne Schwankungsfaktor und ohne
+- (d) **Trendfilter allein:** Anteil = Trend-Anteil × 0,5 über denselben Risiko-Agenten, ohne Schwankungsfaktor und
   Bremse.
 - Der Paper-Betrieb auf Bitvavo wird **nicht** ausgewertet.
 
-## 5. V-4: Zufallsstrategie, vollständig festgelegt
+## 5. V-4: Zufallsstrategie, vollständig und reproduzierbar festgelegt
 
 **Warum nicht die zyklische Verschiebung aus P2-4:**
-- Eine zyklisch verschobene Positionsfolge setzt an Tag t Positionen ein, die Strategie A erst später aus späteren
-  Kursen gebildet hat. Das ist Information aus der Zukunft.
-- Für H-009 ersetzt deshalb die folgende Zufallsstrategie die Verschiebung.
-- Der Prüfrahmen P2 selbst bleibt unverändert. Auf BTC wurde P2-4 bisher nie gerechnet, weil H-003 und H-006 vorher
-  abbrachen.
+- Eine zyklisch verschobene Positionsfolge setzt an Tag t Positionen ein, die erst aus späteren Kursen entstanden sind.
+  Das ist Information aus der Zukunft.
+- P2 selbst bleibt unverändert. P2-4 wurde auf BTC nie gerechnet.
+
+### 5.1 Was V-4 prüft
+
+V-4 prüft, ob das **Trend-Timing** von A besser ist als ein zufälliger Trend-Anteil mit derselben Verteilung und
+Beharrlichkeit. Schwankungsfaktor, Bremse, Risiko-Agent, Umschichtung, Konto und Kosten bleiben identisch. Getestet wird
+also gezielt der Trend-Baustein.
+
+### 5.2 Kalibrierung: Startverteilung und Übergänge
 
 | Merkmal | Festlegung |
 |---|---|
-| Idee | Strategie A mit **zufälligem statt echtem Trend-Anteil**. Schwankungsfaktor, Bremse, Risiko-Agent, Konto und Kosten bleiben identisch. Damit misst V-4 genau, ob das Trend-Timing von A besser ist als Zufall bei gleicher Risikosteuerung |
-| Zufallsverfahren | Der Trend-Anteil u_t ∈ {0, 1/8, …, 8/8} folgt einer **Markov-Kette mit 9 Stufen**. Übergangsmatrix P und Startverteilung π werden aus dem Trend-Anteil von Strategie A in H-003 geschätzt (BTC/USD 24.04.2012–03.12.2026, Datei SHA-256 `74eff91f…d321209`). P = gezählte Übergänge u_{t−1} → u_t, je Zeile normiert. π = Häufigkeit der Stufen. Eine Stufe ohne Beobachtung bleibt mit Wahrscheinlichkeit 1 auf sich selbst. So haben die Zufallsanteile dieselbe Verteilung und Beharrlichkeit wie bei A, aber keinerlei Bezug zu Kursen |
-| Wann P und π berechnet werden | im Umsetzungsschritt, aus der vorhandenen H-003-Datei, ohne Renditeberechnung. Sie werden zusammen mit dem Auswertungscode committet, **bevor** eine Kerze ab 05.12.2026 abgerufen wird. Die Regel steht hier fest. Die Zahlen sind eine eindeutige Funktion von Daten vor dem Testbeginn |
-| Ziehung | `numpy.random.default_rng(20261205)`, **1 000 Simulationen** nacheinander. Je Simulation: Startstufe aus π, dann 1 095 Übergänge aus P. Die Kette läuft über die Kerzen 04.12.2026 bis 03.12.2029. Der Wert der Kerze t−1 bestimmt wie bei A den Zielanteil zur Eröffnung t |
-| Positionsregeln | Zielanteil = u_t × min(1; 0,5 ÷ σ20) × Bremse × 0,5, wobei σ20 und Bremse aus Kursen bis t−1 kommen, wie bei A |
-| Umschichtung | über denselben Risiko-Agenten und dasselbe Konto (`run_bot`): Band 5 Prozentpunkte, Kauf- und Verkaufsschritt je 5 %, Mindestorder 5, Tagesverlustgrenze 2 %, Notbremse 30 %, Order zur Eröffnung |
-| Kosten | 0,25 % Gebühr und 0,05 % Slippage je Order, Startkapital 300, Start am 05.12.2026 mit 100 % Bargeld |
-| Kein Vorgriff | Der Zufallsanteil hängt von keinem Kurs ab. σ20 und Bremse nutzen nur Kerzen bis t−1. P und π stammen nur aus Daten bis 03.12.2026. Ein Test mit künstlichen Daten prüft die Präfix-Invarianz |
-| Vergleichsmaßstab | Sharpe der täglichen Kontorenditen über den Prüfzeitraum, identisch berechnet wie für A in V-3 (`tagesbewertung.sharpe`, ×√365) |
-| Entscheidung | p = (Anzahl{Sharpe(R_j) ≥ Sharpe(A)} + 1) ÷ 1 001. **Bestanden bei p < 0,05.** V-4 steht außerhalb der Holm-Familie, wie P2-4 in P2 |
+| Eingabe | Datei der H-003-Prüfung (BTC/USD Bitstamp, SHA-256 `74eff91f…d321209`), geladen mit `h003_stufe_a.load` (Prüfsumme geprüft, Kerzen ab 04.12.2026 abgeschnitten) |
+| Trend-Anteil | u = `TrendAgent(MEMBERS).exposure_series(df)`, Stufe k = round(8·u). Alle 8 Signale sind ja/nein, also k ∈ {0, …, 8}. Tritt ein anderer Wert oder NaN auf, wird abgebrochen und dir berichtet |
+| Zeitraum | Kerzen vom 24.04.2012 bis 03.12.2026 einschließlich, also 5 336 Kerzen und 5 335 Übergänge |
+| Startverteilung π | **ganzzahlige** Häufigkeiten c_k der Stufen über diese Kerzen |
+| Übergänge P | **ganzzahlige** Zählungen C[k][l] aller Paare (Kerze d−1 → Kerze d) in diesem Zeitraum |
+| Keine Rendite | Es wird keine Rendite berechnet, nur das Signal |
+| Ablage | c und C als Ganzzahlen in `forschung/ergebnisse/H-009/v4_kalibrierung.json`, mit Eingabe-SHA, Code-Commit und Python-Version. Committet **vor** jedem Abruf von Kerzen ab 05.12.2026 |
 
-## 6. V-6: Deflated Sharpe Ratio und die Zahl N
+### 5.3 Ziehung (Code `forschung/code/h009_zufall.py`, Tests `tests/test_h009_zufall.py`)
 
-### 6.1 Wie N in die Rechnung eingeht (`core/significance.py`)
+| Merkmal | Festlegung |
+|---|---|
+| Zufallsquelle | Python `random.Random(20261205)`. Laut Python-Dokumentation („Notes on Reproducibility“) liefert `random()` bei gleichem Startwert über Python-Versionen dieselbe Folge. NumPy wird bewusst **nicht** verwendet, weil dessen `Generator` keine solche Garantie über Versionen gibt |
+| Ziehungsregel | x = `random()`, m = int(x · Summe der Zeile), gewählt wird die erste Stufe mit kumulierter Zahl > m. Gerechnet wird nur mit den ganzzahligen Zählern, ohne gerundete Wahrscheinlichkeiten |
+| Reihenfolge | Simulation 1 bis 9 999. Je Simulation: eine Zufallszahl für den Start (aus c), dann 1 095 Zahlen für die Übergänge. Jeder Schritt verbraucht genau eine Zahl, auch in einer Zeile ohne Beobachtung; dort bleibt die Stufe gleich |
+| Zeitbezug | Der Pfad belegt die Kerzen 04.12.2026 bis 03.12.2029. Die Stufe der Kerze t−1 bestimmt wie bei A den Zielanteil zur Eröffnung t |
+| Prüfbarkeit | SHA-256 über alle 9 999 Pfade im Ergebnis. Festwerte für eine Testkonfiguration sind als Regressionstest festgeschrieben |
+
+### 5.4 Position, Umschichtung, Kosten, Vorgriff
+
+- **Zielanteil:** k/8 × min(1; 0,5 ÷ σ20) × Bremse × 0,5. σ20 und Bremse kommen aus Kerzen bis t−1, wie bei A.
+- **Umsetzung:** `TradingBot` mit einem Trend-Agenten, dessen einziges Mitglied den Zufallsanteil liefert. Ausführung über
+  `run_bot`:
+  - Band 5 Prozentpunkte, Kauf- und Verkaufsschritt je 5 %,
+  - Mindestorder 5, Tagesverlustgrenze 2 %, Notbremse 30 %,
+  - Order zur Eröffnung.
+- **Kosten und Konto:** 0,25 % Gebühr und 0,05 % Slippage. Start am 05.12.2026 mit 300 in bar. Zielanteile vor diesem
+  Tag werden für **alle** Varianten (A, Benchmarks, Zufall) verworfen.
+- **Kein Vorgriff:**
+  - Der Zufallsanteil hängt von keinem Kurs ab.
+  - c und C stammen nur aus Kerzen bis 03.12.2026.
+  - σ20 und Bremse nutzen nur Kerzen bis t−1.
+
+### 5.5 Auswertung
+
+- **Maßstab:** Sharpe der täglichen Kontorenditen im Prüfzeitraum, für A und jede Zufallsstrategie identisch berechnet
+  (`tagesbewertung.sharpe`, ×√365).
+- **p-Wert:** p = (Anzahl{Sharpe(R_j) ≥ Sharpe(A)} + 1) ÷ 10 000. Ein Gleichstand zählt gegen A. **Bestanden bei
+  p < 0,05**, also höchstens 498 Treffer.
+- V-4 steht außerhalb der Holm-Familie, wie P2-4.
+- **Nur berichtet:** Median und 95-%-Quantil der Zufalls-Sharpes, mittlere Orderzahl und mittlerer Anteil der
+  Zufallsstrategien gegenüber A.
+
+### 5.6 Reichen die Simulationen?
+
+**Ergebnis: 1 000 reichen nicht sicher. Festgelegt werden 9 999.**
+
+| Simulationen M | Monte-Carlo-Streuung bei p = 0,05 | Fehlentscheid bei wahrem p = 0,045 | α·(M+1) |
+|---|---|---|---|
+| 1 000 | ±0,0069 | etwa 25 % | 50,05 (nicht ganzzahlig) |
+| **9 999** | **±0,0022** | **etwa 1 %** | **500 (ganzzahlig)** |
+
+- **Exaktes Fehlerniveau:** Ist α·(M+1) ganzzahlig, hält ein solcher Simulationstest das Fehlerniveau genau ein, sofern A
+  unter der Nullhypothese mit den Zufallsstrategien austauschbar ist. Ein Test mit künstlichen Zahlen bestätigt das.
+- **Fehlentscheide:** Bei M = 1 000 würde ein wahres p von 0,045 in etwa jedem vierten Lauf als „nicht bestanden“
+  gewertet. Das ist für eine einmalige Entscheidung zu unsicher. Bei 9 999 liegt dieser Fehler bei etwa 1 %.
+- **Rechenzeit:** Ein Kontolauf über 1 500 künstliche Tage dauerte hier 0,05 s. 9 999 Läufe brauchen also grob
+  10 Minuten.
+
+### 5.7 Grenzen von V-4
+
+- **Markov-Kette erster Ordnung:**
+  - Sie trifft die Häufigkeit und die mittlere Verweildauer jeder Stufe genau.
+  - Längere Muster des echten Trend-Anteils trifft sie nicht, etwa monatelange Phasen zwischen 6/8 und 8/8.
+  - Die Zufallsstrategien können deshalb etwas häufiger umschichten als A. Orderzahl und Anteil werden zur Kontrolle
+    berichtet.
+- **Austauschbarkeit gilt nur näherungsweise.** Das exakte Fehlerniveau setzt voraus, dass der Pfad von A unter der
+  Nullhypothese wie ein Zufallspfad behandelt werden kann. Bei einem deterministisch aus Kursen gebildeten Signal ist das
+  nur annähernd erfüllt.
+- **Mögliche Alternative:** Blockweises Ziehen aus dem historischen Trend-Anteil (2012–2026). Das erhält längere Muster,
+  erzeugt aber künstliche Sprünge an den Blockgrenzen. Ich empfehle bei der Markov-Kette zu bleiben, weil sie einfacher
+  und vollständig prüfbar ist.
+
+## 6. V-6: Deflated Sharpe Ratio, Vergleich N = 1, 2 und 38
+
+### 6.1 Rechnung (`core/significance.py`)
 
 - **PSR:** PSR(SR*) = Φ( (SR̂ − SR*) · √(T − 1) ÷ √(1 − γ₃·SR̂ + (γ₄ − 1)/4 · SR̂²) )
-  - SR̂ = Sharpe je Tag von Strategie A im Prüfzeitraum, T = 1 096 Tage
-  - γ₃ = Schiefe, γ₄ = Wölbung der Tagesrenditen
-- **Schwelle:** SR* = √V · ( (1 − γ) · Φ⁻¹(1 − 1/N) + γ · Φ⁻¹(1 − 1/(N·e)) ), mit γ = 0,5772 (Euler-Mascheroni-Konstante)
-  - V = Varianz der Sharpe-Werte der Versuche
-- **N wirkt nur über SR*.** SR* ist das erwartete Maximum der Sharpe-Werte von N Versuchen ohne echten Vorteil auf
-  **derselben Stichprobe**:
-  - N = 2: SR* = **0,52·√V**
-  - N = 38: SR* = **2,17·√V**
+- **Schwelle:** SR* = √V · ( (1 − γ)·Φ⁻¹(1 − 1/N) + γ·Φ⁻¹(1 − 1/(N·e)) ), mit γ = 0,5772
+- Für N < 2 setzt der Code SR* = 0.
 
-**Rechenbeispiel, ausdrücklich hypothetisch und nicht aus Daten:**
-- Annahme: √V = 0,30 (jährlich gerechnet).
-- Dann liegt SR* bei 0,16 (N = 2) gegenüber 0,65 (N = 38).
-- Bei 3 Jahren ist der Standardfehler eines jährlichen Sharpe etwa 0,58.
-- Für DSR ≥ 0,95 müsste A ohne Schiefe und Wölbung grob einen Sharpe von **1,11 (N = 2)** gegenüber **1,60 (N = 38)**
-  erreichen.
+| N | SR* (je Tag) | Bedeutung | erforderlicher Jahres-Sharpe, hypothetisch* |
+|---|---|---|---|
+| **1** | **0** | DSR = PSR gegen 0: Ist der wahre Sharpe von A größer als null? | etwa **0,95** |
+| 2 | 0,52·√V | Ist A besser als das erwartete Maximum zweier Varianten ohne Vorteil? | etwa 1,11 |
+| 38 | 2,17·√V | Ist A besser als das erwartete Maximum von 38 Varianten ohne Vorteil? | etwa 1,60 |
 
-### 6.2 Statistische Begründung
+\* Annahme √V = 0,30 jährlich, 3 Jahre, ohne Schiefe und Wölbung. Das ist nur eine Veranschaulichung, keine Datenaussage.
 
-**Was der DSR korrigiert:**
-- Wird von N Varianten auf derselben Stichprobe die beste berichtet, ist ihr gemessener Sharpe nach oben verzerrt. Das
-  Rauschen, das sie zur besten gemacht hat, steckt in der Messung.
-- SR* zieht genau diese Auswahlverzerrung ab.
+### 6.2 Welche Zahl ist richtig? Begründung aus der Testmethodik
 
-**Die 37 historischen Versuche:**
-- Sie fanden auf der alten Stichprobe statt. Dort wurde Strategie A ausgewählt.
-- Das Rauschen der künftigen Daten ist davon unabhängig.
-- Der Sharpe von A auf den neuen Daten ist deshalb eine **unverzerrte** Messung. Die Auswahl auf alten Daten erzeugt auf
-  neuen Daten keine Verzerrung.
-- Mit N = 38 würde gegen das Maximum von 38 Zufallsversuchen getestet, die **auf diesen Daten nie stattgefunden haben**.
-  Die Nullhypothese wäre falsch formuliert.
-- Folgen: Die tatsächliche Fehlerrate liegt weit unter 5 %, und ein echter Vorteil wird häufiger übersehen. Das ist
-  nicht „vorsichtiger“, sondern falsch kalibriert.
+- **Was N zählt:** Der DSR korrigiert die Verzerrung, die entsteht, wenn **das berichtete Ergebnis als bestes von N
+  Kandidaten auf derselben Stichprobe ausgewählt** wird. N ist die Zahl der Kandidaten, unter denen auf diesen Daten
+  ausgewählt wird oder werden könnte. Es ist nicht die Zahl aller Rechnungen im Projekt.
+- **Was in H-009 auf den neuen Daten geschieht:**
+  - Bewertet wird **ausschließlich Strategie A**, die vor Testbeginn festgelegt ist.
+  - (d) Trendfilter wird nur berichtet. Er kann nach den Regeln dieses Plans nie zum Ergebnis von H-009 werden, auch wenn
+    er besser abschneidet.
+  - Die 9 999 Zufallsstrategien bilden nur die Nullverteilung von V-4.
+  - Die 30 Rasterkandidaten liefern nur die Streuung V für die nachrichtlichen Werte.
+  - Unter keiner dieser Rechnungen wird ausgewählt.
+- **Daraus folgt N = 1.** Es gibt keine Auswahl auf den neuen Daten, also keine Auswahlverzerrung, die zu korrigieren
+  wäre.
+- **Warum nicht N = 2:**
+  - In der letzten Fassung hatte ich N = 2 empfohlen. Dabei habe ich den Bericht über (d) mit einer Auswahl verwechselt.
+  - (d) zählt im **Versuchsregister** als Rechnung auf diesen Daten. Das Register ist Buchführung für **spätere**
+    Bewertungen: Wollte jemand später (d) oder eine andere Variante auf diesen Daten bewerten, müsste dort mit N ≥ 2
+    gerechnet werden.
+  - Für die heutige, vorab festgelegte Prüfung von A ist (d) kein Kandidat.
+  - N = 2 wäre also nicht „etwas vorsichtiger“, sondern ebenso falsch formuliert wie N = 38, nur weniger stark.
+- **Warum nicht N = 38:**
+  - Die 37 Versuche fanden auf der alten Stichprobe statt. Ihr Rauschen ist von dem der neuen Daten unabhängig.
+  - Der Sharpe von A auf neuen Daten ist unverzerrt.
+  - N = 38 testete gegen 38 Auswahlversuche, die auf diesen Daten nie stattfanden. Das echte Fehlerniveau läge weit
+    unter 5 %, und die Teststärke sänke ohne Grund.
+  - Die 37 Versuche sind Grund genug, ein positives Ergebnis zurückhaltend zu **deuten**. Für die Formel sind sie
+    nicht die richtige Größe.
 
-**Was auf den neuen Daten tatsächlich als Versuch zählt:**
-- Strategie A (Hauptprüfung) und (d) Trendfilter allein (nur Bericht): **N = 2**.
-- Die 1 000 Zufallsstrategien aus V-4 und die 30 Rasterkandidaten zählen nicht. Unter ihnen wird nichts ausgewählt; die
-  Rasterkandidaten liefern nur die Schätzung von V.
+### 6.3 Folge für V-6
 
-**Wann die 37 doch zählen würden:**
-1. wenn mehrere Strategien auf den neuen Daten gerechnet und die beste berichtet würde. Das ist hier nicht der Fall,
-   jede weitere Rechnung zählt als neuer Versuch (Abschnitt 9).
-2. wenn die Auswahl von A von den neuen Daten abhinge. Das ist durch die Vorab-Festlegung ausgeschlossen.
-3. für jede Bewertung auf den verbrauchten BTC-Tagesdaten. Dort gilt N ≥ 37 unverändert.
-
-**Was die 37 auf neuen Daten bedeuten:**
-- Sie senken die Vorab-Wahrscheinlichkeit, dass A einen echten Vorteil hat. Das ist eine Frage der **Deutung**, nicht
-  des Stichprobentests.
-- Gegen falsche Treffer schützen hier die Vorab-Festlegung, die Holm-Korrektur über V-2 und V-3 und α = 0,05 auf
-  unabhängigen Daten.
-
-### 6.3 Festlegung (zur Entscheidung)
-
-| Möglichkeit | Bewertung |
-|---|---|
-| **N = 2 als Hürde, N = 38 nur berichtet (Empfehlung)** | statistisch richtig formuliert. Deine Vorgabe, die 37 Versuche zu berücksichtigen, wird erfüllt, indem sie im Bericht mit N = 38 offen ausgewiesen und bei der Deutung herangezogen werden |
-| N = 38 als Hürde | erfüllt die Vorgabe wörtlich, testet aber gegen eine Auswahl, die auf diesen Daten nicht stattfand. Senkt die Teststärke ohne statistische Begründung |
-
-Meine Empfehlung folgt aus der Begründung in 6.2, nicht aus dem Grad der Vorsicht. Die Entscheidung liegt bei dir und muss
-**vor** der Freigabe fallen. Den Eingangswert V liefern in beiden Fällen die 30 Rasterkandidaten aus H-003
-(`h003_stufe_a.trial_sharpes`), gerechnet auf dem Prüfzeitraum. Sie werden weder berichtet noch ausgewählt.
+- **V-6 = DSR mit N = 1, also PSR gegen 0, Anforderung ≥ 0,95.**
+- **Ehrliche Einordnung:**
+  - Mit N = 1 prüft V-6 dieselbe Frage wie V-2 (wahrer Sharpe bzw. Mittelwert > 0).
+  - V-2 nutzt einen Bootstrap ohne Verteilungsannahme. V-6 ist eine parametrische Gegenprobe, die Schiefe und Wölbung
+    berücksichtigt.
+  - V-6 wird als zusätzliche Bedingung beibehalten. Er kann ein Bestehen nur verhindern, nie erleichtern; deshalb ist
+    keine weitere Korrektur nötig.
+- **Nur berichtet, ohne Hürde:** DSR mit N = 2 und N = 38. Damit sind die 37 historischen Versuche offen ausgewiesen.
+  V stammt aus den 30 Rasterkandidaten (`h003_stufe_a.trial_sharpes`) auf dem Prüfzeitraum. Sie werden nicht einzeln
+  berichtet und nicht ausgewählt.
+- **Entscheidung:** bei dir, vor der Freigabe. Meine Empfehlung ist N = 1, begründet in 6.2.
 
 ## 7. Hürden
 
@@ -193,17 +266,17 @@ Die Hürden werden in dieser Reihenfolge geprüft. Bei der ersten nicht bestande
 
 | Hürde | Anforderung |
 |---|---|
-| **V-1** Datenmenge (P2-1) | 3 Jahre und mindestens 30 Orders von A, höchstens 2 % fehlende Tage. Sonst „nicht ausreichend bewertbar“ |
-| **V-2** Nettoerwartung (P2-2) | mittlere Tagesrendite nach Kosten > 0. Kreis-Blockbootstrap mit Block 20 und 5 000 Ziehungen (`tagesbewertung.mean_test`). Holm-korrigiert p < 0,05 |
+| **V-1** Datenmenge (P2-1) | 3 Jahre, mindestens 30 Orders von A, höchstens 2 % fehlende Tage. Sonst „nicht ausreichend bewertbar“ |
+| **V-2** Nettoerwartung (P2-2) | mittlere Tagesrendite nach Kosten > 0. Kreis-Blockbootstrap mit Block 20 und 5 000 Ziehungen. Holm-korrigiert p < 0,05 |
 | **V-3** Benchmarks (P2-3) | Sharpe-Differenz gegen (a) und (c), gepaarter Kreis-Blockbootstrap mit Block 20 und 5 000 Ziehungen, einseitig. **Holm über 3 p-Werte** (V-2, (a), (c)), jeder korrigiert < 0,05 |
-| **V-4** Zufallstiming | wie Abschnitt 5, p < 0,05 |
-| **V-5** Kosten und Verzögerung (P2-5) | Kosten × 1,5, × 2 und 1 Tag später: jeweils Nettoerwartung > 0 und Sharpe ≥ Buy-and-hold (Punktschätzung) |
-| **V-6** Mehrfachtest (P2-7) | DSR ≥ 0,95 mit N nach Abschnitt 6.3 |
+| **V-4** Zufallstiming | Abschnitt 5: 9 999 Simulationen, p < 0,05 |
+| **V-5** Kosten und Verzögerung (P2-5) | Kosten × 1,5, × 2 und 1 Tag später: Nettoerwartung > 0 und Sharpe ≥ Buy-and-hold (Punktschätzung) |
+| **V-6** PSR (P2-7) | DSR mit N nach 6.3 (Empfehlung N = 1) ≥ 0,95 |
 
 **Nicht angewendet:**
-- P2-6 Phasen: Es wird nur je Kalenderjahr berichtet.
+- P2-6 Phasen: nur Bericht je Kalenderjahr.
 - P2-8 Nachbarn: Auf neuen Daten wird nichts gewählt.
-- P2-9 entfällt: H-009 ist selbst die unabhängige Bestätigung.
+- P2-9 entfällt: H-009 ist selbst die Bestätigung.
 
 **Status:**
 - „bestätigt auf neuen Daten“
@@ -216,7 +289,7 @@ Es wird nichts automatisch übernommen.
 
 | Zeitpunkt | Inhalt |
 |---|---|
-| nach Freigabe | Auswertungscode `h009_auswertung.py` mit P und π für V-4 und Tests auf künstlichen Daten. Committet **vor** jedem Abruf von Kerzen ab 05.12.2026 |
+| nach Freigabe | Kalibrierung c und C für V-4 (Abschnitt 5.2), Auswertungscode `h009_auswertung.py` mit Tests auf künstlichen Daten. Die Ziehung `h009_zufall.py` ist schon fertig und getestet. Committet **vor** jedem Abruf von Kerzen ab 05.12.2026 |
 | frühestens 05.12.2027 | 12-Monats-Zwischenstand, nur beschreibend: Abdeckung, Nettorendite, Sharpe, größter Rückgang von A, (a) und (c). Keine Tests, keine Statusänderung, kein Abbruch, keine Änderung. **Keine Funding-Zustände** |
 | frühestens 05.12.2029 | Endabruf, V-1 bis V-6, Bericht `forschung/berichte/H-009_vorwaertstest.md`, committet |
 | danach | Funding-Auswertung (Teil F), eigener Bericht |
@@ -227,8 +300,8 @@ Es wird nichts automatisch übernommen.
 |---|---|---|
 | Strategie A gegen (a) und (c) | Hauptprüfung | 1 Versuch, Familie H-009 |
 | (d) Trendfilter allein | nur Bericht | 1 Versuch |
-| 1 000 Zufallsstrategien (V-4) | Nullverteilung | kein Versuch, keine Auswahl |
-| 30 Rasterkandidaten | nur Eingangsgröße V für den DSR | kein Versuch, nicht berichtet |
+| 9 999 Zufallsstrategien (V-4) | Nullverteilung | kein Versuch, keine Auswahl |
+| 30 Rasterkandidaten | nur Eingangsgröße V für die nachrichtlichen DSR-Werte (N = 2, 38) | kein Versuch, nicht berichtet |
 | F1 Funding | eigene Studie | 1 Versuch, eigene Familie |
 
 Jede weitere Rechnung auf Daten ab 05.12.2026 zählt als neuer Versuch und braucht eine Freigabe.
@@ -242,16 +315,19 @@ Jede weitere Rechnung auf Daten ab 05.12.2026 zählt als neuer Versuch und brauc
   - „Erhöht“ bedeutet über 0,06 % je Tag.
 - **Test:** einseitig, Block-Bootstrap mit Block 30, eigene Familie.
 - **Reihenfolge:** Ausgewertet wird erst nach dem committeten H-009-Bericht. Teil F ist kein Bestandteil des H-009-Status.
-- **Workflow:** liegt nur als Entwurf außerhalb von `.github/workflows`. Einzelheiten in der Ergänzung, Fassung 3.
+- **Ablage:** in einem **eigenen privaten Repository**. Dort läuft auch der Workflow, mit getrennten Rechten für Abruf (nur Lesen) und Ablage (nur dieses Repository). Im Handels-Repository und auf dessen `main` wird nichts geändert.
+- **Workflow:** liegt nur als inaktiver Entwurf vor. Einzelheiten in der Ergänzung, Fassung 4.
 
 ## 11. Benötigte Entscheidungen und Freigaben
 
-1. **N für V-6** (Abschnitt 6.3).
-2. **Dieser Plan,** einschließlich der festen Quote (b) = 0,23082 und ihrer Zusammenlegung mit (c), V-4 nach Abschnitt 5
-   und der Stichtag-Regel.
-3. **Ergänzung F, Fassung 3,** einschließlich der Entscheidung zur öffentlichen Ablage der Funding-Daten (dort
-   Abschnitt 8.4).
-4. **Später und getrennt:**
-   - Ablage von `.github/workflows/funding.yml` auf `main`
+1. **N für V-6** (Abschnitt 6.3, Empfehlung N = 1).
+2. **Dieser Plan** einschließlich:
+   - fester Quote (b) = 0,230823, getestet über den unveränderten 23-%-Benchmark,
+   - V-4 mit 9 999 Simulationen nach Abschnitt 5,
+   - Stichtag-Regel.
+3. **Ergänzung F, Fassung 4** (privates Daten-Repository).
+4. **Später und getrennt, jeweils mit deiner ausdrücklichen Zustimmung:**
+   - Anlegen des privaten Repositorys
+   - Übertragung von Code und Workflow
    - Verbindungstest
    - Aktivierung

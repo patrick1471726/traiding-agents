@@ -242,16 +242,25 @@ def test_workflow_entwurf_inaktiv_und_eng():
     pushes = re.findall(r"git push[^\n]*", txt)
     assert pushes == ['git push "$REPO" HEAD:refs/heads/daten-funding']                  # einziges Ziel
     for verboten in ("--force", "-f ", "secrets.", "paper-state", "run_paper", "config.py", "core/", "agents/",
-                     "pull_request", "issues:", "actions: write"):
+                     "pull_request", "issues:", "actions: write", "traiding-agents", "repository:",
+                     "setup-python"):
         assert verboten not in txt, verboten
-    assert "persist-credentials: false" in txt and "python -I forschung/code/funding_erfassung.py" in txt
+    assert "persist-credentials: false" in txt and "python3 -I funding_erfassung.py" in txt
+    benutzt = set(re.findall(r"uses:\s*([\w.-]+/[\w.-]+)@", txt))
+    assert benutzt == {"actions/checkout", "actions/upload-artifact", "actions/download-artifact"}   # nur GitHub-eigene
     yaml = pytest.importorskip("yaml")
     w = yaml.safe_load(txt)
-    assert w["permissions"] == {"contents": "write"}
+    assert w["permissions"] == {}                                                          # Grundsatz: keine Rechte
     trig = w[True] if True in w else w["on"]                                              # YAML 1.1: 'on' → True
     assert set(trig) == {"schedule", "workflow_dispatch"}
-    schritte = w["jobs"]["funding"]["steps"]
-    token = [s for s in schritte if "GH_TOKEN" in (s.get("env") or {})]
-    assert len(token) == 1 and "git push" in token[0]["run"]                              # Token nur im Ablageschritt
-    abruf = [s for s in schritte if "funding_erfassung" in (s.get("run") or "")][0]
-    assert "GH_TOKEN" not in (abruf.get("env") or {})
+    jobs = w["jobs"]
+    assert jobs["abruf"]["permissions"] == {"contents": "read"}                            # Netzwerkcode ohne Schreibrecht
+    assert jobs["ablage"]["permissions"] == {"contents": "write"}
+    abruf = [s for s in jobs["abruf"]["steps"] if "funding_erfassung" in (s.get("run") or "")]
+    assert len(abruf) == 1 and "GH_TOKEN" not in (abruf[0].get("env") or {})
+    assert "github.token" not in json.dumps(jobs["abruf"])
+    ablage = jobs["ablage"]["steps"]
+    assert not any("checkout" in (s.get("uses") or "") for s in ablage)                   # kein Projektcode mit Token
+    assert not any("python" in (s.get("run") or "") for s in ablage)
+    token = [s for s in ablage if "GH_TOKEN" in (s.get("env") or {})]
+    assert len(token) == 1 and "git push" in token[0]["run"]

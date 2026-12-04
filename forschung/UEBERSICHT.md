@@ -16,7 +16,7 @@ Stand 04.12.2026. Prüfrahmen P2 für Tagesstrategien ist freigegeben (H1–H8 f
 | H-008 | Trendfilter allein (8 Signale von Strategie A, ohne Volatilität und Bremse), nur auf ETH/LTC/XRP | **Prüfplan-Entwurf zur Freigabe** | `forschung/hypothesen/H-008_trendfilter_altcoins.md` | – | – | ETH/LTC/XRP täglich (unberührt, einmal) | Freigabe; Teststärke gering (Mindestvorsprung ≈ 0,69 Sharpe p. a. bei ρ 0,7) |
 | H-009 | Prospektiver Vorwärtsvergleich Strategie A gegen festen Anteil 23 % ab 05.12.2026, mit eigenständiger Funding-Beobachtung (Teil F) | **Prüfplan zur Freigabe vorgelegt** (Hauptplan Fassung 4, Ergänzung F Fassung 5; Kalibrierung und Auswertungscode vor der Freigabe abgeschlossen) | `forschung/hypothesen/H-009_vorwaertstest.md`, `H-009_ergaenzung_funding.md`; Freigabebericht `forschung/berichte/H-009_freigabebericht.md` | – | – | künftige BTC-Tagesdaten 05.12.2026–04.12.2029; Funding BTCUSDT (Binance) nur ab Beobachtungsbeginn | Freigabe; danach privates Repository, Übertragung, Verbindungstest, Aktivierung in getrennten Schritten. Keine Kalibrierung nach der Freigabe |
 | H-010 | Positionierung am Derivatemarkt (Finanzierungssätze von Perpetual-Futures) | **Machbarkeit geprüft – Daten verfügbar, historische BTC-Timing-Hypothese nur eingeschränkt fair, zurückgestellt** | – (kein historischer Backtest) | keine Rendite berechnet | – | keine Funding-Daten geladen; Quellen und Lizenzen: `forschung/berichte/H-010_machbarkeit.md` | nur prospektive Beobachtung im Rahmen von H-009 möglich: Entwurf `forschung/hypothesen/H-009_ergaenzung_funding.md`, nicht freigegeben |
-| H-011 | Risikoschicht mit mehreren Positionen (8 Trendsignale als eigene Positionen; Stopp, Ziel, Risiko je Trade, Hebel ≤ 3) | **Entwurf einer Entwicklungsstudie, nicht freigegeben** | `forschung/hypothesen/H-011_risikoschicht_entwurf.md` | – | – | BTC täglich (verbraucht), nur Entwicklung; 81 Varianten, dann ≥ 118 Versuche | Freigabe; Ergebnis höchstens „Kandidat für prospektive Prüfung“ |
+| H-011 | Risikoschicht mit mehreren Positionen (8 Trendsignale als eigene Positionen; Stopp, Ziel, Risiko je Trade, Hebel ≤ 3) | **kein Kandidat** (alle 4 Bedingungen verfehlt; beste Variante log-Wachstum 0,113 gegen 0,212 des festen 23-%-Anteils, Walk-Forward 0,078 gegen 0,157, DSR 0,91) | `forschung/hypothesen/H-011_risikoschicht_entwurf.md` | `forschung/berichte/H-011_ergebnis.md` | `forschung/ergebnisse/H-011/ergebnis.json` | BTC täglich (verbraucht), 81 Varianten; jetzt ≥ 118 Versuche | abgeschlossen. Hebel > 1 bei risikobasierter Größe ohne Nutzen |
 
 ## Werkzeuge und methodische Prüfungen (keine Hypothese, nur künstliche Daten)
 
@@ -36,12 +36,12 @@ Stand 04.12.2026. Prüfrahmen P2 für Tagesstrategien ist freigegeben (H1–H8 f
 - Kein Baustein ist nachweisbar besser als ein fester Anteil.
 - Die Volatilitätssteuerung allein schadet eher.
 - Der Trendfilter ist der einzige Kandidat für einen Timing-Beitrag. Das ist nur berichtet, nicht geprüft.
-- Bewertung mit **mindestens 37 Versuchen** auf BTC täglich.
+- Bewertung mit **mindestens 118 Versuchen** auf BTC täglich (37 + 81 aus H-011).
 - Details: `forschung/berichte/BESTANDSAUFNAHME_2026-12-04.md`.
 
 ## Benchmarks für Tagesstrategien
 
-Seit 04.12.2026 gilt in P2-3 zusätzlich der **feste BTC-Anteil von 23 %** (Band 5 Prozentpunkte, gleiche Kosten) als **Pflicht-Benchmark**, neben Buy-and-hold und gleicher mittlerer Quote. Die BTC-Tagesdaten gelten als verbraucht: Jede künftige Bewertung darauf zählt mindestens 37 Versuche.
+Seit 04.12.2026 gilt in P2-3 zusätzlich der **feste BTC-Anteil von 23 %** (Band 5 Prozentpunkte, gleiche Kosten) als **Pflicht-Benchmark**, neben Buy-and-hold und gleicher mittlerer Quote. Die BTC-Tagesdaten gelten als verbraucht: Jede künftige Bewertung darauf zählt mindestens 118 Versuche (seit H-011).
 
 ## Priorität und Begründung (Stand vor H-003; aktuelle Empfehlung: H-006, siehe deren Prüfplan)
 
@@ -62,7 +62,7 @@ Seit 04.12.2026 gilt in P2-3 zusätzlich der **feste BTC-Anteil von 23 %** (Band
 | BTC Tresor 15m 04.09.–04.12.2026 | **nie geöffnet** |
 | BTC Bitstamp täglich 2012–2020 | Entwurf von Strategie A |
 | BTC Bitstamp täglich 2021–2026 | Holdout von Strategie A, schon ausgewertet |
-| BTC Bitstamp täglich 2011–03.12.2026 | H-003 Stufe A und H-006 Stufe A (je 1 Lauf, Abbruch bei P2-3). Künftig mindestens 37 Versuche zählen |
+| BTC Bitstamp täglich 2011–03.12.2026 | H-003 Stufe A und H-006 Stufe A (je 1 Lauf, Abbruch bei P2-3), H-011 (1 Lauf, 81 Varianten). Künftig mindestens 118 Versuche zählen |
 | ETH, LTC, XRP täglich | **nie**, unberührt (für H-003 und H-006 nicht geladen) |
 
 ## Verzeichnisse

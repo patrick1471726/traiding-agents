@@ -14,6 +14,18 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 | Kernaussagen | Stopp und Ziel erzeugen keinen Vorteil, sondern kosten nach Kosten umso mehr, je enger sie sind. Tageskerzen sind für Stopps unter etwa 2–4 % zu grob. Ein Sharpe-Vorsprung unter etwa 0,9 ist in 3 Jahren kaum nachweisbar. Die Bootstrap-Tests halten ihr Niveau auch bei dicken Rändern |
 | Nächste Frage | Welche Prüfung mit unverbrauchten Daten hat die größte Teststärke? Daraus folgen die Entwürfe der Prüfpläne |
 
+## Zyklus 2 (04.12.2026): H-011 Entwicklungsstudie
+
+| Schritt | Ergebnis |
+|---|---|
+| Hypothese / Frage | Bringen Stopp, Ziel, Risiko je Trade und Hebel ≤ 3 auf 8 Trendsignale als eigene Positionen mehr als der feste 23-%-Anteil? |
+| Datenprüfung | BTC täglich, SHA-256 `74eff91f…` geprüft, verbraucht. Ein Lauf nach eingefrorener Fassung 2 (83b2223), Code vorher committet (926ca3d) |
+| Implementierung | `forschung/code/h011_risikoschicht.py`, Simulator um `Schliessen` erweitert |
+| Test | `tests/test_h011_risikoschicht.py` (5, künstliche Kurse), 2 neue Simulatortests. Gesamt 418 grün |
+| Bewertung | `forschung/berichte/H-011_ergebnis.md`: **kein Kandidat**, alle 4 Bedingungen verfehlt. Keine der 81 Varianten über dem festen Anteil |
+| Kernaussagen | Hebel ist bei risikobasierter Größe wirkungslos und kostet nur Funding. Mittleres Exposure ≤ 14 % gegen 23 %. Notabschaltung in 45 von 81 Varianten. Die Kennzahl „offenes Risiko“ erfasst die Abgabe von Buchgewinnen nicht |
+| Nächste Frage | H-008 (Trendfilter allein auf ETH/LTC/XRP) endgültig festlegen und über das einmalige Laden entscheiden |
+
 ## Nächste Aufgabe
 
 1. ~~Prüfplan-Entwurf H-008~~ erledigt: `forschung/hypothesen/H-008_trendfilter_altcoins.md` (wartet auf Freigabe)

@@ -12,7 +12,7 @@ Aufgabe stehen in `forschung/FORTSCHRITT.md`.
 - ETH, LTC und XRP bleiben unangetastet.
 - Keine Änderung an Paper, Live, Risiko oder `main`, keine Merges.
 - Keine echten Orders.
-- BTC-Tagesdaten sind verbraucht. Jede künftige Bewertung zählt mindestens 37 Versuche.
+- BTC-Tagesdaten sind verbraucht. Jede künftige Bewertung zählt mindestens 118 Versuche (37 + 81 aus H-011).
 - Der feste Anteil von 23 % ist Pflicht-Benchmark für Tagesstrategien.
 
 ## Arbeitspakete
@@ -36,7 +36,7 @@ Aufgabe stehen in `forschung/FORTSCHRITT.md`.
 |---|---|---|---|---|
 | B1 | **H-008**: Trendfilter allein auf ETH, LTC und XRP gegen den festen Anteil | ETH/LTC/XRP täglich, einmalig | einzige unberührte historische Daten | Teststärke (Abschnitt 4 der Projektanalyse). Einmaliger Verbrauch |
 | B2 | **H-009**: Vorwärtsvergleich ab 05.12.2026 | künftige Daten | vollständig unabhängig | sehr langsam, geringe Teststärke |
-| B3 | **H-011 (Entwurf)**: Risikoschicht für Strategie A mit mehreren Positionen und Stopp/Ziel, **nur** als Entwicklungsstudie auf verbrauchten BTC-Daten, ausdrücklich ohne Anspruch auf Bestätigung. Danach prospektiv in H-009-Form | BTC täglich (verbraucht) | Zielwunsch Parameter. Zeigt die Spannweite und Empfindlichkeit, nicht einen Vorteil | Ergebnisse sind innerhalb der Stichprobe. Versuchszahl ≥ 37 plus Rastergröße |
+| B3 | **H-011 – erledigt 04.12.2026, kein Kandidat** (`forschung/berichte/H-011_ergebnis.md`): Risikoschicht für Strategie A mit mehreren Positionen und Stopp/Ziel, **nur** als Entwicklungsstudie auf verbrauchten BTC-Daten, ausdrücklich ohne Anspruch auf Bestätigung. Danach prospektiv in H-009-Form | BTC täglich (verbraucht) | Zielwunsch Parameter. Zeigt die Spannweite und Empfindlichkeit, nicht einen Vorteil | Ergebnisse sind innerhalb der Stichprobe. Versuchszahl ≥ 37 plus Rastergröße |
 | B4 | Makro, On-Chain, Optionen, Orderbuch (Machbarkeit: `berichte/DATENQUELLEN_MACHBARKEIT.md`; fair historisch prüfbar nur Makro über ALFRED-Vintages) | neue Quellen | neue Information | historische Verfügbarkeit oft nur ab Erfassungsbeginn oder mit Nachträgen (Revisionen). Lizenz. Nur prospektiv voll fair (vgl. H-010) |
 | B5 | Maschinelles Lernen | wie B1 bis B4 | nur, wenn es einfache Benchmarks schlägt | höchste Überanpassungsgefahr bei rund 5 000 Tagesbeobachtungen |
 
@@ -52,7 +52,7 @@ Aufgabe stehen in `forschung/FORTSCHRITT.md`.
 ## Reihenfolge
 
 1. A1–A8 erledigt.
-2. Entwürfe für B1 (H-008) und B3 (H-011) sind geschrieben und liegen zur Freigabe vor.
+2. B3 (H-011) durchgeführt nach Übertragung der Entscheidung: kein Kandidat. B1 (H-008) prüft damit nur den Trendfilter allein.
 3. Danach nur nach Freigabe rechnen, je Hypothese ein Lauf und Bericht.
 
 ## Abbruchkriterien gegen Endlosschleifen

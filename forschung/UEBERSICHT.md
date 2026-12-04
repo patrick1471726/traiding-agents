@@ -11,12 +11,30 @@ Stand 04.12.2026. Prüfrahmen P2 für Tagesstrategien ist freigegeben (H1–H8 f
 | H-003 | Strategie A (Tages-Trend-Ensemble) unverändert unter P2 | **verworfen – P2-3 nicht bestanden** (endgültig). Strategie A archiviert als Forschungsreferenz (`forschung/referenzen/STRATEGIE_A.md`) | `forschung/hypothesen/H-003_strategie_a.md`, `H-003_ergaenzung_1.md` | Nettoerwartung > 0 signifikant (p 0,0002). Sharpe 1,55 vs Buy-and-hold 1,22 (p 0,027, Holm 0,136) und vs fester Anteil 23 % 1,30 (p 0,067). Rückgang 22 % vs 85 % | Timing-Vorteil gegenüber festem Anteil nicht nachgewiesen (schon unkorrigiert p > 0,05) | BTC/USD Bitstamp 2011–03.12.2026, SHA-256 `74eff91f…`; Stufe B entfällt, ETH/LTC/XRP unberührt | Bericht `forschung/berichte/H-003_stufe_a.md`. Keine ETH/LTC/XRP-Daten für H-003 |
 | H-004 | Kostensenkung durch Limit-Orders (Maker statt Taker) | Idee | – | – | – | braucht Gebührenstaffel und Ausführungsdaten | Gebühren und Füllquote klären, erst danach Prüfplan |
 | H-005 | Kurzfristige Gegenbewegung nach Extrembewegungen | Idee, zurückgestellt | – | Hinweis aus H-001a: 13–33 bp < 60 bp Kosten | – | – | nur sinnvoll, wenn H-004 die Kosten deutlich senkt |
-| H-006 | Volatilitätsgesteuerter Anteil ohne Trendfilter (Strategie A ohne Trend-Agent, Notbremse aus) | **verworfen – P2-3 nicht bestanden** (Stufe A) | `forschung/hypothesen/H-006_volatilitaetssteuerung.md`, `H-006_spezifikation.md` | Nettoerwartung > 0 (p 0,0004). Sharpe 1,18 unter allen Benchmarks: B&H 1,22, gleiche Quote 40 % 1,26, fest 23 % 1,30 (p 0,64/0,76/0,87). Rückgang 44,9 % | alle P2-3-Differenzen negativ | BTC/USD Bitstamp, vorhandene Datei `74eff91f…`; Stufe B entfällt, ETH/LTC/XRP unberührt | Bericht `forschung/berichte/H-006_stufe_a.md`; weitere Schritte nur nach Freigabe |
+| H-006 | Volatilitätsgesteuerter Anteil ohne Trendfilter (Strategie A ohne Trend-Agent, Notbremse aus) | **verworfen – P2-3 nicht bestanden** (endgültig, archiviert: `forschung/referenzen/H-006.md`) | `forschung/hypothesen/H-006_volatilitaetssteuerung.md`, `H-006_spezifikation.md` | Nettoerwartung > 0 (p 0,0004). Sharpe 1,18 unter allen Benchmarks: B&H 1,22, gleiche Quote 40 % 1,26, fest 23 % 1,30 (p 0,64/0,76/0,87). Rückgang 44,9 % | alle P2-3-Differenzen negativ | BTC/USD Bitstamp, vorhandene Datei `74eff91f…`; Stufe B entfällt, ETH/LTC/XRP unberührt | Bericht `forschung/berichte/H-006_stufe_a.md`; weitere Schritte nur nach Freigabe |
 | H-007 | Trend über mehrere Kryptowerte (Querschnitt) | Idee | – | – | – | braucht Prüfmenge X | nicht vor H-003, sonst wäre X verbraucht |
+| H-008 | Trendfilter allein (8 Signale von Strategie A, ohne Volatilität und Bremse), nur auf ETH/LTC/XRP | **Vorschlag, Priorität 1** | – | – | – | ETH/LTC/XRP täglich (unberührt, einmal) | Prüfplan erst nach Freigabe |
+| H-009 | Prospektiver Vorwärtsvergleich Strategie A gegen festen Anteil 23 % ab 05.12.2026 | **Vorschlag, Priorität 2** | – | – | – | künftige BTC-Tagesdaten, Auswertung nach 3 Jahren | Prüfplan erst nach Freigabe |
+| H-010 | Positionierung am Derivatemarkt (Finanzierungssätze von Perpetual-Futures) | **Vorschlag, Priorität 3** | – | – | – | neue Datenquelle, Verfügbarkeit ungeprüft | zuerst Machbarkeit der Daten, nur nach Freigabe |
+
+## Gemeinsame Auswertung H-003 und H-006 (BTC/USD täglich 2012–2026, nach Kosten)
+
+| Variante | Trend | Volatilität | Sharpe | Rendite/Jahr | größter Rückgang | mittl. Anteil |
+|---|---|---|---|---|---|---|
+| Strategie A (H-003) | ja | ja | 1,55 | 31,0 % | 22,1 % | 23 % |
+| H-006 | nein | ja | 1,18 | 30,4 % | 44,9 % | 40 % |
+| fester Anteil 23 % | nein | nein | 1,30 | 23,6 % | 28,5 % | 23 % |
+| Buy-and-hold | nein | nein | 1,22 | 88,3 % | 84,9 % | 100 % |
+
+- Kein Baustein ist nachweisbar besser als ein fester Anteil.
+- Die Volatilitätssteuerung allein schadet eher.
+- Der Trendfilter ist der einzige Kandidat für einen Timing-Beitrag. Das ist nur berichtet, nicht geprüft.
+- Bewertung mit **mindestens 37 Versuchen** auf BTC täglich.
+- Details: `forschung/berichte/BESTANDSAUFNAHME_2026-12-04.md`.
 
 ## Benchmarks für Tagesstrategien
 
-Seit 04.12.2026 gilt in P2-3 zusätzlich der **feste BTC-Anteil von 23 %** (Band 5 Prozentpunkte, gleiche Kosten) als eigener Benchmark, neben Buy-and-hold und gleicher mittlerer Quote.
+Seit 04.12.2026 gilt in P2-3 zusätzlich der **feste BTC-Anteil von 23 %** (Band 5 Prozentpunkte, gleiche Kosten) als **Pflicht-Benchmark**, neben Buy-and-hold und gleicher mittlerer Quote. Die BTC-Tagesdaten gelten als verbraucht: Jede künftige Bewertung darauf zählt mindestens 37 Versuche.
 
 ## Priorität und Begründung (Stand vor H-003; aktuelle Empfehlung: H-006, siehe deren Prüfplan)
 
@@ -38,7 +56,7 @@ Seit 04.12.2026 gilt in P2-3 zusätzlich der **feste BTC-Anteil von 23 %** (Band
 | BTC Bitstamp täglich 2012–2020 | Entwurf von Strategie A |
 | BTC Bitstamp täglich 2021–2026 | Holdout von Strategie A, schon ausgewertet |
 | BTC Bitstamp täglich 2011–03.12.2026 | H-003 Stufe A und H-006 Stufe A (je 1 Lauf, Abbruch bei P2-3). Künftig mindestens 37 Versuche zählen |
-| ETH, LTC, XRP täglich | **nie** |
+| ETH, LTC, XRP täglich | **nie**, unberührt (für H-003 und H-006 nicht geladen) |
 
 ## Verzeichnisse
 

@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: research/system-v1        # Zeitplan startet nur von main, gehandelt wird mit dem neuen System
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -33,12 +35,12 @@ jobs:
             git fetch origin paper-state
             git --work-tree=paper checkout origin/paper-state -- .
           fi
-      - name: Schwankungshandel
+      - name: Handelssystem (ein Konto, nur Simulation)
         env:
           PAPER_DIR: paper
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LOOP_MINUTES: '335'
-        run: python run_scalp.py
+        run: python run_system.py
       - name: Zustand speichern
         if: always()
         env:

@@ -37,7 +37,7 @@ Aufgabe stehen in `forschung/FORTSCHRITT.md`.
 | B1 | **H-008**: Trendfilter allein auf ETH, LTC und XRP gegen den festen Anteil | ETH/LTC/XRP täglich, einmalig | einzige unberührte historische Daten | Teststärke (Abschnitt 4 der Projektanalyse). Einmaliger Verbrauch |
 | B2 | **H-009**: Vorwärtsvergleich ab 05.12.2026 | künftige Daten | vollständig unabhängig | sehr langsam, geringe Teststärke |
 | B3 | **H-011 (Entwurf)**: Risikoschicht für Strategie A mit mehreren Positionen und Stopp/Ziel, **nur** als Entwicklungsstudie auf verbrauchten BTC-Daten, ausdrücklich ohne Anspruch auf Bestätigung. Danach prospektiv in H-009-Form | BTC täglich (verbraucht) | Zielwunsch Parameter. Zeigt die Spannweite und Empfindlichkeit, nicht einen Vorteil | Ergebnisse sind innerhalb der Stichprobe. Versuchszahl ≥ 37 plus Rastergröße |
-| B4 | Makro, On-Chain, Optionen, Orderbuch | neue Quellen | neue Information | historische Verfügbarkeit oft nur ab Erfassungsbeginn oder mit Nachträgen (Revisionen). Lizenz. Nur prospektiv voll fair (vgl. H-010) |
+| B4 | Makro, On-Chain, Optionen, Orderbuch (Machbarkeit: `berichte/DATENQUELLEN_MACHBARKEIT.md`; fair historisch prüfbar nur Makro über ALFRED-Vintages) | neue Quellen | neue Information | historische Verfügbarkeit oft nur ab Erfassungsbeginn oder mit Nachträgen (Revisionen). Lizenz. Nur prospektiv voll fair (vgl. H-010) |
 | B5 | Maschinelles Lernen | wie B1 bis B4 | nur, wenn es einfache Benchmarks schlägt | höchste Überanpassungsgefahr bei rund 5 000 Tagesbeobachtungen |
 
 ### C – mit den erlaubten Mitteln nicht ehrlich prüfbar

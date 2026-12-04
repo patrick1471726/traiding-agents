@@ -22,6 +22,8 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 4. **Blockiert:** Alle weiteren Schritte mit Renditeberechnung oder Datenerhebung (H-008, H-009, H-011, neue Datenarten)
    brauchen deine Freigabe. Ohne sie gibt es keine sinnvolle weitere Aufgabe in Gruppe A, die keine bloße Verfeinerung wäre.
 
+Zusätzlich: Recherche zur Datenverfügbarkeit, `forschung/berichte/DATENQUELLEN_MACHBARKEIT.md`.
+
 ## Offene Entscheidungen beim Nutzer
 
 - Freigabe H-009 (Hauptplan Fassung 4, Ergänzung F Fassung 5).

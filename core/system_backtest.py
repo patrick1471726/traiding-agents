@@ -102,7 +102,8 @@ def simulate(prep, start, end, params, start_capital=300.0, flip_seed=None, cost
         consec = consec + 1 if pnl_eur < 0 else 0
         if pnl_eur < 0:
             last_loss_i = j
-        trades.append({"zeit": str(times[e0]), "aus": str(times[j]), "i_ein": int(e0), "i_aus": int(j), "seite": side, "grund": why, "pct": pct, "eur": pnl_eur,
+        trades.append({"zeit": str(times[e0]), "aus": str(times[j]), "i_ein": int(e0), "i_aus": int(j), "seite": side,
+                       "bewegung": float(move), "kosten": float(cost), "anteil": float(g.notional / (eq - pnl_eur)), "grund": why, "pct": pct, "eur": pnl_eur,
                        "rr": g.reward_risk, "bars": j - i})
         if eq < peak * (1 - rg.MAX_DRAWDOWN):
             break

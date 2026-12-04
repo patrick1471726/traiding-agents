@@ -16,9 +16,8 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 
 ## Nächste Aufgabe
 
-1. Prüfplan-Entwurf H-008 (Trendfilter auf ETH, LTC und XRP) mit Teststärke-Abschätzung. Vorlage zur Freigabe, keine
-   Daten laden.
-2. Prüfplan-Entwurf H-011 (Risikoschicht mit mehreren Positionen als Entwicklungsstudie). Vorlage zur Freigabe.
+1. ~~Prüfplan-Entwurf H-008~~ erledigt: `forschung/hypothesen/H-008_trendfilter_altcoins.md` (wartet auf Freigabe)
+2. ~~Entwurf H-011~~ erledigt: `forschung/hypothesen/H-011_risikoschicht_entwurf.md` (wartet auf Freigabe)
 3. A8 vervollständigen: Ablauf über mehrere Tage mit Zustandsspeicherung und Wiederanlauf nach Absturz.
 
 ## Offene Entscheidungen beim Nutzer

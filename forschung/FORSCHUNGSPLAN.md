@@ -52,7 +52,7 @@ Aufgabe stehen in `forschung/FORTSCHRITT.md`.
 ## Reihenfolge
 
 1. A6, A7 und A8 (teilweise) erledigt.
-2. Die Entwürfe für B1 und B3 als Prüfpläne schreiben und dir vorlegen.
+2. Entwürfe für B1 (H-008) und B3 (H-011) sind geschrieben und liegen zur Freigabe vor.
 3. Danach nur nach Freigabe rechnen, je Hypothese ein Lauf und Bericht.
 
 ## Abbruchkriterien gegen Endlosschleifen

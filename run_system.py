@@ -48,7 +48,7 @@ def _trade_row(e):
 def tf_bias(ops, now):
     """Je Zeiteinheit: Mittel der Meinungen von Technik, Struktur und Volumen -> bullisch / bärisch / neutral."""
     rows = []
-    for tf in ("15m", "1h", "4h", "1d"):
+    for tf in ("1m", "5m", "15m", "30m", "1h", "4h", "1d"):
         v = [o.value for t, o in ops if t == tf and o.agent in ("technical", "structure", "flow")]
         w = sum(v) / len(v) if v else 0.0
         rows.append({"zeitebene": tf, "wert": round(w, 2),
@@ -57,7 +57,7 @@ def tf_bias(ops, now):
 
 
 def run_loop(paper, get_price, get_df15, get_df1d, get_fng, now_fn=lambda: dt.datetime.now(dt.timezone.utc),
-             sleep=time.sleep, minutes=LOOP_MIN, tick=TICK_S, on_save=None, params=None):
+             sleep=time.sleep, minutes=LOOP_MIN, tick=TICK_S, on_save=None, params=None, get_df1m=None):
     sdir = os.path.join(paper, "system")
     os.makedirs(sdir, exist_ok=True)
     params = params or load_params()
@@ -92,14 +92,15 @@ def run_loop(paper, get_price, get_df15, get_df1d, get_fng, now_fn=lambda: dt.da
                     st["consec_losses"] = 0
             eq = acc.equity(price)
             st["peak"] = max(st["peak"], eq)
-            bucket = int(ts // 900)
+            bucket = int(ts // 300)                                   # Auswertung alle 5 Minuten (1m/5m brauchen den schnelleren Takt)
             if st["last_bucket"] != bucket:
                 st["last_bucket"] = bucket
                 try:
                     if d1d is None or ts - d1d_ts > 3600:
                         d1d, d1d_ts, fng = get_df1d(), ts, get_fng()
                     df15 = get_df15()
-                    ops, atr = analyse(df15, d1d, fng)
+                    df1m = get_df1m() if get_df1m else None
+                    ops, atr = analyse(df15, d1d, fng, df1m=df1m)
                     _dump(os.path.join(sdir, "timeframes.json"), tf_bias(ops, now))
                     msl = (ts - st["last_loss_ts"]) / 60 if st["last_loss_ts"] else 1e9
                     d, stop, tp, g = plan_trade(ops, atr, price, params, eq, st["day_equity"], st["peak"],
@@ -114,7 +115,7 @@ def run_loop(paper, get_price, get_df15, get_df1d, get_fng, now_fn=lambda: dt.da
                             e["grund"] = f"Signal {d.score:+.2f} ({d.regime})"
                             _append(os.path.join(sdir, "trades.csv"), TRADES, _trade_row(e))
                             traded = True
-                    if traded or now.minute < 15:                       # Entscheidungen mit Begründung; Kein-Trade stündlich
+                    if traded or now.minute < 5:                       # Entscheidungen mit Begründung; Kein-Trade stündlich
                         _append(os.path.join(sdir, "decisions.csv"), DECISIONS, {
                             "zeit_utc": stamp, "kurs": f"{price:.2f}",
                             "entscheidung": ("LONG" if d.direction == 1 else "SHORT") if traded else "KEIN TRADE",
@@ -163,7 +164,8 @@ def main():
             print("Speichern fehlgeschlagen:", e)
 
     run_loop(paper, current_price, lambda: fetch_candles(CONFIG.MARKET, "15m", 3500),
-             lambda: fetch_candles(CONFIG.MARKET, "1d", 800), fng, on_save=save)
+             lambda: fetch_candles(CONFIG.MARKET, "1d", 800), fng, on_save=save,
+             get_df1m=lambda: fetch_candles(CONFIG.MARKET, "1m", 1500))
     return 0
 
 

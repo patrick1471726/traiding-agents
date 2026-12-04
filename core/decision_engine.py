@@ -4,7 +4,10 @@ Standard ist KEIN TRADE. Doppelte Information wird nicht mehrfach gezählt (je A
 from dataclasses import dataclass, field
 
 AGENT_W = {"technical": 0.40, "structure": 0.25, "flow": 0.10, "sessions": 0.08, "sentiment": 0.07}
-TF_W = {"1m": 0.0, "5m": 0.0, "15m": 0.20, "1h": 0.30, "4h": 0.25, "1d": 0.25}   # 1m/5m: live-Zeitgeber, noch nicht rückgeprüft
+TF_W = {"1m": 0.0, "5m": 0.0, "15m": 0.20, "1h": 0.30, "4h": 0.25, "1d": 0.25}   # Grundlage der Rückprüfung (unverändert)
+# Live-Gewichte mit allen sieben Zeiteinheiten. 30m: rückgeprüft (leichte, unsichere Verbesserung, siehe docs/OPTIMIERUNG_lauf1.md).
+# 1m/5m: nur live, keine Historie zum Prüfen -> kleines Gewicht, unvalidiert.
+TF_W_LIVE = {"1m": 0.03, "5m": 0.05, "15m": 0.12, "30m": 0.15, "1h": 0.22, "4h": 0.215, "1d": 0.215}
 HIGHER = ("1h", "4h", "1d")
 
 

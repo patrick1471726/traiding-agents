@@ -13,7 +13,7 @@ from core.decision_engine import combine
 from core.quant import monte_carlo, trade_stats
 from core.ta import all_features, align_higher, resample_ohlcv, session_features, session_opinion
 
-TFS = {"1h": ("1h", pd.Timedelta(hours=1)), "4h": ("4h", pd.Timedelta(hours=4)), "1d": ("1D", pd.Timedelta(days=1))}
+TFS = {"30m": ("30min", pd.Timedelta(minutes=30)), "1h": ("1h", pd.Timedelta(hours=1)), "4h": ("4h", pd.Timedelta(hours=4)), "1d": ("1D", pd.Timedelta(days=1))}
 
 
 def prepare(df15, agent_w=None):
@@ -31,7 +31,7 @@ def prepare(df15, agent_w=None):
     atr = {"1h": frames["1h"]["atr_pct"].to_numpy(), "4h": frames["4h"]["atr_pct"].to_numpy()}
     for i in range(n):
         ops = []
-        for tf in ("15m", "1h", "4h", "1d"):
+        for tf in ("15m", "30m", "1h", "4h", "1d"):
             r = recs[tf][i]
             ops += [(tf, ta_opinion(r)), (tf, structure_opinion(r)), (tf, flow_opinion(r))]
         ops.append(("15m", session_opinion(srec[i])))

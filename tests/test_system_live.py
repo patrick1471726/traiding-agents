@@ -52,3 +52,20 @@ def test_loop_schreibt_entscheidung_und_zustand(tmp_path):
     assert (tmp_path / "system" / "state.json").exists()
     assert (tmp_path / "system" / "journal.csv").exists()
     assert (tmp_path / "system" / "decisions.csv").exists()
+
+
+def test_analyse_mit_minutenkerzen_hat_alle_sieben_zeiteinheiten():
+    import numpy as np
+    import pandas as pd
+    from core.system_live import analyse
+    rng = np.random.default_rng(3)
+
+    def mk(n, freq):
+        c = 30000 * np.exp(np.cumsum(rng.normal(0, 0.001, n)))
+        idx = pd.date_range("2026-01-01", periods=n, freq=freq, tz="UTC")
+        return pd.DataFrame({"open": np.r_[c[0], c[:-1]], "high": c * 1.001, "low": c * 0.999, "close": c,
+                             "volume": rng.uniform(1, 5, n)}, index=idx)
+    ops, atr = analyse(mk(3500, "15min"), mk(800, "1D"), None, (), df1m=mk(1500, "1min"))
+    assert {t for t, _ in ops} >= {"1m", "5m", "15m", "30m", "1h", "4h", "1d"}
+    ops2, _ = analyse(mk(3500, "15min"), mk(800, "1D"))
+    assert "1m" not in {t for t, _ in ops2} and "30m" in {t for t, _ in ops2}

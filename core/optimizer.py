@@ -12,7 +12,7 @@ from core.quant import trade_stats
 from core.system_backtest import TFS, simulate
 from core.ta import all_features, align_higher, resample_ohlcv, session_features, session_opinion
 
-TFNAMES = ("15m", "1h", "4h", "1d")
+TFNAMES = ("15m", "30m", "1h", "4h", "1d")
 AGENTS = ("technical", "structure", "flow")
 
 
@@ -129,6 +129,8 @@ AW_VARIANTS = {
 }
 TW_VARIANTS = {
     "T_basis": None,
+    "T_mit30": {"15m": 0.15, "30m": 0.15, "1h": 0.25, "4h": 0.225, "1d": 0.225},
+    "T_nur30": {"15m": 0.0, "30m": 0.20, "1h": 0.30, "4h": 0.25, "1d": 0.25},
     "T_langsam": {"15m": 0.05, "1h": 0.25, "4h": 0.35, "1d": 0.35},
     "T_schnell": {"15m": 0.35, "1h": 0.35, "4h": 0.20, "1d": 0.10},
     "T_nur_hoch": {"15m": 0.0, "1h": 0.30, "4h": 0.35, "1d": 0.35},

@@ -1,0 +1,9 @@
+{
+ "modell": "GARCH(1,1) α 0,10 β 0,85, t(4), 1096 Tage, ρ 0,8, Block 20, 499 Ziehungen, 400 Läufe je Zeile",
+ "niveau_sharpe_diff_bei_gleichem_sharpe_1": 0.0575,
+ "niveau_sharpe_diff_bei_gleichem_sharpe_0": 0.04,
+ "niveau_mittelwerttest_bei_mittel_0": 0.0425,
+ "teststaerke_mittelwerttest_bei_sharpe_1": 0.595,
+ "teststaerke_sharpe_diff_bei_vorsprung_0.911": 0.77,
+ "standardfehler_einer_quote_um_5_prozent": 0.0109
+}

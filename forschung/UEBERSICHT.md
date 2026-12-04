@@ -17,6 +17,12 @@ Stand 04.12.2026. Prüfrahmen P2 für Tagesstrategien ist freigegeben (H1–H8 f
 | H-009 | Prospektiver Vorwärtsvergleich Strategie A gegen festen Anteil 23 % ab 05.12.2026, mit eigenständiger Funding-Beobachtung (Teil F) | **Prüfplan zur Freigabe vorgelegt** (Hauptplan Fassung 4, Ergänzung F Fassung 5; Kalibrierung und Auswertungscode vor der Freigabe abgeschlossen) | `forschung/hypothesen/H-009_vorwaertstest.md`, `H-009_ergaenzung_funding.md`; Freigabebericht `forschung/berichte/H-009_freigabebericht.md` | – | – | künftige BTC-Tagesdaten 05.12.2026–04.12.2029; Funding BTCUSDT (Binance) nur ab Beobachtungsbeginn | Freigabe; danach privates Repository, Übertragung, Verbindungstest, Aktivierung in getrennten Schritten. Keine Kalibrierung nach der Freigabe |
 | H-010 | Positionierung am Derivatemarkt (Finanzierungssätze von Perpetual-Futures) | **Machbarkeit geprüft – Daten verfügbar, historische BTC-Timing-Hypothese nur eingeschränkt fair, zurückgestellt** | – (kein historischer Backtest) | keine Rendite berechnet | – | keine Funding-Daten geladen; Quellen und Lizenzen: `forschung/berichte/H-010_machbarkeit.md` | nur prospektive Beobachtung im Rahmen von H-009 möglich: Entwurf `forschung/hypothesen/H-009_ergaenzung_funding.md`, nicht freigegeben |
 
+## Werkzeuge und methodische Prüfungen (keine Hypothese, nur künstliche Daten)
+
+| Datum | Inhalt | Bericht |
+|---|---|---|
+| 04.12.2026 | Projektanalyse, zentraler Forschungsplan, Simulator für mehrere Positionen, Quant-Werkzeuge, Walk-Forward-Suche, Teststärke, Stopp/Ziel-Prüfung, Niveau der Bootstrap-Tests | `berichte/PROJEKTANALYSE_2026-12-04.md`, `berichte/SIM_STOPP_ZIEL_KUENSTLICH.md`, `FORSCHUNGSPLAN.md`, `FORTSCHRITT.md` |
+
 ## Gemeinsame Auswertung H-003 und H-006 (BTC/USD täglich 2012–2026, nach Kosten)
 
 | Variante | Trend | Volatilität | Sharpe | Rendite/Jahr | größter Rückgang | mittl. Anteil |

@@ -1,0 +1,517 @@
+{
+ "hinweis": "künstliche Kurse (GBM, Tagesvolatilität 3,5 %), keine Aussage über Bitcoin. Risiko 1 % je Trade, Ergebnis in R (Vielfache des Risikos), höchstens 60 Tage Haltedauer, Stundenkerzen.",
+ "stundenkerzen": {
+  "ohne Drift, vor Kosten, zufällige Seite": {
+   "SL 1% / TP -": {
+    "trades": 1565,
+    "mittel_R": 0.403,
+    "se_R": 0.2284,
+    "trefferquote": 0.036,
+    "mehrdeutig": 0.0,
+    "endwert_median": 511.2
+   },
+   "SL 1% / TP 1R": {
+    "trades": 41839,
+    "mittel_R": -0.006,
+    "se_R": 0.0049,
+    "trefferquote": 0.497,
+    "mehrdeutig": 0.0,
+    "endwert_median": 124.1
+   },
+   "SL 1% / TP 2R": {
+    "trades": 26330,
+    "mittel_R": 0.0081,
+    "se_R": 0.0087,
+    "trefferquote": 0.336,
+    "mehrdeutig": 0.0,
+    "endwert_median": 356.7
+   },
+   "SL 1% / TP 3R": {
+    "trades": 19314,
+    "mittel_R": 0.0078,
+    "se_R": 0.0125,
+    "trefferquote": 0.252,
+    "mehrdeutig": 0.0,
+    "endwert_median": 289.0
+   },
+   "SL 2% / TP -": {
+    "trades": 839,
+    "mittel_R": 0.2618,
+    "se_R": 0.2136,
+    "trefferquote": 0.066,
+    "mehrdeutig": 0.0,
+    "endwert_median": 403.8
+   },
+   "SL 2% / TP 1R": {
+    "trades": 16379,
+    "mittel_R": 0.0002,
+    "se_R": 0.0078,
+    "trefferquote": 0.5,
+    "mehrdeutig": 0.0,
+    "endwert_median": 270.6
+   },
+   "SL 2% / TP 2R": {
+    "trades": 8580,
+    "mittel_R": 0.0073,
+    "se_R": 0.0153,
+    "trefferquote": 0.336,
+    "mehrdeutig": 0.0,
+    "endwert_median": 319.6
+   },
+   "SL 2% / TP 3R": {
+    "trades": 5891,
+    "mittel_R": 0.0104,
+    "se_R": 0.0226,
+    "trefferquote": 0.253,
+    "mehrdeutig": 0.0,
+    "endwert_median": 290.0
+   },
+   "SL 4% / TP -": {
+    "trades": 448,
+    "mittel_R": 0.1564,
+    "se_R": 0.1756,
+    "trefferquote": 0.123,
+    "mehrdeutig": 0.0,
+    "endwert_median": 333.9
+   },
+   "SL 4% / TP 1R": {
+    "trades": 4487,
+    "mittel_R": -0.0105,
+    "se_R": 0.0149,
+    "trefferquote": 0.495,
+    "mehrdeutig": 0.0,
+    "endwert_median": 278.2
+   },
+   "SL 4% / TP 2R": {
+    "trades": 2284,
+    "mittel_R": -0.0267,
+    "se_R": 0.0294,
+    "trefferquote": 0.324,
+    "mehrdeutig": 0.0,
+    "endwert_median": 307.6
+   },
+   "SL 4% / TP 3R": {
+    "trades": 1484,
+    "mittel_R": 0.0323,
+    "se_R": 0.0455,
+    "trefferquote": 0.258,
+    "mehrdeutig": 0.0,
+    "endwert_median": 268.7
+   },
+   "SL 8% / TP -": {
+    "trades": 246,
+    "mittel_R": 0.1803,
+    "se_R": 0.1546,
+    "trefferquote": 0.244,
+    "mehrdeutig": 0.0,
+    "endwert_median": 311.3
+   },
+   "SL 8% / TP 1R": {
+    "trades": 1122,
+    "mittel_R": 0.0143,
+    "se_R": 0.0299,
+    "trefferquote": 0.507,
+    "mehrdeutig": 0.0,
+    "endwert_median": 308.7
+   },
+   "SL 8% / TP 2R": {
+    "trades": 544,
+    "mittel_R": 0.0274,
+    "se_R": 0.061,
+    "trefferquote": 0.342,
+    "mehrdeutig": 0.0,
+    "endwert_median": 318.4
+   },
+   "SL 8% / TP 3R": {
+    "trades": 397,
+    "mittel_R": -0.059,
+    "se_R": 0.0837,
+    "trefferquote": 0.244,
+    "mehrdeutig": 0.0,
+    "endwert_median": 280.2
+   },
+   "SL 12% / TP -": {
+    "trades": 183,
+    "mittel_R": 0.1603,
+    "se_R": 0.1668,
+    "trefferquote": 0.311,
+    "mehrdeutig": 0.0,
+    "endwert_median": 320.8
+   },
+   "SL 12% / TP 1R": {
+    "trades": 494,
+    "mittel_R": 0.0057,
+    "se_R": 0.045,
+    "trefferquote": 0.504,
+    "mehrdeutig": 0.0,
+    "endwert_median": 303.9
+   },
+   "SL 12% / TP 2R": {
+    "trades": 264,
+    "mittel_R": 0.0001,
+    "se_R": 0.0844,
+    "trefferquote": 0.348,
+    "mehrdeutig": 0.0,
+    "endwert_median": 288.6
+   },
+   "SL 12% / TP 3R": {
+    "trades": 228,
+    "mittel_R": -0.0741,
+    "se_R": 0.1013,
+    "trefferquote": 0.281,
+    "mehrdeutig": 0.0,
+    "endwert_median": 299.6
+   }
+  },
+  "ohne Drift, nach Kosten, zufällige Seite": {
+   "SL 1% / TP -": {
+    "trades": 1669,
+    "mittel_R": -0.1962,
+    "se_R": 0.136,
+    "trefferquote": 0.033,
+    "mehrdeutig": 0.0,
+    "endwert_median": 142.9
+   },
+   "SL 1% / TP 1R": {
+    "trades": 7095,
+    "mittel_R": -0.3868,
+    "se_R": 0.0076,
+    "trefferquote": 0.475,
+    "mehrdeutig": 0.0,
+    "endwert_median": 3.0
+   },
+   "SL 1% / TP 2R": {
+    "trades": 7092,
+    "mittel_R": -0.3846,
+    "se_R": 0.0107,
+    "trefferquote": 0.318,
+    "mehrdeutig": 0.0,
+    "endwert_median": 3.0
+   },
+   "SL 1% / TP 3R": {
+    "trades": 7199,
+    "mittel_R": -0.3759,
+    "se_R": 0.013,
+    "trefferquote": 0.242,
+    "mehrdeutig": 0.0,
+    "endwert_median": 3.0
+   },
+   "SL 2% / TP -": {
+    "trades": 901,
+    "mittel_R": -0.075,
+    "se_R": 0.1526,
+    "trefferquote": 0.064,
+    "mehrdeutig": 0.0,
+    "endwert_median": 240.2
+   },
+   "SL 2% / TP 1R": {
+    "trades": 11611,
+    "mittel_R": -0.2342,
+    "se_R": 0.0073,
+    "trefferquote": 0.488,
+    "mehrdeutig": 0.0,
+    "endwert_median": 3.0
+   },
+   "SL 2% / TP 2R": {
+    "trades": 8695,
+    "mittel_R": -0.2348,
+    "se_R": 0.0118,
+    "trefferquote": 0.325,
+    "mehrdeutig": 0.0,
+    "endwert_median": 10.2
+   },
+   "SL 2% / TP 3R": {
+    "trades": 6133,
+    "mittel_R": -0.2435,
+    "se_R": 0.0171,
+    "trefferquote": 0.241,
+    "mehrdeutig": 0.0,
+    "endwert_median": 23.8
+   },
+   "SL 4% / TP -": {
+    "trades": 439,
+    "mittel_R": 0.1394,
+    "se_R": 0.163,
+    "trefferquote": 0.139,
+    "mehrdeutig": 0.0,
+    "endwert_median": 300.4
+   },
+   "SL 4% / TP 1R": {
+    "trades": 4489,
+    "mittel_R": -0.1368,
+    "se_R": 0.0131,
+    "trefferquote": 0.491,
+    "mehrdeutig": 0.0,
+    "endwert_median": 99.5
+   },
+   "SL 4% / TP 2R": {
+    "trades": 2259,
+    "mittel_R": -0.0917,
+    "se_R": 0.0264,
+    "trefferquote": 0.344,
+    "mehrdeutig": 0.0,
+    "endwert_median": 207.9
+   },
+   "SL 4% / TP 3R": {
+    "trades": 1515,
+    "mittel_R": -0.1273,
+    "se_R": 0.039,
+    "trefferquote": 0.248,
+    "mehrdeutig": 0.0,
+    "endwert_median": 214.1
+   },
+   "SL 8% / TP -": {
+    "trades": 230,
+    "mittel_R": 0.2957,
+    "se_R": 0.1594,
+    "trefferquote": 0.287,
+    "mehrdeutig": 0.0,
+    "endwert_median": 328.4
+   },
+   "SL 8% / TP 1R": {
+    "trades": 1119,
+    "mittel_R": -0.0568,
+    "se_R": 0.028,
+    "trefferquote": 0.504,
+    "mehrdeutig": 0.0,
+    "endwert_median": 265.7
+   },
+   "SL 8% / TP 2R": {
+    "trades": 574,
+    "mittel_R": -0.0965,
+    "se_R": 0.0547,
+    "trefferquote": 0.322,
+    "mehrdeutig": 0.0,
+    "endwert_median": 283.7
+   },
+   "SL 8% / TP 3R": {
+    "trades": 400,
+    "mittel_R": -0.093,
+    "se_R": 0.0786,
+    "trefferquote": 0.253,
+    "mehrdeutig": 0.0,
+    "endwert_median": 268.5
+   },
+   "SL 12% / TP -": {
+    "trades": 189,
+    "mittel_R": 0.0748,
+    "se_R": 0.1352,
+    "trefferquote": 0.312,
+    "mehrdeutig": 0.0,
+    "endwert_median": 313.8
+   },
+   "SL 12% / TP 1R": {
+    "trades": 497,
+    "mittel_R": -0.0082,
+    "se_R": 0.0429,
+    "trefferquote": 0.519,
+    "mehrdeutig": 0.0,
+    "endwert_median": 295.6
+   },
+   "SL 12% / TP 2R": {
+    "trades": 261,
+    "mittel_R": 0.0536,
+    "se_R": 0.0836,
+    "trefferquote": 0.379,
+    "mehrdeutig": 0.0,
+    "endwert_median": 297.1
+   },
+   "SL 12% / TP 3R": {
+    "trades": 239,
+    "mittel_R": -0.1444,
+    "se_R": 0.0942,
+    "trefferquote": 0.272,
+    "mehrdeutig": 0.0,
+    "endwert_median": 279.0
+   }
+  },
+  "Drift 0,1 %/Tag, nach Kosten, nur Long": {
+   "SL 1% / TP -": {
+    "trades": 1769,
+    "mittel_R": -0.0185,
+    "se_R": 0.1672,
+    "trefferquote": 0.031,
+    "mehrdeutig": 0.0,
+    "endwert_median": 184.0
+   },
+   "SL 1% / TP 1R": {
+    "trades": 7192,
+    "mittel_R": -0.3813,
+    "se_R": 0.0076,
+    "trefferquote": 0.48,
+    "mehrdeutig": 0.001,
+    "endwert_median": 3.0
+   },
+   "SL 1% / TP 2R": {
+    "trades": 7511,
+    "mittel_R": -0.3625,
+    "se_R": 0.0105,
+    "trefferquote": 0.33,
+    "mehrdeutig": 0.0,
+    "endwert_median": 3.0
+   },
+   "SL 1% / TP 3R": {
+    "trades": 7469,
+    "mittel_R": -0.3611,
+    "se_R": 0.0129,
+    "trefferquote": 0.248,
+    "mehrdeutig": 0.0,
+    "endwert_median": 3.0
+   },
+   "SL 2% / TP -": {
+    "trades": 918,
+    "mittel_R": 0.1719,
+    "se_R": 0.1933,
+    "trefferquote": 0.059,
+    "mehrdeutig": 0.0,
+    "endwert_median": 328.2
+   },
+   "SL 2% / TP 1R": {
+    "trades": 11837,
+    "mittel_R": -0.2292,
+    "se_R": 0.0072,
+    "trefferquote": 0.492,
+    "mehrdeutig": 0.0,
+    "endwert_median": 3.0
+   },
+   "SL 2% / TP 2R": {
+    "trades": 8758,
+    "mittel_R": -0.1996,
+    "se_R": 0.0119,
+    "trefferquote": 0.34,
+    "mehrdeutig": 0.0,
+    "endwert_median": 14.5
+   },
+   "SL 2% / TP 3R": {
+    "trades": 5999,
+    "mittel_R": -0.1815,
+    "se_R": 0.0178,
+    "trefferquote": 0.261,
+    "mehrdeutig": 0.0,
+    "endwert_median": 45.7
+   },
+   "SL 4% / TP -": {
+    "trades": 476,
+    "mittel_R": 0.3015,
+    "se_R": 0.2045,
+    "trefferquote": 0.122,
+    "mehrdeutig": 0.0,
+    "endwert_median": 363.3
+   },
+   "SL 4% / TP 1R": {
+    "trades": 4435,
+    "mittel_R": -0.098,
+    "se_R": 0.0132,
+    "trefferquote": 0.513,
+    "mehrdeutig": 0.0,
+    "endwert_median": 142.0
+   },
+   "SL 4% / TP 2R": {
+    "trades": 2283,
+    "mittel_R": -0.0611,
+    "se_R": 0.0264,
+    "trefferquote": 0.356,
+    "mehrdeutig": 0.0,
+    "endwert_median": 235.0
+   },
+   "SL 4% / TP 3R": {
+    "trades": 1574,
+    "mittel_R": -0.0285,
+    "se_R": 0.0396,
+    "trefferquote": 0.276,
+    "mehrdeutig": 0.0,
+    "endwert_median": 270.3
+   },
+   "SL 8% / TP -": {
+    "trades": 260,
+    "mittel_R": 0.3522,
+    "se_R": 0.2011,
+    "trefferquote": 0.215,
+    "mehrdeutig": 0.0,
+    "endwert_median": 344.5
+   },
+   "SL 8% / TP 1R": {
+    "trades": 1110,
+    "mittel_R": 0.0012,
+    "se_R": 0.028,
+    "trefferquote": 0.535,
+    "mehrdeutig": 0.0,
+    "endwert_median": 298.8
+   },
+   "SL 8% / TP 2R": {
+    "trades": 595,
+    "mittel_R": 0.071,
+    "se_R": 0.0558,
+    "trefferquote": 0.383,
+    "mehrdeutig": 0.0,
+    "endwert_median": 321.8
+   },
+   "SL 8% / TP 3R": {
+    "trades": 409,
+    "mittel_R": 0.1319,
+    "se_R": 0.0842,
+    "trefferquote": 0.308,
+    "mehrdeutig": 0.0,
+    "endwert_median": 328.8
+   },
+   "SL 12% / TP -": {
+    "trades": 183,
+    "mittel_R": 0.3292,
+    "se_R": 0.1695,
+    "trefferquote": 0.317,
+    "mehrdeutig": 0.0,
+    "endwert_median": 332.0
+   },
+   "SL 12% / TP 1R": {
+    "trades": 516,
+    "mittel_R": 0.0598,
+    "se_R": 0.0419,
+    "trefferquote": 0.554,
+    "mehrdeutig": 0.0,
+    "endwert_median": 314.4
+   },
+   "SL 12% / TP 2R": {
+    "trades": 289,
+    "mittel_R": 0.1444,
+    "se_R": 0.0807,
+    "trefferquote": 0.412,
+    "mehrdeutig": 0.0,
+    "endwert_median": 321.2
+   },
+   "SL 12% / TP 3R": {
+    "trades": 218,
+    "mittel_R": 0.2172,
+    "se_R": 0.1137,
+    "trefferquote": 0.358,
+    "mehrdeutig": 0.0,
+    "endwert_median": 325.4
+   }
+  }
+ },
+ "vergleich_tageskerzen": {
+  "SL 1% / TP 1R, vor Kosten": {
+   "trades": 3342,
+   "mittel_R": -0.5183,
+   "se_R": 0.0148,
+   "trefferquote": 0.241,
+   "mehrdeutig": 0.532,
+   "endwert_median": 16.6
+  },
+  "SL 2% / TP 1R, vor Kosten": {
+   "trades": 5777,
+   "mittel_R": -0.1393,
+   "se_R": 0.013,
+   "trefferquote": 0.43,
+   "mehrdeutig": 0.148,
+   "endwert_median": 71.2
+  },
+  "SL 4% / TP 1R, vor Kosten": {
+   "trades": 3295,
+   "mittel_R": -0.0021,
+   "se_R": 0.0174,
+   "trefferquote": 0.499,
+   "mehrdeutig": 0.003,
+   "endwert_median": 311.7
+  }
+ }
+}

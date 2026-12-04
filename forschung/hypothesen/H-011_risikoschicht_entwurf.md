@@ -1,6 +1,7 @@
 # H-011: Risikoschicht mit mehreren Positionen für die Trendsignale (Entwurf einer Entwicklungsstudie, braucht Freigabe)
 
-Stand 04.12.2026. Status: **Entwurf, nicht freigegeben, keine Rendite berechnet**.
+Stand 04.12.2026. Status: **Fassung 2, eingefroren vor jeder Rechnung; Durchführung entschieden nach Übertragung durch den
+Nutzer (`forschung/berichte/ENTSCHEIDUNG_2026-12-04.md`)**. Abschnitt 7 legt alle Details fest. Danach wird nichts mehr geändert.
 
 ## 1. Zweck und ehrliche Einordnung
 
@@ -74,3 +75,31 @@ nach Art von H-009. Dafür gilt:
 
 1. diese Entwicklungsstudie, einschließlich der Renditeberechnung auf verbrauchten BTC-Tagesdaten;
 2. die Zählung der 81 Varianten als zusätzliche Versuche auf BTC täglich (dann ≥ 118).
+
+## 7. Festlegungen für die Durchführung (Fassung 2, vor jeder Rechnung)
+
+| Punkt | Festlegung |
+|---|---|
+| Daten | `btcusd_1d.csv`, SHA-256 `74eff91f…`, 18.08.2011 bis zur letzten Kerze der Datei. Handel ab der 251. Kerze (Vorlauf 250) |
+| Signale | `core.research.sma_trend` (50, 100, 150, 200), `ema_cross` (20/100, 50/200), `donchian` (50/25, 100/50), je zum Tagesschluss |
+| Einstieg | Wechsel des Mitglieds von 0 auf 1 am Schluss t → Long-Order zur Eröffnung t+1. Nach Stopp, Ziel oder Ablehnung erst beim nächsten Wechsel wieder |
+| Ausstieg | Wechsel von 1 auf 0 am Schluss t → Schließen zur Eröffnung t+1, falls noch offen. Außerdem Stopp, Ziel, Notabschaltung |
+| Kosten | `Kosten()`: Gebühr 0,25 %, Slippage 0,05 % je Seite, Wartungsmarge 0,5 % |
+| Funding | Hebel 1 = Spot, ohne Funding. Hebel 2 und 3 = Perpetual, Funding fest 0,03 % je Tag auf alle offenen Positionen (Long zahlt). Annahme, keine Messung |
+| Limits | 8 Positionen, Risiko je Trade = r, offenes Risiko ≤ 8·r, Brutto-Hebel ≤ 3, Hebel je Position = Variante (≤ 3), Notabschaltung 30 % (dauerhaft), Tagesverlust 5 % |
+| Startkapital | 300 |
+| Zielfunktion | mittleres log-Wachstum p. a. unter den Varianten mit größtem Rückgang ≤ 30 % |
+| Benchmarks | fester Anteil 23 % (Band 5 Prozentpunkte, gleiche Kosten, `h009_auswertung.fester_anteil`, gleicher Zeitraum), Buy-and-hold, Strategie A nur als Referenzzahl aus H-003 |
+| Walk-Forward | `walkforward_suche.suche`: Training 1 461, Test 365, Sperrzone 200 Tage. Güte = mittlere log-Tagesrendite, wenn der größte Rückgang im Training ≤ 30 % liegt, sonst −∞ |
+| Mehrfachtest | `core.significance.dsr` der besten Variante mit N = 118, Streuung der Sharpe-Werte über die 81 Varianten |
+| Risiko | VaR und CVaR 99 % (historisch, Cornish-Fisher), Ruin = Rückgang 50 % in 3 Jahren, Block-Bootstrap 20, 2 000 Pfade, Startwert 2026120601 |
+| Nachbarn | alle Varianten, die sich in genau einer Stellgröße um eine Stufe unterscheiden |
+| Bewertbarkeit | Anteil mehrdeutiger Ausstiege ≥ 5 % → Variante „nicht bewertbar“ |
+
+**Vorab festgelegtes Urteil:** „**Kandidat**“ nur, wenn alle vier Bedingungen gelten:
+1. Die beste Variante hat ein höheres log-Wachstum als der feste Anteil von 23 %.
+2. Die Walk-Forward-Reihe hat auf denselben Tagen ein höheres log-Wachstum als der feste Anteil.
+3. DSR ≥ 0,95.
+4. Alle Nachbarn liegen im log-Wachstum über dem festen Anteil.
+
+Sonst lautet das Urteil „**kein Kandidat**“. Auch ein Kandidat ist **nicht bestätigt**.

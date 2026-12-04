@@ -1,0 +1,80 @@
+# ENTWURF für H-009 Teil F (Funding-Beobachtung). NICHT AKTIV.
+# Liegt bewusst nicht unter .github/workflows und wird von GitHub daher nie ausgeführt.
+# Erst nach deiner Freigabe würde genau diese Datei als .github/workflows/funding.yml auf main abgelegt,
+# mit eingetragenem CODE_COMMIT. Sonst ändert sich auf main nichts.
+name: Funding-Beobachtung H-009
+
+on:
+  schedule:
+    - cron: '15 1 * * *'                # täglich 01:15 UTC, erfasst den Vortag
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'verbindungstest (nur ping/time) oder erfassung'
+        required: true
+        default: verbindungstest
+        type: choice
+        options: [verbindungstest, erfassung]
+      tag:
+        description: 'nur Nachholen: Tag JJJJ-MM-TT (innerhalb der Beobachtung, höchstens 14 Tage zurück)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write                       # einzige Berechtigung: Anhängen an den Branch daten-funding
+
+concurrency:
+  group: funding-beobachtung
+  cancel-in-progress: false
+
+jobs:
+  funding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CODE_COMMIT: 'WIRD_BEI_FREIGABE_EINGETRAGEN'   # fester Commit von research/forschung, kein Branch-Name
+    steps:
+      - name: Freigegebenen Code holen (ohne gespeicherte Zugangsdaten)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CODE_COMMIT }}
+          persist-credentials: false
+          path: code
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Abruf (nur öffentliche Binance-Endpunkte, kein Schlüssel, kein Token)
+        working-directory: code
+        env:
+          MODUS: ${{ github.event_name == 'schedule' && 'erfassung' || inputs.modus }}
+          TAG: ${{ inputs.tag }}
+          OUT: ${{ runner.temp }}/funding_out
+        run: python -I forschung/code/funding_erfassung.py
+
+      - name: An Branch daten-funding anhängen (nur neue Dateien, kein Force-Push)
+        if: github.event_name == 'schedule' || inputs.modus == 'erfassung'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUT: ${{ runner.temp }}/funding_out
+        run: |
+          set -euo pipefail
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git config --global user.name github-actions
+          git config --global user.email github-actions@users.noreply.github.com
+          if git ls-remote --exit-code --heads "$REPO" daten-funding > /dev/null; then
+            git clone --quiet --depth 1 --single-branch --branch daten-funding "$REPO" ziel
+          else
+            git init -q ziel
+            git -C ziel checkout -q --orphan daten-funding
+          fi
+          cp -r "$OUT"/. ziel/
+          cd ziel
+          git add -A
+          if git diff --cached --name-status | grep -v '^A'; then
+            echo "ABBRUCH: eine bestehende Datei würde geändert oder gelöscht"
+            exit 1
+          fi
+          git commit -q -m "Funding BTCUSDT $(ls "$OUT") [skip ci]"
+          git push "$REPO" HEAD:refs/heads/daten-funding

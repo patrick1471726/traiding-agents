@@ -1,5 +1,10 @@
 # H-010 Machbarkeitsprüfung: Finanzierungssätze (Funding Rates) von Perpetual-Futures
 
+> **Korrekturhinweis (04.12.2026, nachträglich):** In Abschnitt 2, „Zu Frage 6“, steht, das Repository sei privat.
+> Das ist **falsch**: Das Repository ist öffentlich (über die GitHub-API geprüft). Im Repository abgelegte Daten sind
+> deshalb öffentlich einsehbar. Folgen und Entscheidung: `forschung/hypothesen/H-009_ergaenzung_funding.md`,
+> Abschnitt 8.4. Der übrige Bericht bleibt unverändert.
+
 Stand 04.12.2026. **Reine Machbarkeitsprüfung.** Es wurden keine Daten heruntergeladen, keine Renditen berechnet, keine
 Backtests gerechnet und keine Hypothese gestartet. BTC-Tagesdaten und ETH/LTC/XRP wurden nicht geladen. Bestehende
 Dateien sind unverändert.

@@ -1,5 +1,7 @@
 name: Daten
 
+# Lädt alle verfügbaren 15-Minuten-Kerzen BTC-EUR von Bitvavo (nur Lesen) und legt sie als neuen Commit auf den
+# Branch "daten-kerzen-voll" (wird nie überschrieben). Für Auswertungen ohne Netzwerkzugang. Kein Handel, keine Optimierung.
 on:
   push:
     branches: ['daten/**']
@@ -8,26 +10,39 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daten-export
+  cancel-in-progress: false
+
 jobs:
-  daten:
+  export:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python run_daten.py
-      - name: Auf Branch "daten-kerzen" ablegen
+      - name: Kerzen laden
+        env:
+          N_CANDLES: '250000'
+        run: python run_daten.py
+      - name: Auf Branch daten-kerzen-voll ablegen (neuer Commit, kein Überschreiben)
         run: |
           set -e
-          mkdir -p /tmp/out && cp results/candles_15m.csv.gz /tmp/out/
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git checkout --orphan daten-tmp
-          git rm -rf . > /dev/null 2>&1 || true
-          git clean -fdxq
-          cp -r /tmp/out/. .
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin daten-kerzen-voll > /dev/null; then
+            git fetch origin daten-kerzen-voll:refs/remotes/origin/daten-kerzen-voll
+            git worktree add -B daten-kerzen-voll /tmp/out origin/daten-kerzen-voll
+          else
+            git worktree add --detach /tmp/out
+            git -C /tmp/out checkout --orphan daten-kerzen-voll
+            git -C /tmp/out rm -rfq . || true
+          fi
+          cp results/candles_15m.csv.gz /tmp/out/
+          cd /tmp/out
           git add -A
-          git commit -m "Kerzen [skip ci]"
-          git push --force origin HEAD:refs/heads/daten-kerzen
+          git commit -m "Kerzen 15m $(date -u +%FT%H:%M) [skip ci]"
+          git push origin HEAD:refs/heads/daten-kerzen-voll

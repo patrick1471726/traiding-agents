@@ -65,6 +65,7 @@ def make_plan(index, warmup_bars=250 * BARS_PER_DAY, train_days=180, test_days=3
     # Tresor: beginnt auf dem Raster, mindestens tresor_days lang
     k_tr = int(np.floor((end_ts - pd.Timedelta(days=tresor_days) - ANKER) / step))
     tresor_start = ANKER + k_tr * step
+    ts_i = _idx(index, tresor_start)
     folds = []
     k = int(np.ceil((first_ok + pd.Timedelta(days=train_days) + embargo - ANKER) / step))
     while True:
@@ -72,15 +73,19 @@ def make_plan(index, warmup_bars=250 * BARS_PER_DAY, train_days=180, test_days=3
         t1 = t0 + step
         if t1 > tresor_start - embargo:
             break
-        tr1 = t0 - embargo
-        tr0 = tr1 - pd.Timedelta(days=train_days)
-        a, b = _idx(index, tr0), _idx(index, tr1)
         c, d = _idx(index, t0), _idx(index, t1)
+        # Embargo in KERZEN abzählen (nicht in Kalenderzeit): bei Datenlücken wird es zeitlich länger, nie kürzer
+        b = c - embargo_bars
+        if b <= 0:
+            k += 1
+            continue
+        a = _idx(index, index[b] - pd.Timedelta(days=train_days))
+        if ts_i - d < embargo_bars:                         # Abstand zum Tresor ebenfalls in Kerzen
+            break
         expected = test_days * BARS_PER_DAY
         if a >= warmup_bars and d - c >= min_test_share * expected and b - a >= min_test_share * train_days * BARS_PER_DAY:
             folds.append(Fold(len(folds) + 1, (a, b), (c, d), str(index[c]), str(index[d - 1])))
         k += 1
-    ts_i = _idx(index, tresor_start)
     return Plan(tuple(folds), (ts_i, len(index)), str(index[min(ts_i, len(index) - 1)]), str(index[-1]),
                 embargo_bars, warmup_bars)
 
@@ -91,8 +96,8 @@ def check_plan(plan, n):
         a, b = f.train
         c, d = f.test
         assert plan.warmup_bars <= a < b <= c < d <= n, f
-        assert c - b >= plan.embargo_bars - 1, ("Embargo Training/Test verletzt", f)
-        assert plan.tresor[0] - d >= plan.embargo_bars - 1, ("Embargo vor dem Tresor verletzt", f)
+        assert c - b >= plan.embargo_bars, ("Embargo Training/Test verletzt", f)
+        assert plan.tresor[0] - d >= plan.embargo_bars, ("Embargo vor dem Tresor verletzt", f)
     for f, g in zip(plan.folds, plan.folds[1:]):
         assert f.test[1] <= g.test[0], ("Testfenster überlappen", f, g)
     return True

@@ -224,6 +224,22 @@ def stop_requested():
 
 
 def main():
+    """Wie run(), hält aber einen Fehlerabbruch im Spielstand und im Bericht fest (gespeicherter Stand bleibt gültig)."""
+    try:
+        return run_once()
+    except (KeyboardInterrupt, SystemExit):
+        raise
+    except Exception as exc:
+        S = store.load_state(OUT) if os.path.isdir(OUT) else None
+        if S and S.get("laeufe") and "ende" not in S["laeufe"][-1]:
+            S["laeufe"][-1].update(ende=dt.datetime.now(dt.timezone.utc).isoformat(), grund=f"Fehler: {type(exc).__name__}: {str(exc)[:200]}")
+            store.atomic_json(OUT, "opt_state.json", S)
+            event("fehler", text=f"{type(exc).__name__}: {str(exc)[:500]}", iteration=S["iter"])
+            write_report(S)
+        raise
+
+
+def run_once():
     t0 = time.time()
     guard()
     os.makedirs(OUT, exist_ok=True)

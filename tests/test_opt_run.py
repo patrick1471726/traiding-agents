@@ -206,3 +206,15 @@ def test_ausgaben_nur_erlaubte_dateien(run):
     out = run("k", max_iter=3)
     allowed = {"REPORT.md", "champion.json", "ereignisse.jsonl", "iterations.jsonl", "opt_state.json", "plan.json"}
     assert set(os.listdir(out)) <= allowed | {"champions.jsonl"}
+
+
+def test_fehler_wird_im_stand_festgehalten(run, monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("Embargo verletzt (Test)")
+    monkeypatch.setattr(R, "check_plan", boom)
+    with pytest.raises(AssertionError):
+        run("l", max_iter=2)
+    out = R.OUT
+    st = store.load_state(out)
+    assert st["laeufe"][-1]["grund"].startswith("Fehler: AssertionError")
+    assert store.read_jsonl(out, "ereignisse.jsonl")[-1]["art"] == "fehler"

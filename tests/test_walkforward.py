@@ -71,3 +71,19 @@ def test_marktphasen_nur_aus_vergangenheit():
     cut = regimes(df.iloc[:150 * 96 + 37])
     assert (full.iloc[:len(cut)].to_numpy() == cut.to_numpy()).all()
     assert set(full.unique()) <= {"unbekannt"} | {f"{t}/{v}" for t in ("auf", "ab", "seit") for v in ("hoch", "niedrig")}
+
+
+def test_embargo_auch_bei_datenluecken():
+    """Echte Börsendaten haben Lücken (Ausfälle). Das Embargo muss in Kerzen eingehalten werden, nicht nur in Kalenderzeit."""
+    idx = _index(900)
+    rng = np.random.default_rng(4)
+    keep = np.ones(len(idx), dtype=bool)
+    for start in rng.integers(300 * 96, 880 * 96, size=40):        # 40 Lücken von 1 bis 30 Stunden
+        keep[start:start + int(rng.integers(4, 120))] = False
+    gappy = idx[keep]
+    plan = make_plan(gappy)
+    assert len(plan.folds) >= 8
+    assert check_plan(plan, len(gappy))
+    for f in plan.folds:
+        assert f.test[0] - f.train[1] >= plan.embargo_bars
+    assert plan.tresor[0] - plan.folds[-1].test[1] >= plan.embargo_bars

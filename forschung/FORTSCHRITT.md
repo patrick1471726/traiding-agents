@@ -9,7 +9,7 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 | Hypothese / Frage | Welche Teile des Ziels sind unter den geltenden Grenzen umsetzbar? Was fehlt an Werkzeugen? |
 | Datenprüfung | keine echten Daten geladen. Nur künstliche Kurse |
 | Implementierung | `forschung/sim/multipos.py`, `forschung/sim/risiko.py`, `forschung/sim/walkforward_suche.py`, `forschung/code/teststaerke.py`, `forschung/code/sim_stopp_ziel_kuenstlich.py`, `forschung/code/niveau_bootstrap.py` |
-| Test | 41 neue Tests: `test_sim_multipos.py` (21), `test_sim_risiko.py` (11), `test_walkforward_suche.py` (5), `test_teststaerke.py` (2), `test_niveau_bootstrap.py` (2). Gesamt 409 grün |
+| Test | 43 neue Tests: `test_sim_multipos.py` (23), `test_sim_risiko.py` (11), `test_walkforward_suche.py` (5), `test_teststaerke.py` (2), `test_niveau_bootstrap.py` (2). Gesamt 411 grün |
 | Bewertung | `forschung/berichte/PROJEKTANALYSE_2026-12-04.md`, `forschung/berichte/SIM_STOPP_ZIEL_KUENSTLICH.md` |
 | Kernaussagen | Stopp und Ziel erzeugen keinen Vorteil, sondern kosten nach Kosten umso mehr, je enger sie sind. Tageskerzen sind für Stopps unter etwa 2–4 % zu grob. Ein Sharpe-Vorsprung unter etwa 0,9 ist in 3 Jahren kaum nachweisbar. Die Bootstrap-Tests halten ihr Niveau auch bei dicken Rändern |
 | Nächste Frage | Welche Prüfung mit unverbrauchten Daten hat die größte Teststärke? Daraus folgen die Entwürfe der Prüfpläne |
@@ -18,7 +18,9 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 
 1. ~~Prüfplan-Entwurf H-008~~ erledigt: `forschung/hypothesen/H-008_trendfilter_altcoins.md` (wartet auf Freigabe)
 2. ~~Entwurf H-011~~ erledigt: `forschung/hypothesen/H-011_risikoschicht_entwurf.md` (wartet auf Freigabe)
-3. A8 vervollständigen: Ablauf über mehrere Tage mit Zustandsspeicherung und Wiederanlauf nach Absturz.
+3. ~~A8~~ erledigt: Zustand speichern und laden, Wiederanlauf ohne doppelte Ausführung.
+4. **Blockiert:** Alle weiteren Schritte mit Renditeberechnung oder Datenerhebung (H-008, H-009, H-011, neue Datenarten)
+   brauchen deine Freigabe. Ohne sie gibt es keine sinnvolle weitere Aufgabe in Gruppe A, die keine bloße Verfeinerung wäre.
 
 ## Offene Entscheidungen beim Nutzer
 

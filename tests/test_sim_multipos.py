@@ -220,4 +220,45 @@ def test_datenausfall_keine_neuen_orders_stopps_bleiben():
     sim = Simulator(300, OHNE, datenausfall=lambda t: t >= 1)
     e = sim.lauf(df, immer)
     assert [t["id"] for t in e.trades] == ["o0"] and e.trades[0]["grund"] == "STOPP"
-    assert sum(x["ereignis"] == "DATENAUSFALL_KEINE_NEUEN_ORDERS" for x in e.ereignisse) == 4
+    assert sum(x["ereignis"] == "DATENAUSFALL_KEINE_NEUEN_ORDERS" for x in e.ereignisse) == 5
+
+
+def _strat_zufall(k):
+    c = k["kerzen"]["close"]
+    if len(c) < 10:
+        return []
+    s = 1 if c.iloc[-1] > c.iloc[-10:].mean() else -1
+    return [Order(f"{k['t']}", s, 0.005, 0.03, ziel=0.06, trailing=0.04, hebel=2, max_kerzen=5)]
+
+
+def _df_zufall(n=200, seed=3):
+    rng = np.random.default_rng(seed)
+    c = 100 * np.exp(np.cumsum(rng.normal(0, 0.02, n)))
+    o = np.r_[100, c[:-1]]
+    return kerzen(list(zip(o, np.maximum(o, c) * 1.01, np.minimum(o, c) * 0.99, c)))
+
+
+def test_wiederanlauf_ergibt_dasselbe_wie_durchlauf():
+    import json
+    df = _df_zufall()
+    lim = Limits(max_brutto_hebel=10, max_risiko_offen=0.05, max_positionen=8, kill_drawdown=0.9, tagesverlust=0.9)
+    f = pd.Series(0.0001, index=df.index)
+    ganz = Simulator(300, Kosten(), lim).lauf(df, _strat_zufall, funding=f)
+    sim = Simulator(300, Kosten(), lim)
+    sim.lauf(df.iloc[:120], _strat_zufall, funding=f)
+    gespeichert = json.loads(json.dumps(sim.zustand()))           # wie in einer Datei
+    neu = Simulator.aus_zustand(gespeichert, Kosten(), lim)
+    neu.lauf(df.iloc[:120], _strat_zufall, funding=f)              # Wiederholung derselben Kerzen: nichts passiert
+    e = neu.lauf(df, _strat_zufall, funding=f)
+    pd.testing.assert_series_equal(e.konto, ganz.konto, check_freq=False)
+    assert e.trades == ganz.trades and e.ablehnungen == ganz.ablehnungen and len(ganz.trades) > 10
+
+
+def test_zustand_mit_anderen_limits_oder_daten_abgelehnt():
+    df = _df_zufall(50)
+    sim = Simulator(300, Kosten(), Limits())
+    sim.lauf(df, _strat_zufall)
+    with pytest.raises(ValueError, match="Limits"):
+        Simulator.aus_zustand(sim.zustand(), Kosten(), Limits(kill_drawdown=0.5))
+    with pytest.raises(ValueError, match="beginnen"):
+        Simulator.aus_zustand(sim.zustand(), Kosten(), Limits()).lauf(df.iloc[1:], _strat_zufall)

@@ -22,13 +22,13 @@ Aufgabe stehen in `forschung/FORTSCHRITT.md`.
 | Nr. | Aufgabe | Status |
 |---|---|---|
 | A1 | Projektanalyse | erledigt: `berichte/PROJEKTANALYSE_2026-12-04.md` |
-| A2 | Simulator für mehrere Positionen. Er bildet ab: Long und Short parallel, Stopp, Ziel, Trailing, Haltedauer, Größe aus Risiko, isolierte Margin mit Liquidation, Funding, Gebühren, Slippage, Notabschaltung, Tagesverlustsperre, Duplikat- und Ausfallschutz, kein Vorgriff | erledigt: `sim/multipos.py`, 21 Tests |
+| A2 | Simulator für mehrere Positionen. Er bildet ab: Long und Short parallel, Stopp, Ziel, Trailing, Haltedauer, Größe aus Risiko, isolierte Margin mit Liquidation, Funding, Gebühren, Slippage, Notabschaltung, Tagesverlustsperre, Duplikat- und Ausfallschutz, kein Vorgriff | erledigt: `sim/multipos.py`, 23 Tests |
 | A3 | Quant-Werkzeuge: Kennzahlen, Kelly unter Unsicherheit, VaR/CVaR, GARCH(1,1), Volatilitätsziel, Risk Parity, Markowitz, Ruin, Liquidationsabstand | erledigt: `sim/risiko.py`, 11 Tests |
 | A4 | Teststärke-Analyse für Sharpe-Unterschiede | erledigt: `code/teststaerke.py`, Ergebnis in `ergebnisse/teststaerke.json` |
 | A5 | Plausibilitätsprüfung Stopp und Ziel auf künstlichen Kursen | erledigt: `berichte/SIM_STOPP_ZIEL_KUENSTLICH.md` |
 | A6 | Walk-Forward-Gerüst mit Bereinigung („purging“) und Sperrzone („embargo“). Dazu der Nachweis auf künstlichen Daten mit eingebautem Effekt bekannter Größe, dass eine Suche ohne Effekt nichts findet | erledigt: `sim/walkforward_suche.py`, 5 Tests, Bericht Abschnitt 3 in `berichte/SIM_STOPP_ZIEL_KUENSTLICH.md` |
 | A7 | Prüfung der Bootstrap-Tests mit dicken Rändern (t-verteilt, GARCH-Pfade). Gemessen werden tatsächliches Niveau und Teststärke | erledigt: Niveau 4,0–5,75 % (Soll 5 %), `code/niveau_bootstrap.py` |
-| A8 | Paper-Simulator: Simulation des Tagesablaufs mit Ausfällen (fehlende Kerze, verspätete Daten, abgelehnte Order) und Notabschaltung, getrennt vom bestehenden Paper-Betrieb | teilweise: Datenausfall und Schnittstellenausfall im Simulator. Ein Ablauf über mehrere Tage mit Zustandsspeicherung ist offen |
+| A8 | Paper-Simulator: Simulation des Tagesablaufs mit Ausfällen (fehlende Kerze, verspätete Daten, abgelehnte Order) und Notabschaltung, getrennt vom bestehenden Paper-Betrieb | erledigt: Daten- und Schnittstellenausfall, Zustand speichern und laden, Wiederanlauf ohne doppelte Ausführung (23 Tests) |
 
 ### B – nur mit deiner Freigabe (Prüfplan-Entwürfe, keine Rechnung vorher)
 
@@ -51,7 +51,7 @@ Aufgabe stehen in `forschung/FORTSCHRITT.md`.
 
 ## Reihenfolge
 
-1. A6, A7 und A8 (teilweise) erledigt.
+1. A1–A8 erledigt.
 2. Entwürfe für B1 (H-008) und B3 (H-011) sind geschrieben und liegen zur Freigabe vor.
 3. Danach nur nach Freigabe rechnen, je Hypothese ein Lauf und Bericht.
 

@@ -126,7 +126,7 @@ ausdrücklich** auf. Ich halte mich daher weiter an sie und weise die Konflikte 
 | Zielbestandteil | Vereinbar? | Umsetzung |
 |---|---|---|
 | Projektanalyse, Recherche, Code, Tests, Dokumentation | ja | dieser Bericht, Simulator, Quant-Werkzeuge |
-| Multi-Positionen, Stopp/Ziel/Trailing, Größe aus Risiko, Hebel mit Liquidation, Funding, Notabschaltung, Ausfall-, Datenausfall- und Duplikatschutz | ja, als Simulation | `forschung/sim/multipos.py`, 21 Tests |
+| Multi-Positionen, Stopp/Ziel/Trailing, Größe aus Risiko, Hebel mit Liquidation, Funding, Notabschaltung, Ausfall-, Datenausfall- und Duplikatschutz | ja, als Simulation | `forschung/sim/multipos.py`, 23 Tests (inkl. Wiederanlauf) |
 | Quant-Methoden (Kelly, VaR/CVaR, GARCH, Volatilitätsziel, Risk Parity, Markowitz, Monte Carlo, Ruin) | ja, als Werkzeuge | `forschung/sim/risiko.py`, 11 Tests |
 | Optimierung von Stopp, Ziel, Größe und Hebel auf historischen BTC-Daten | **Konflikt.** Neue Renditeberechnung braucht einen freigegebenen Prüfplan. Die Daten sind verbraucht, Ergebnisse wären nur innerhalb der Stichprobe | Prüfplan-Entwurf statt Rechnung (FORSCHUNGSPLAN, Arbeitspaket B) |
 | Indikatoren in Marktphasen, Makro, On-Chain, Derivate, ML | **Konflikt** wie oben. Zusätzlich fehlen neue Daten, die erst geladen werden müssten („keine Datenerhebung“) | nur Machbarkeit und Prüfplan-Entwürfe |

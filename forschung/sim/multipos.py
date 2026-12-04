@@ -18,6 +18,10 @@ Ablauf je Kerze t (Zeitstempel = Eröffnung, OHLC):
   5. Die Strategie sieht nur Kerzen bis einschließlich t und liefert Orders für t+1 (kein Vorgriff). Bei einem
      Datenausfall in t wird sie nicht gefragt (keine neuen Orders); offene Stopps und Ziele gelten weiter.
 
+Zustand: `zustand()` liefert ein JSON-fähiges Abbild, `Simulator.aus_zustand()` lädt es. Ein erneuter `lauf` mit
+denselben (oder um neue Kerzen verlängerten) Daten verarbeitet nur Kerzen nach der zuletzt verarbeiteten; Orderkennungen
+bleiben gespeichert, ein Wiederanlauf führt also nichts doppelt aus.
+
 Bekannte Vereinfachungen (bewusst konservativ oder offen ausgewiesen):
   - Notabschaltung und Tagesverlust werden zum Kerzenschluss geprüft, nicht innerhalb der Kerze.
   - Füllungen zu Stopp- oder Zielkurs plus Slippage; reale Füllungen bei Sprüngen können schlechter sein.
@@ -26,7 +30,7 @@ Bekannte Vereinfachungen (bewusst konservativ oder offen ausgewiesen):
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
+from dataclasses import asdict, dataclass, field, replace
 from typing import Callable, Optional
 
 import numpy as np
@@ -132,6 +136,8 @@ class Simulator:
         self.gesperrt = False
         self.tag_sperre = None
         self.gebuehren = self.funding = 0.0
+        self._z = {"erste_ts": None, "letzte_ts": None, "spitze": None, "tagesstart": None, "tag": None,
+                   "wartend": [], "verlauf": []}
 
     # ---------- Bewertung ----------
     def kontowert(self, kurs: float) -> float:
@@ -266,6 +272,8 @@ class Simulator:
 
     # ---------- Hauptschleife ----------
     def lauf(self, df: pd.DataFrame, strategie: Strategie, funding: Optional[pd.Series] = None) -> Ergebnis:
+        """Verarbeitet alle Kerzen nach der zuletzt verarbeiteten (Wiederanlauf: schon verarbeitete Kerzen werden
+        übersprungen, nichts wird doppelt ausgeführt). Am Ende wartende Orders bleiben im Zustand für die nächste Kerze."""
         for spalte in ("open", "high", "low", "close"):
             if spalte not in df:
                 raise ValueError(f"Spalte {spalte} fehlt")
@@ -277,18 +285,25 @@ class Simulator:
         fr = (funding.reindex(df.index).fillna(0.0).to_numpy(float) if funding is not None
               else np.zeros(len(df)))
         tage = [ts.date() if hasattr(ts, "date") else ts for ts in df.index]
-        werte, risiken, netto = [], [], []
-        wartend: list[Order] = []
-        spitze = self.kontowert(arr[0, 0])
-        tagesstart, tag = spitze, tage[0]
-        for t in range(len(df)):
+        z = self._z
+        if z["erste_ts"] is None:
+            z.update(erste_ts=str(df.index[0]), spitze=self.kontowert(arr[0, 0]), tagesstart=None, tag=None)
+            beginn = 0
+        else:
+            if str(df.index[0]) != z["erste_ts"]:
+                raise ValueError("Daten beginnen nicht mit derselben Kerze wie der gespeicherte Zustand")
+            letzte = pd.Timestamp(z["letzte_ts"])
+            if letzte not in df.index:
+                raise ValueError("zuletzt verarbeitete Kerze fehlt in den Daten")
+            beginn = int(df.index.get_loc(letzte)) + 1
+        for t in range(beginn, len(df)):
             o, h, l, c = arr[t]
-            if tage[t] != tag:
-                tag = tage[t]
-                tagesstart = self.kontowert(o)
-            for order in wartend:
+            if str(tage[t]) != z["tag"]:
+                z["tag"] = str(tage[t])
+                z["tagesstart"] = self.kontowert(o)
+            for order in z["wartend"]:
                 self.eroeffnen(t, order, o, tage[t])
-            wartend = []
+            z["wartend"] = []
             for p in list(self.pos):
                 self._pruefe_kerze(t, p, o, h, l, c, tage[t])
             if fr[t]:
@@ -302,25 +317,62 @@ class Simulator:
                     if p.margin <= 0 or (p.seite == 1 and c <= liq) or (p.seite == -1 and c >= liq):
                         self.schliessen(t, p, c, "LIQUIDATION", tage[t])
             wert = self.kontowert(c)
-            if not self.gesperrt and wert <= spitze * (1 - self.lim.kill_drawdown):
+            if not self.gesperrt and wert <= z["spitze"] * (1 - self.lim.kill_drawdown):
                 for p in list(self.pos):
                     self.schliessen(t, p, c, "NOTABSCHALTUNG", tage[t])
                 self.gesperrt = True
                 self.ereignisse.append({"kerze": t, "ereignis": "NOTABSCHALTUNG", "kontowert": wert})
                 wert = self.kontowert(c)
-            if self.tag_sperre != tage[t] and wert <= tagesstart * (1 - self.lim.tagesverlust):
+            if self.tag_sperre != tage[t] and wert <= z["tagesstart"] * (1 - self.lim.tagesverlust):
                 self.tag_sperre = tage[t]
                 self.ereignisse.append({"kerze": t, "ereignis": "TAGESVERLUST_SPERRE", "kontowert": wert})
-            spitze = max(spitze, wert)
-            werte.append(wert)
-            risiken.append(self.risiko_offen() / wert if wert > 0 else 0.0)
-            netto.append(sum(p.seite * p.nominal(c) for p in self.pos) / wert if wert > 0 else 0.0)
-            if t < len(df) - 1 and not self.gesperrt and self.datenausfall is not None and self.datenausfall(t):
+            z["spitze"] = max(z["spitze"], wert)
+            z["verlauf"].append((str(df.index[t]), wert, self.risiko_offen() / wert if wert > 0 else 0.0,
+                                 sum(p.seite * p.nominal(c) for p in self.pos) / wert if wert > 0 else 0.0))
+            if not self.gesperrt and self.datenausfall is not None and self.datenausfall(t):
                 self.ereignisse.append({"kerze": t, "ereignis": "DATENAUSFALL_KEINE_NEUEN_ORDERS", "kontowert": wert})
-            elif t < len(df) - 1 and not self.gesperrt:
+            elif not self.gesperrt:
                 kontext = {"t": t, "kerzen": df.iloc[: t + 1], "kontowert": wert,
                            "positionen": [replace(p) for p in self.pos], "gesperrt": self.gesperrt}
-                wartend = list(strategie(kontext) or [])
-        return Ergebnis(pd.Series(werte, index=df.index, name="konto"), self.trades, self.ablehnungen,
+                z["wartend"] = list(strategie(kontext) or [])
+            z["letzte_ts"] = str(df.index[t])
+        return self.ergebnis()
+
+    def ergebnis(self) -> Ergebnis:
+        v = self._z["verlauf"]
+        idx = pd.DatetimeIndex([pd.Timestamp(x[0]) for x in v])
+        return Ergebnis(pd.Series([x[1] for x in v], index=idx, name="konto"), self.trades, self.ablehnungen,
                         self.ereignisse, len(self.pos), self.gebuehren, self.funding,
-                        pd.Series(risiken, index=df.index), pd.Series(netto, index=df.index))
+                        pd.Series([x[2] for x in v], index=idx), pd.Series([x[3] for x in v], index=idx))
+
+    # ---------- Zustand speichern und laden (Wiederanlauf nach Absturz) ----------
+    def zustand(self) -> dict:
+        z = self._z
+        return {"version": 1, "kosten": asdict(self.k), "limits": asdict(self.lim), "bar": self.bar,
+                "pos": [asdict(p) for p in self.pos], "gesehen": sorted(self.gesehen), "trades": self.trades,
+                "ablehnungen": self.ablehnungen, "ereignisse": self.ereignisse, "gesperrt": self.gesperrt,
+                "tag_sperre": None if self.tag_sperre is None else str(self.tag_sperre),
+                "gebuehren": self.gebuehren, "funding": self.funding,
+                "lauf": {**{k: v for k, v in z.items() if k != "wartend"},
+                         "wartend": [asdict(o) for o in z["wartend"]]}}
+
+    @classmethod
+    def aus_zustand(cls, d: dict, kosten: Kosten, limits: Limits, ausfall=None, datenausfall=None) -> "Simulator":
+        """Lädt einen gespeicherten Zustand. Kosten und Limits müssen mit dem Zustand übereinstimmen."""
+        if d.get("version") != 1:
+            raise ValueError("unbekannte Zustandsversion")
+        if d["kosten"] != asdict(kosten) or d["limits"] != asdict(limits):
+            raise ValueError("Kosten oder Limits weichen vom gespeicherten Zustand ab")
+        sim = cls(1.0, kosten, limits, ausfall, datenausfall)
+        sim.bar = float(d["bar"])
+        sim.pos = [Position(**p) for p in d["pos"]]
+        sim.gesehen = set(d["gesehen"])
+        sim.trades, sim.ablehnungen, sim.ereignisse = d["trades"], d["ablehnungen"], d["ereignisse"]
+        sim.gesperrt = bool(d["gesperrt"])
+        sim.tag_sperre = None if d["tag_sperre"] is None else pd.Timestamp(d["tag_sperre"]).date()
+        sim.gebuehren, sim.funding = float(d["gebuehren"]), float(d["funding"])
+        lauf = dict(d["lauf"])
+        lauf["wartend"] = [Order(**o) for o in lauf["wartend"]]
+        lauf["verlauf"] = [tuple(x) for x in lauf["verlauf"]]
+        sim._z = lauf
+        return sim

@@ -46,3 +46,9 @@ ein Nachtbetrieb läuft.
 aufwendiger und fehleranfälliger. **Nicht empfohlen.**
 
 **Empfehlung: Variante 1.** Danach eine Woche lang prüfen, ob jeder Tag einen erfolgreichen Paper-Lauf hat.
+
+## Umsetzung vorbereitet (05.12.2026)
+
+Variante 1 liegt fertig auf Branch `claude/youthful-dirac-ba84ue`, Commit a3f3267, abgezweigt von `main` 9e2f4fd.
+Geändert ist nur der Zeitplan in `.github/workflows/nachtbetrieb.yml`. **Nicht zusammengeführt.** Das Zusammenführen
+in `main` bleibt deine Entscheidung, gemäß der Vorgabe „keine Merges“.

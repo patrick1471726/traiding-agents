@@ -90,3 +90,17 @@ Kontoneustart am 03.12. erst gut ein Tag Historie besteht.
 Woche lang prüfen, ob jeder Tag einen erfolgreichen Lauf „Paper-Trading“ hat und ob `paper-state-taeglich` jeden Tag
 einen Commit erhält. Für H-009 hat beides keine Folge (Auswertung aus Bitstamp-Tageskerzen, nicht aus Paper-Zuständen).
 Zusammenführen bleibt deine Entscheidung (Vorgabe „keine Merges“, Paper-Konfiguration unverändert).
+
+## Umsetzung 05.12.2026, 10:35 UTC (vom Nutzer erlaubt)
+
+Erlaubnis des Nutzers: „paper korrektur kannst du machen nur bitcion keine anderen kryptos“.
+
+- `main` per Fast-Forward von 9e2f4fd auf **66fb93f** gesetzt (kein Merge-Commit; nur `.github/workflows/paper.yml`).
+- Geprüft: Der tägliche Lauf handelt nur `BTC-EUR` (`config.py`: `MARKET = "BTC-EUR"`); keine anderen Kryptowerte im Code des Laufs.
+- Lauf von Hand gestartet: Run 47510114592, **erfolgreich**. Neuer Branch `paper-state-taeglich` mit `short/`
+  (Konto neu gestartet; erste Einträge 05.12.2026 10:00).
+- Korrektur meines Nachtrags: Das fehlende Hauptkonto im Wurzelordner ist **gewollt**. `run_paper.py` führt seit dem
+  Neustart nur noch ein Konto (`short/`); die früheren Konten sind eingefroren (Archiv `paper-archiv-2026-12-03`).
+- Branch `claude/youthful-dirac-ba84ue` (a3f3267, Variante 1) ist damit **überholt** und wird nicht zusammengeführt.
+- Nicht geändert: Risiko- und Live-Einstellungen, Nachtbetrieb, Forschungscode.
+- Kontrolle: in den nächsten 7 Tagen täglich ein erfolgreicher Lauf „Paper-Trading“ und ein Commit auf `paper-state-taeglich`.

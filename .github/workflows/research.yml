@@ -1,9 +1,11 @@
 name: Forschung
 
+# Push-Auslöser am 05.12.2026 entfernt: Die Skripte laden die BTC-Tageshistorie bis heute und legen Ergebnisse
+# öffentlich auf Branch "ergebnisse" ab. Ab 05.12.2026 läuft der prospektive Test H-009 (bis 04.12.2029); seine Kerzen
+# dürfen bis zur Auswertung nicht ausgewertet werden (Stichtag-Regel, forschung/hypothesen/H-009_vorwaertstest.md).
+# Nur noch von Hand starten, und nicht vor dem 06.12.2029.
 on:
   workflow_dispatch:
-  push:
-    branches: ['research/**']
 
 permissions:
   contents: write

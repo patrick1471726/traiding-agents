@@ -108,6 +108,12 @@ class Position:
         aus = self.stop * (1 - self.seite * kosten.slippage)
         return max(0.0, -self.gewinn(aus) + self.menge * aus * kosten.gebuehr)
 
+    def risiko_bis_stopp_markt(self, kurs: float, kosten: Kosten) -> float:
+        """Verlust vom aktuellen Kurs bis zum Stopp (einschließlich Abgabe von Buchgewinnen). Anders als
+        risiko_bis_stopp, das vom Einstieg aus misst und bei Stopp über Einstieg 0 ergibt."""
+        aus = self.stop * (1 - self.seite * kosten.slippage)
+        return max(0.0, self.gewinn(kurs) - self.gewinn(aus) + self.menge * aus * kosten.gebuehr)
+
 
 @dataclass
 class Ergebnis:
@@ -120,6 +126,7 @@ class Ergebnis:
     funding: float = 0.0
     risiko_offen: pd.Series = field(default_factory=lambda: pd.Series(dtype=float))
     netto_exposure: pd.Series = field(default_factory=lambda: pd.Series(dtype=float))
+    risiko_markt: pd.Series = field(default_factory=lambda: pd.Series(dtype=float))  # Anteil am Konto, ab aktuellem Kurs
 
 
 Strategie = Callable[[dict], list]
@@ -338,7 +345,8 @@ class Simulator:
                 self.ereignisse.append({"kerze": t, "ereignis": "TAGESVERLUST_SPERRE", "kontowert": wert})
             z["spitze"] = max(z["spitze"], wert)
             z["verlauf"].append((str(df.index[t]), wert, self.risiko_offen() / wert if wert > 0 else 0.0,
-                                 sum(p.seite * p.nominal(c) for p in self.pos) / wert if wert > 0 else 0.0))
+                                 sum(p.seite * p.nominal(c) for p in self.pos) / wert if wert > 0 else 0.0,
+                                 sum(p.risiko_bis_stopp_markt(c, self.k) for p in self.pos) / wert if wert > 0 else 0.0))
             if not self.gesperrt and self.datenausfall is not None and self.datenausfall(t):
                 self.ereignisse.append({"kerze": t, "ereignis": "DATENAUSFALL_KEINE_NEUEN_ORDERS", "kontowert": wert})
             elif not self.gesperrt:
@@ -353,7 +361,8 @@ class Simulator:
         idx = pd.DatetimeIndex([pd.Timestamp(x[0]) for x in v])
         return Ergebnis(pd.Series([x[1] for x in v], index=idx, name="konto"), self.trades, self.ablehnungen,
                         self.ereignisse, len(self.pos), self.gebuehren, self.funding,
-                        pd.Series([x[2] for x in v], index=idx), pd.Series([x[3] for x in v], index=idx))
+                        pd.Series([x[2] for x in v], index=idx), pd.Series([x[3] for x in v], index=idx),
+                        pd.Series([x[4] if len(x) > 4 else np.nan for x in v], index=idx))
 
     # ---------- Zustand speichern und laden (Wiederanlauf nach Absturz) ----------
     def zustand(self) -> dict:

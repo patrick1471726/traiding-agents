@@ -283,3 +283,22 @@ def test_zustand_mit_wartender_schliessung():
     neu = Simulator.aus_zustand(json.loads(json.dumps(sim.zustand())), OHNE, Limits())
     e = neu.lauf(df, strat)
     assert e.trades[0]["grund"] == "SIGNAL" and e.trades[0]["bis"] == 3
+
+
+def test_risiko_ab_marktkurs_erfasst_buchgewinne():
+    df = kerzen(flach(2) + flach(3, 200.0))
+    e = Simulator(300, OHNE).lauf(df, einmal(Order("a", 1, 0.01, 0.05)))   # Einstieg 100, Stopp 95, Menge 0,6
+    assert e.risiko_offen.iloc[1] == pytest.approx(0.01) and e.risiko_markt.iloc[1] == pytest.approx(0.01)
+    assert e.risiko_offen.iloc[-1] == pytest.approx(3.0 / 360)                 # vom Einstieg aus unverändert
+    assert e.risiko_markt.iloc[-1] == pytest.approx(0.6 * (200 - 95) / 360)    # Abgabe des Buchgewinns bis Stopp
+
+
+def test_alter_zustand_ohne_marktrisiko_laedt():
+    import json
+    df = kerzen(flach(4))
+    sim = Simulator(300, OHNE)
+    sim.lauf(df.iloc[:2], einmal(Order("a", 1, 0.01, 0.05)))
+    d = json.loads(json.dumps(sim.zustand()))
+    d["lauf"]["verlauf"] = [x[:4] for x in d["lauf"]["verlauf"]]          # Zustand aus der Zeit vor dieser Kennzahl
+    e = Simulator.aus_zustand(d, OHNE, Limits()).lauf(df, einmal(Order("a", 1, 0.01, 0.05)))
+    assert e.risiko_markt.iloc[:2].isna().all() and e.risiko_markt.iloc[2:].notna().all()

@@ -47,7 +47,8 @@ def varianten():
 
 
 def name(v):
-    return f"SL{v['stop']:.0%}/TP{'-' if v['ziel'] is None else f'{v['ziel']:g}R'}/r{v['risiko']:.1%}/L{v['hebel']:g}"
+    tp = "-" if v["ziel"] is None else format(v["ziel"], "g") + "R"
+    return f"SL{v['stop']:.0%}/TP{tp}/r{v['risiko']:.1%}/L{v['hebel']:g}"
 
 
 def lade(pfad):

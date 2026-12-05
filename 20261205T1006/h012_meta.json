@@ -1,0 +1,752 @@
+{
+ "quelle": "Bitstamp /api/v2/ohlc, step 86400",
+ "abgerufen_utc": "2026-12-05T10:04:01.939770",
+ "paare_gefunden": 252,
+ "auswahl": [
+  "aaveusd",
+  "adausd",
+  "aerousd",
+  "algousd",
+  "apeusd",
+  "aptusd",
+  "arbusd",
+  "asterusd",
+  "atomusd",
+  "avaxusd",
+  "avntusd",
+  "axsusd",
+  "batusd",
+  "bchusd",
+  "billusd",
+  "biousd",
+  "bnbusd",
+  "bonkusd",
+  "btcrlusd",
+  "cashcatusd",
+  "ccusd",
+  "chipusd",
+  "chzusd",
+  "compusd",
+  "crvusd",
+  "dogeusd",
+  "dotusd",
+  "eigenusd",
+  "enausd",
+  "etcusd",
+  "ethrlusd",
+  "fartcoinusd",
+  "fetusd",
+  "flokiusd",
+  "flrusd",
+  "gramusd",
+  "grtusd",
+  "hbarusd",
+  "hypeusd",
+  "icpusd",
+  "imxusd",
+  "injusd",
+  "jtousd",
+  "jupusd",
+  "ldousd",
+  "linkusd",
+  "litusd",
+  "manausd",
+  "megausd",
+  "mewusd",
+  "mntusd",
+  "monusd",
+  "moodengusd",
+  "morphousd",
+  "nearusd",
+  "ondousd",
+  "opusd",
+  "orcausd",
+  "penguusd",
+  "pepeusd",
+  "pnutusd",
+  "polusd",
+  "popcatusd",
+  "pythusd",
+  "qntusd",
+  "rayusd",
+  "renderusd",
+  "reusd",
+  "sandusd",
+  "seiusd",
+  "sentusd",
+  "sgdusd",
+  "shibusd",
+  "skrusd",
+  "skyusd",
+  "snxusd",
+  "solusd",
+  "strkusd",
+  "suiusd",
+  "susd",
+  "syrupusd",
+  "taousd",
+  "tracusd",
+  "trumpusd",
+  "trxusd",
+  "uniusd",
+  "usdgusd",
+  "virtualusd",
+  "vvvusd",
+  "wecanusd",
+  "wifusd",
+  "wldusd",
+  "wlfiusd",
+  "wusd",
+  "xcnusd",
+  "xdcusd",
+  "xlmusd",
+  "xplusd",
+  "xrprlusd",
+  "xsgdusd",
+  "xtzusd",
+  "zecusd",
+  "zkusd",
+  "zorausd",
+  "zrousd",
+  "zrxusd"
+ ],
+ "dateien": {
+  "aaveusd": {
+   "sha256": "2f4858ecdb423da1cb08a56913d2566b2c260f7ed0e92bfc5faa8d1acc0e4532",
+   "kerzen": 2059,
+   "erste": "2021-04-16 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "adausd": {
+   "sha256": "96c7f727af2701b674c6dbfa137d710998074fa92cf48d0d1b0fc1e04a42aa29",
+   "kerzen": 1844,
+   "erste": "2021-11-17 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "aerousd": {
+   "sha256": "3973b393050aecc9c3bb1b186617cb96226a93ec1d225cf12b30b10e0375f22b",
+   "kerzen": 261,
+   "erste": "2026-03-19 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "algousd": {
+   "sha256": "141e8737770a18394ae2623a07e781a50da9a6616b556ffb40ed0cb779d960a5",
+   "kerzen": 2032,
+   "erste": "2021-05-13 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "apeusd": {
+   "sha256": "4200e4d0f5dcf31d4e106a18db1014ba1457c703032edaf34e6fcfbab177a79b",
+   "kerzen": 1640,
+   "erste": "2022-06-09 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "aptusd": {
+   "sha256": "8ea62316e22b936a8a2bc41f80e162b7b04038d89b5f133f6a6d9e69ca8058e3",
+   "kerzen": 318,
+   "erste": "2026-01-21 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "arbusd": {
+   "sha256": "0ef9396f0478740157fcb91a85d143ef982c9feaaa53ca6f9933b9e5009b623c",
+   "kerzen": 733,
+   "erste": "2024-12-02 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "asterusd": {
+   "sha256": "4e8f16d3ca5f85cfe42ce831d2182a15470e07a7e109b9db404b5124ef9c14ce",
+   "kerzen": 354,
+   "erste": "2025-12-16 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "atomusd": {
+   "sha256": "d935d7235464aa2bac6233e1aa12ec28c415cb0f76cc3197fcc02a22f744fd9a",
+   "kerzen": 318,
+   "erste": "2026-01-21 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "avaxusd": {
+   "sha256": "26573c82f112acee521b8d49cf044720f0b299d8b4b3c6eb0ec82aa5f1adf730",
+   "kerzen": 1733,
+   "erste": "2022-03-08 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "avntusd": {
+   "sha256": "ea210119f8a2d8969c6cbf201028a8afce52a1048d4df9bc3d801a6400827a23",
+   "kerzen": 354,
+   "erste": "2025-12-16 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "axsusd": {
+   "sha256": "a344dd2aa0207160958eb65f62c53606914e7a766ef85d6c76e2bcc73644a6c2",
+   "kerzen": 1906,
+   "erste": "2021-09-16 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "batusd": {
+   "sha256": "b32f38fbb539e04288637604b74c9e9e743b6a373d9b7b09aff2925580c96417",
+   "kerzen": 2059,
+   "erste": "2021-04-16 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "bchusd": {
+   "sha256": "aebb198e8aacc5525e683500f4ef4f85088599ddcbf8d4e082e048c377eeb889",
+   "kerzen": 3288,
+   "erste": "2017-12-04 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "billusd": {
+   "sha256": "f7aac361f6eacf1ae993e2a8917a208b4a505e25a6b728cf6bd321d1d7a6a964",
+   "kerzen": 128,
+   "erste": "2026-07-30 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "biousd": {
+   "sha256": "36ab343c26132774c1471c1d3452c6ed94e105dab3531c320cf0976cd7bb850a",
+   "kerzen": 375,
+   "erste": "2025-11-25 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "bnbusd": {
+   "sha256": "a2d26c1cc5245f15e7ee97b66b0f2a7755fffd2fcfa64aedbe2c3ce9bd76367c",
+   "kerzen": 354,
+   "erste": "2025-12-16 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "bonkusd": {
+   "sha256": "13017dc5317f6c94658a40eb6bbe92e8ee96bde8e7180dbc6ba596ad35cfa9b9",
+   "kerzen": 899,
+   "erste": "2024-06-19 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "btcrlusd": {
+   "sha256": "4bdda40edcba6d7a527151b377da4d0e73d1196a83375cb570e87fc722847eae",
+   "kerzen": 737,
+   "erste": "2024-11-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "cashcatusd": {
+   "sha256": "fd8ee0527df5f2887e7ac08184b4f3abcaba72f7101e3b95fdc6af64aa34512d",
+   "kerzen": 121,
+   "erste": "2026-08-06 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "ccusd": {
+   "sha256": "2449134877d8c06df5021e13984a301649da454122991341df28bf2168330b58",
+   "kerzen": 107,
+   "erste": "2026-08-20 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "chipusd": {
+   "sha256": "009a0984826c8a81e72171a37b29b9a4ee39cdf64ca80c5cbc2756d945a0fcfc",
+   "kerzen": 226,
+   "erste": "2026-04-23 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "chzusd": {
+   "sha256": "498fc30f1d604fc2ea2c13ea52ef9207e3a017ae1fded719ea1a2c983d03eed0",
+   "kerzen": 1934,
+   "erste": "2021-08-19 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "compusd": {
+   "sha256": "b6eece044043cfe4d9b64a1125948be0b2a57c87154a9beed89fac5448c8ce5c",
+   "kerzen": 2004,
+   "erste": "2021-06-10 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "crvusd": {
+   "sha256": "b8644279e7d620154f8075827fc7b8502eeb36234df65989e297d246c11d03a5",
+   "kerzen": 2032,
+   "erste": "2021-05-13 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "dogeusd": {
+   "sha256": "9fd45cbe4984dbc4f9ab100e295c95e07d1a36904250320e3b48264a1c7c4826",
+   "kerzen": 1445,
+   "erste": "2022-12-21 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "dotusd": {
+   "sha256": "343e4e1420a014d1f6c155764b49a711eeffe20d182535f42ab4b3ecb3046927",
+   "kerzen": 1570,
+   "erste": "2022-08-18 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "eigenusd": {
+   "sha256": "7edf5a624163c21bde4b08b9411bb3d083fd00ffe2c9bfe9a85a033ad36ae1b3",
+   "kerzen": 226,
+   "erste": "2026-04-23 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "enausd": {
+   "sha256": "0de34907f90cf2b57b687298e02e045009aa8ba7a92e0b2aad76238dbd39b350",
+   "kerzen": 375,
+   "erste": "2025-11-25 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "etcusd": {
+   "sha256": "ddec1fd71b79c44f47d01c8d606ca8abb79ec312782f9ef7e46c92aa590974ea",
+   "kerzen": 515,
+   "erste": "2025-07-08 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "ethrlusd": {
+   "sha256": "e8b5ddc121962d0033c383ab019877e72878fded3abfaaef907c687bd0295a1d",
+   "kerzen": 737,
+   "erste": "2024-11-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "fartcoinusd": {
+   "sha256": "47b4a0fcf6c2b2fcdbc103ffed18dc0d2de5284c4b02e548aa9a2e78693e91bb",
+   "kerzen": 536,
+   "erste": "2025-06-17 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "fetusd": {
+   "sha256": "3b414b287175a7e28d75d29b3789989fea84716bc94eb4ef61db4a2c242fe309",
+   "kerzen": 1870,
+   "erste": "2021-10-22 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "flokiusd": {
+   "sha256": "fc4a6c79224aee6ae7cdbcc5cec1019ab2cfc287f147774ae9f1c44337d447c7",
+   "kerzen": 866,
+   "erste": "2024-07-22 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "flrusd": {
+   "sha256": "0c168d1a0049b8df88855c9a0245a81f4000c4d21b6521804ef8e7f77d762e89",
+   "kerzen": 1430,
+   "erste": "2023-01-05 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "gramusd": {
+   "sha256": "b73e8576cef66926261485621595b3353cf2b87ed2fb72239ba3db9926d9ee50",
+   "kerzen": 425,
+   "erste": "2025-10-06 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "grtusd": {
+   "sha256": "fd3d157749198642a4eb97ba9393d3e5cd87133b54888aefcf8e64e5d4ba8585",
+   "kerzen": 2004,
+   "erste": "2021-06-10 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "hbarusd": {
+   "sha256": "e9e5435ae4cf91a76a0b7266afcf2b090c650eaab8b0a79dc798f1ce2aaddc74",
+   "kerzen": 1885,
+   "erste": "2021-10-07 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "hypeusd": {
+   "sha256": "41ac7a59de96cbc5f1868b2bda912c89e1cf9311ec7a1423e1e91f8656636fdd",
+   "kerzen": 375,
+   "erste": "2025-11-25 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "icpusd": {
+   "sha256": "f4b37ffca157ec1b0df00de074532397978cddedba8046803dfd24b600a17d8d",
+   "kerzen": 892,
+   "erste": "2024-06-26 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "imxusd": {
+   "sha256": "c689fb5b9e91c298fb6a4a28259411f4bb5260ea7e6db04fa8d66e7f6b75bab8",
+   "kerzen": 1719,
+   "erste": "2022-03-22 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "injusd": {
+   "sha256": "c80430ce4659d85fafde57d8a8284b41a8fcab7a6228b847a01be1130b4b6c3a",
+   "kerzen": 1668,
+   "erste": "2022-05-12 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "jtousd": {
+   "sha256": "60b88a21bec3734a5e62de6041032a7a0cdea03cfe4f7c42960b7ab53e8f870c",
+   "kerzen": 128,
+   "erste": "2026-07-30 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "jupusd": {
+   "sha256": "b8889224e5e7732da03bee45255b7bc2127e897bc9520522f6203abcffae5de0",
+   "kerzen": 935,
+   "erste": "2024-05-14 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "ldousd": {
+   "sha256": "a6ba49851e1aa4243c658b7936a6d422e36cbd17cc8d145c2f0fc001b7f75330",
+   "kerzen": 1277,
+   "erste": "2023-06-07 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "linkusd": {
+   "sha256": "e217179c08a4047fbbd0775a1ce080e8388ded5e6f25657dc498d197c64722aa",
+   "kerzen": 2238,
+   "erste": "2020-10-19 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "litusd": {
+   "sha256": "6017f129bc66db7d1e3fe2f447d64447bed4f8184da5acf161bfdd4c8d3b0b14",
+   "kerzen": 318,
+   "erste": "2026-01-21 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "manausd": {
+   "sha256": "92a0b899baa526a341e3e04989175e3184fb60dcd9a2137b20e8e68628eaca0e",
+   "kerzen": 1646,
+   "erste": "2022-06-03 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "megausd": {
+   "sha256": "7b4ce7fdf162451c15d294c3ebc6cdf2ef5dfe42d3b745ea20d2bf4758c52a68",
+   "kerzen": 206,
+   "erste": "2026-05-13 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "mewusd": {
+   "sha256": "e14b3c930dc92e7cec88426d1079950bf56abf0385da3494c0d95b4f4e9ee59e",
+   "kerzen": 775,
+   "erste": "2024-10-21 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "mntusd": {
+   "sha256": "1ac3cdb842d36ffc3f136f6f6c410249796c1414493424e6bd87b8b04a260390",
+   "kerzen": 261,
+   "erste": "2026-03-19 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "monusd": {
+   "sha256": "523533406c815cb63ba92321c78a0101eb564698337d16cbe47fd5a919f398c1",
+   "kerzen": 354,
+   "erste": "2025-12-16 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "moodengusd": {
+   "sha256": "5c2fa5994893f31ab8f3315f4413dcecf3d63557b89ca31c7f813fea9f4150a0",
+   "kerzen": 467,
+   "erste": "2025-08-25 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "morphousd": {
+   "sha256": "2e94fc2e5ad29af99d64ac095a63d1d0c162ce56691ed9c2563f2e961d0c00d1",
+   "kerzen": 102,
+   "erste": "2026-08-25 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "nearusd": {
+   "sha256": "d6fccc4fcb80c8d436db1b6ae7732ae95bcb2946a35e372a65f6b4edbe042958",
+   "kerzen": 1556,
+   "erste": "2022-09-01 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "ondousd": {
+   "sha256": "64145f47d3c559aff1128907ffbcf52c04c171c2e55a3f9cfb2b4dcaebf372ef",
+   "kerzen": 915,
+   "erste": "2024-06-03 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "opusd": {
+   "sha256": "abd1c2c95478733b513949d8c111e2b8e225731a7a9dda0ba4f298fbcd169d6b",
+   "kerzen": 732,
+   "erste": "2024-12-03 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "orcausd": {
+   "sha256": "8775a2b6895377b9dcc80d074bd144734f197834d2da394fc7562f4694dc25dc",
+   "kerzen": 191,
+   "erste": "2026-05-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "penguusd": {
+   "sha256": "0552a3ee2dcff8c379333041b26149923b0fc8a1687156007f5ea2b2a1d29a1e",
+   "kerzen": 536,
+   "erste": "2025-06-17 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "pepeusd": {
+   "sha256": "9aae03e68efb7d7c3e6ed234c2daf5e7e3a466dde22da0cf211059f44c6364a4",
+   "kerzen": 1032,
+   "erste": "2024-02-07 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "pnutusd": {
+   "sha256": "bf5a6ca56fd7b7b18b9ed43a0f32325cf4c70de64cae68674b007e1ac666e0ec",
+   "kerzen": 536,
+   "erste": "2025-06-17 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "polusd": {
+   "sha256": "efe8f63d0325242cf9c31ccf7618dda04d86ffe9fff7ce3aae2dda3f5257f448",
+   "kerzen": 474,
+   "erste": "2025-08-18 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "popcatusd": {
+   "sha256": "85c32c7ee4ec1be955d445333ea270cc5ae38da6c97953aa2a0dd450335704e8",
+   "kerzen": 691,
+   "erste": "2025-01-13 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "pythusd": {
+   "sha256": "31da0e49b5883286128a92358222885cbf9944bcd85e6a60b7c3813a90716df6",
+   "kerzen": 935,
+   "erste": "2024-05-14 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "qntusd": {
+   "sha256": "8d6850fb22929c62528cea90a18f69de27927227b5a12da403a52fec2ea103ce",
+   "kerzen": 226,
+   "erste": "2026-04-23 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "rayusd": {
+   "sha256": "55ef7c1395821c22e94c84627a2e403258a00a207eed53346d06e0bc4afe11fd",
+   "kerzen": 191,
+   "erste": "2026-05-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "renderusd": {
+   "sha256": "e0f6357d11cf02e554cdcf94f786d0dc605f4ef24e5ceb9d488ba1f336a0e0e6",
+   "kerzen": 52,
+   "erste": "2026-10-14 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "reusd": {
+   "sha256": "dacd9c1fde97c928538d625d5e71e93b304f8348a2003bf8074e3e37db492544",
+   "kerzen": 170,
+   "erste": "2026-06-18 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "sandusd": {
+   "sha256": "e9c050c13351a558e73850b2d5196ba5eb8a520aa5ddb822092e54be49c4c491",
+   "kerzen": 1906,
+   "erste": "2021-09-16 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "seiusd": {
+   "sha256": "8c0175bf1dce098a26b4a9130c4a80e082a6c2bbdf41707a3814fb7f886ac698",
+   "kerzen": 732,
+   "erste": "2024-12-03 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "sentusd": {
+   "sha256": "d13d28107d1004ad0d0397cc57c4d2e8da6b1dd7c13bb5dd0bfb70259cb985c5",
+   "kerzen": 32,
+   "erste": "2026-11-03 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "sgdusd": {
+   "sha256": "0ec1896bdfcf2266cae387d865adb0440a8c1cc5230b6a429c114d73faff5aea",
+   "kerzen": 428,
+   "erste": "2025-10-03 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "shibusd": {
+   "sha256": "61faaeb0eb2731a1105667f28a5159db47453a89783cbf89f0b6fd33b4d0ef31",
+   "kerzen": 1824,
+   "erste": "2021-12-07 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "skrusd": {
+   "sha256": "a245ce6e5b5d2c9eec3125d6afec7d81aaf653c44df12e7f583705ce75f89164",
+   "kerzen": 226,
+   "erste": "2026-04-23 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "skyusd": {
+   "sha256": "6ae47764e781cd8fadf87ee4c2814e1f4e0fac8067b9395631170bf10cfb2a0c",
+   "kerzen": 52,
+   "erste": "2026-10-14 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "snxusd": {
+   "sha256": "d4eb2b4034b781e6fa5ac28a12a7786dd512916a4d6cb4c931428d230fc52bd8",
+   "kerzen": 2039,
+   "erste": "2021-05-06 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "solusd": {
+   "sha256": "2b7665a4ea66c942d29feaea26f729b3dbb0d97125ec7de303c840f2ff619807",
+   "kerzen": 1570,
+   "erste": "2022-08-18 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "strkusd": {
+   "sha256": "fd64c767a7db80ceffdaa1987cfc8150444100232e79d5eb859a8cac6575ac9b",
+   "kerzen": 866,
+   "erste": "2024-07-22 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "suiusd": {
+   "sha256": "0c67c39dc029fe2160659d0d730d5366d323c02602aabe2bf180aff63d900665",
+   "kerzen": 1310,
+   "erste": "2023-05-05 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "susd": {
+   "sha256": "1826778dea2fc7a7af9c1440f4972411836f418c8fef22dc393df53cb81b8a12",
+   "kerzen": 317,
+   "erste": "2026-01-22 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "syrupusd": {
+   "sha256": "ff378c19aef39810014bab9122fa69f93cd3a771c16da42bdcc5fbf4b119bc32",
+   "kerzen": 691,
+   "erste": "2025-01-13 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "taousd": {
+   "sha256": "b224fbc25acd05e4b60e9c618a7b122c07d447d2065e95835a1b203062bec86e",
+   "kerzen": 318,
+   "erste": "2026-01-21 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "tracusd": {
+   "sha256": "7349ab8a7e5c58f355de5ab72a557899b1f4c153aeb059307e115533f504c6d0",
+   "kerzen": 1088,
+   "erste": "2023-12-13 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "trumpusd": {
+   "sha256": "d5e6a9dda8cb296018242ca87a2757f6ad6610f143595636043747dcd1dead69",
+   "kerzen": 683,
+   "erste": "2025-01-21 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "trxusd": {
+   "sha256": "be21d768b50d66163c89775612600f51e93e3cb9f0b12e6834efce6630e84af4",
+   "kerzen": 298,
+   "erste": "2026-02-10 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "uniusd": {
+   "sha256": "736a0c235d7b80b3e22282ed3db801d8373f36d1661d7e2287098ea3251a14f8",
+   "kerzen": 2041,
+   "erste": "2021-05-04 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "usdgusd": {
+   "sha256": "aec170125f2b953859a7fb3c7cb6c5b0acfc5a970374637f28306afaa1927653",
+   "kerzen": 467,
+   "erste": "2025-08-25 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "virtualusd": {
+   "sha256": "13593091a9e4f25322d0cbb13267947334bb6f5f2a1f9bd8feb285e035a0db8d",
+   "kerzen": 467,
+   "erste": "2025-08-25 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "vvvusd": {
+   "sha256": "5cddc8c45cc952ad3056e9d9f1236044a6811608bec95a3a4da4d38acf25e5b1",
+   "kerzen": 191,
+   "erste": "2026-05-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "wecanusd": {
+   "sha256": "3f01d994f8d25681dffb00424d491fc5e32254142ed10880c2493563bc4f20c8",
+   "kerzen": 1088,
+   "erste": "2023-12-13 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "wifusd": {
+   "sha256": "dd7a19464b832186fd1f6051cd1d2965a11212f6993cb1f3fce76b3ba40c3b31",
+   "kerzen": 935,
+   "erste": "2024-05-14 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "wldusd": {
+   "sha256": "72cb8fba9e61f5ea294f924ea1cb7d8bf33cd7108bf58bd0094f461853872ba8",
+   "kerzen": 128,
+   "erste": "2026-07-30 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "wlfiusd": {
+   "sha256": "8a7262956a83dbc711922ca802e44c0388e7b4ea8a7cb7a851e6882f393f440d",
+   "kerzen": 375,
+   "erste": "2025-11-25 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "wusd": {
+   "sha256": "d15a7556001db50ed647fe1662f96b5265ad70385ee699f05342a5ed94d561b1",
+   "kerzen": 191,
+   "erste": "2026-05-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "xcnusd": {
+   "sha256": "3e8370d9e20cfc0cc82dc8cb25dd35c7b796b36b012f7bad559451ae23f4171d",
+   "kerzen": 467,
+   "erste": "2025-08-25 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "xdcusd": {
+   "sha256": "e24fe73b2ecedc20d75a6095e1355a903dae9f8eb1f068cd103e705bf42c1f1c",
+   "kerzen": 852,
+   "erste": "2024-08-05 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "xlmusd": {
+   "sha256": "bbfe6e73527b5adac18b9ea8fd90a89a0d3916d8a4c20ad8d68c62c38b2b906a",
+   "kerzen": 2382,
+   "erste": "2020-05-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "xplusd": {
+   "sha256": "6d762b6da8384922fc65ad6b2f0d68935907f991e7fca9c199f337baeeee0c15",
+   "kerzen": 403,
+   "erste": "2025-10-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "xrprlusd": {
+   "sha256": "ef848a977142385744c7fbdb870d0c42ee5cc273bfa4631e8efd3609b0a7a5e3",
+   "kerzen": 737,
+   "erste": "2024-11-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "xsgdusd": {
+   "sha256": "61f83bb68699d96dcec88b4bd837dbc237d70d69d3894576251823f438a96a55",
+   "kerzen": 796,
+   "erste": "2024-09-30 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "xtzusd": {
+   "sha256": "8572441fc6f66295b3079f0bba4dbf014c8fdd727955832594c46b861efa6fba",
+   "kerzen": 261,
+   "erste": "2026-03-19 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "zecusd": {
+   "sha256": "2a1756283fd13f47339694f82c5d739971bce906b0ce5a8c4a88d432c526643d",
+   "kerzen": 261,
+   "erste": "2026-03-19 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "zkusd": {
+   "sha256": "0ea13399f2121e48248b662de544b9a9d11368dba45345da945efe76d8a8002d",
+   "kerzen": 191,
+   "erste": "2026-05-28 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "zorausd": {
+   "sha256": "83cf1e9edefb8aa9ef32677043d452bff06f9e4228586efca47df7585eb634c6",
+   "kerzen": 354,
+   "erste": "2025-12-16 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "zrousd": {
+   "sha256": "90cb280c38022bd7b275c7abbdb3241483e2e73c3145cea450715e280a1db18e",
+   "kerzen": 226,
+   "erste": "2026-04-23 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  },
+  "zrxusd": {
+   "sha256": "86a62008406c9140830ffb92bc28e79e6b7a9e1f23d379bec61a7b0b8c9bfa3d",
+   "kerzen": 2116,
+   "erste": "2021-02-18 00:00:00+00:00",
+   "letzte": "2026-12-04 00:00:00+00:00"
+  }
+ },
+ "fehler": {}
+}

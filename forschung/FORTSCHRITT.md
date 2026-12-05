@@ -57,6 +57,20 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 | Bewertung | robuster Anteil ≈ 20 % (minimax regret mit Rückgangsgrenze). Der 23-%-Benchmark ist vertretbar. `forschung/berichte/ANTEIL_ENTSCHEIDUNGSANALYSE.md` |
 | Betrieb | Korrektur des Nachtbetrieb-Zeitplans auf Branch `claude/youthful-dirac-ba84ue` (a3f3267), nicht zusammengeführt |
 
+## Zyklus 6 (05.12.2026): Generalprobe der H-009-Endauswertung
+
+Nur künstliche Kurse, keine Netzverbindung, keine Änderung am freigegebenen Auswertungscode (identisch mit db3c621).
+
+| Prüfung | Ergebnis |
+|---|---|
+| Ganzer Weg Bitstamp-Antwort → `fetch_history_daily` → CSV wie `daten_tag.py` → `h009_auswertung.main()` | läuft; laufende Kerze 05.12.2029 wird verworfen, letzte Kerze 04.12.2029, V-1 bestanden |
+| Schutz gegen zweiten Lauf | greift („kein Überschreiben“) |
+| Prüfsumme der festgeschriebenen Zufallspfade bei voller Zahl | stimmt in der heutigen Umgebung |
+| Laufzeit bei voller Zahl (bis Abbruch an V-2 auf künstlichen Daten) | 12 s |
+| Zwischenstand 2027 über denselben Datenweg | 365 Kerzen, 365 Kalendertage |
+
+Test: `tests/test_h009_generalprobe.py`. Zweck: Formatfehler heute finden, nicht erst 2029.
+
 ## Nächste Aufgabe
 
 1. ~~Prüfplan-Entwurf H-008~~ erledigt: `forschung/hypothesen/H-008_trendfilter_altcoins.md` (wartet auf Freigabe)

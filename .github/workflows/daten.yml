@@ -3,8 +3,17 @@ name: Daten
 # Branch research/forschung: Tageskerzen von Bitstamp für Prüfrahmen P2 (nur Lesen, kein Handel).
 # H-003 Stufe A: ausschließlich BTC/USD (im Skript erzwungen). Ablage als neuer Commit auf dem Branch
 # "daten-tag" (wird nie überschrieben). Nur manueller Start.
+# Modus h012 (05.12.2026): einmaliger Abruf für H-012 (forschung/hypothesen/H-012_strategie_a_altcoins.md), ohne BTC,
+# ETH, LTC und XRP (im Skript gesperrt). Standard bleibt btcusd, unverändert (H-009 Endabruf 2029).
 on:
   workflow_dispatch:
+    inputs:
+      modus:
+        description: 'btcusd (Standard) oder h012'
+        required: false
+        default: btcusd
+        type: choice
+        options: [btcusd, h012]
 
 permissions:
   contents: write
@@ -24,10 +33,16 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - name: Tageskerzen BTC/USD laden
+        if: inputs.modus != 'h012'
         env:
           PAIR: btcusd
           OUT: forschung_daten
         run: python -m forschung.code.daten_tag
+      - name: Tageskerzen H-012 laden (ohne BTC, ETH, LTC, XRP)
+        if: inputs.modus == 'h012'
+        env:
+          OUT: forschung_daten
+        run: python -m forschung.code.daten_h012
       - name: Auf Branch daten-tag ablegen (neuer Commit, kein Überschreiben)
         run: |
           set -e
@@ -46,5 +61,5 @@ jobs:
           cp forschung_daten/* /tmp/out/$ts/
           cd /tmp/out
           git add -A
-          git commit -m "Tageskerzen BTC/USD $ts [skip ci]"
+          git commit -m "Tageskerzen ${{ inputs.modus || 'btcusd' }} $ts [skip ci]"
           git push origin HEAD:refs/heads/daten-tag

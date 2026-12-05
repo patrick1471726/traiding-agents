@@ -1,0 +1,44 @@
+Ausstiegsregeln System v1, 193698 15m-Kerzen 2021-02-20 08:30:00+00:00 bis 2026-09-03 23:45:00+00:00
+Parameter wie live: {'threshold': 0.2, 'max_conflict': 0.5, 'atr_mult': 2.0, 'rr': 3.0, 'atr_tf': '1h', 'max_hold': 96}
+Gesamt ab 2021-10-28, Prüfzeit ab 2025-01-01
+Regel (vorab festgelegt): Die neue Ausstiegsregel gilt nur dann als klar besser, wenn Rendite UND maximaler Rückgang in Gesamt- UND Prüfzeit besser sind als bei der alten Regel.
+Selbstkontrolle: Variante 'alt' = vorhandener Simulator (Trades und Endkonto identisch).
+
+A) Mit Notbremse wie live (Start 300 EUR, Lauf endet bei 30 % Rückgang)
+Gesamt    alt (24h-Limit)      Trades  149 Rendite  -29.7% Rückgang  -30.1% Ende 2022-08-27
+Gesamt    nur Nachziehen       Trades  106 Rendite  -30.3% Rückgang  -30.3% Ende 2022-02-08
+Gesamt    nur Signalausstieg   Trades  149 Rendite  -29.7% Rückgang  -30.1% Ende 2022-08-27
+Gesamt    neu (live)           Trades  108 Rendite  -30.0% Rückgang  -30.0% Ende 2022-02-10
+Pruefzeit alt (24h-Limit)      Trades  152 Rendite  -29.2% Rückgang  -30.6% Ende 2026-01-08
+Pruefzeit nur Nachziehen       Trades  167 Rendite  -30.1% Rückgang  -30.1% Ende 2025-06-22
+Pruefzeit nur Signalausstieg   Trades  152 Rendite  -29.2% Rückgang  -30.6% Ende 2026-01-08
+Pruefzeit neu (live)           Trades  176 Rendite  -30.2% Rückgang  -30.2% Ende 2025-08-03
+Ergebnis nach Regel: neu ist NICHT klar besser
+
+B) Ohne Kontobremsen, feste Positionsgröße: Ergebnis je Trade nach Kosten (in % der Positionsgröße)
+Gesamt    alt (24h-Limit)                        Trades  865 je Trade -0.606% (±0.158%), vor Kosten ca. -0.006%, Treffer 31%, Summe    -786 EUR, Dauer 17.5 h, Ausstiege {'Stop': 426, 'Zeit': 342, 'Ziel': 97}
+Gesamt    nur Nachziehen                         Trades 1990 je Trade -0.594% (±0.061%), vor Kosten ca. +0.006%, Treffer 39%, Summe   -1773 EUR, Dauer 3.2 h, Ausstiege {'Stop': 1916, 'Zeit': 45, 'Ziel': 29}
+Gesamt    nur Nachziehen [Bestkurs=Schluss]      Trades 1594 je Trade -0.599% (±0.080%), vor Kosten ca. +0.001%, Treffer 49%, Summe   -1431 EUR, Dauer 4.5 h, Ausstiege {'Stop': 1466, 'Zeit': 79, 'Ziel': 49}
+Gesamt    nur Signalausstieg                     Trades  865 je Trade -0.606% (±0.158%), vor Kosten ca. -0.006%, Treffer 31%, Summe    -786 EUR, Dauer 17.5 h, Ausstiege {'Stop': 426, 'Zeit': 342, 'Ziel': 97}
+Gesamt    neu (live)                             Trades 1932 je Trade -0.585% (±0.064%), vor Kosten ca. +0.015%, Treffer 41%, Summe   -1694 EUR, Dauer 3.2 h, Ausstiege {'Stop': 1901, 'Ziel': 30, 'Ende': 1}
+Gesamt    neu (live) [Bestkurs=Schluss]          Trades 1516 je Trade -0.594% (±0.086%), vor Kosten ca. +0.006%, Treffer 51%, Summe   -1351 EUR, Dauer 4.5 h, Ausstiege {'Stop': 1462, 'Ziel': 53, 'Ende': 1}
+Pruefzeit alt (24h-Limit)                        Trades  270 je Trade -0.668% (±0.268%), vor Kosten ca. -0.068%, Treffer 29%, Summe    -270 EUR, Dauer 17.4 h, Ausstiege {'Stop': 135, 'Zeit': 106, 'Ziel': 29}
+Pruefzeit nur Nachziehen                         Trades  667 je Trade -0.599% (±0.089%), vor Kosten ca. +0.001%, Treffer 36%, Summe    -599 EUR, Dauer 3.2 h, Ausstiege {'Stop': 645, 'Zeit': 15, 'Ziel': 7}
+Pruefzeit nur Nachziehen [Bestkurs=Schluss]      Trades  537 je Trade -0.597% (±0.125%), vor Kosten ca. +0.003%, Treffer 46%, Summe    -481 EUR, Dauer 4.2 h, Ausstiege {'Stop': 500, 'Zeit': 25, 'Ziel': 12}
+Pruefzeit nur Signalausstieg                     Trades  270 je Trade -0.668% (±0.268%), vor Kosten ca. -0.068%, Treffer 29%, Summe    -270 EUR, Dauer 17.4 h, Ausstiege {'Stop': 135, 'Zeit': 106, 'Ziel': 29}
+Pruefzeit neu (live)                             Trades  653 je Trade -0.593% (±0.092%), vor Kosten ca. +0.007%, Treffer 36%, Summe    -580 EUR, Dauer 3.2 h, Ausstiege {'Stop': 644, 'Ziel': 8, 'Ende': 1}
+Pruefzeit neu (live) [Bestkurs=Schluss]          Trades  519 je Trade -0.584% (±0.132%), vor Kosten ca. +0.016%, Treffer 48%, Summe    -455 EUR, Dauer 4.2 h, Ausstiege {'Stop': 503, 'Ziel': 15, 'Ende': 1}
+
+C) Je Kalenderjahr, Ergebnis je Trade nach Kosten (ohne Kontobremsen)
+2021  alt (24h-Limit): -1.012% (27)   neu (live): -0.796% (51)
+2022  alt (24h-Limit): -0.546% (177)   neu (live): -0.511% (367)
+2023  alt (24h-Limit): -0.387% (195)   neu (live): -0.508% (428)
+2024  alt (24h-Limit): -0.737% (197)   neu (live): -0.683% (433)
+2025  alt (24h-Limit): -0.719% (152)   neu (live): -0.620% (345)
+2026  alt (24h-Limit): -0.602% (118)   neu (live): -0.561% (308)
+
+Nachtrag Signalausstieg (Zusatzprüfung): Der Score wechselt im Median erst nach 251 Kerzen (ca. 2,6 Tage) von einer
+Einstiegsschwelle zur gegenüberliegenden (Minimum 36 Kerzen). Mit nachgezogenem Stop (Median 3 h) löste der Signalausstieg
+in der Rückprüfung nie aus. Ohne Zeitlimit und ohne Nachziehen: 7 Signalausstiege in 587 Trades.
+
+Grenzen: 15m-Kerzen statt Minutentakt, ohne 1m/5m-Agenten, Rückprüfungs-Gewichte (TF_W) statt Live-Gewichte (TF_W_LIVE).

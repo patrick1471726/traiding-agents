@@ -1,9 +1,8 @@
 name: Forschung
 
 on:
+  # Push-Auslöser entfernt: schützt den H-009-Prüfzeitraum ab 05.12.2026 (siehe research/forschung, H-009_freigabe.md).
   workflow_dispatch:
-  push:
-    branches: ['research/**']
 
 permissions:
   contents: write

@@ -2,7 +2,7 @@
 
 ## Kurzantwort
 
-**Kein Handelssystem ist validiert.** Keine geprüfte Strategie hat nach Kosten und außerhalb der Stichprobe den festen
+**Kein Handelssystem ist validiert.** (Nachtrag 05.12.2026: Auch der erste unabhängige Test von Strategie A, H-012, ist nicht bestanden.) Keine geprüfte Strategie hat nach Kosten und außerhalb der Stichprobe den festen
 BTC-Anteil von 23 % übertroffen. Nach der Zielvorgabe darf der Bot deshalb nicht als validiert bezeichnet werden. Die am
 besten belegte Regel ist der feste Anteil selbst. Auch er ist nur innerhalb der Stichprobe bewertet.
 
@@ -17,6 +17,7 @@ besten belegte Regel ist der feste Anteil selbst. Auch er ist nur innerhalb der 
 | H-008 | Trendfilter auf ETH/LTC/XRP | nicht durchgeführt (E5): zu geringe Teststärke, Daten bleiben Reserve |
 | H-009 | prospektiver Vorwärtstest Strategie A gegen festen Anteil | Plan und Code fertig, Aktivierung braucht dein Repository und dein Token |
 | H-010 | Funding-Sätze als Signal | nur prospektiv sinnvoll, zurückgestellt |
+| H-012 | Strategie A auf 6 unberührten Kryptowerten (BCH, XLM, LINK, ZRX, AAVE, BAT), 2022–2026 | **nicht bestanden**: Sharpe 0,08 gegen 0,13 des festen Anteils, p = 0,54. Erster unabhängiger Test, Richtung entgegen BTC |
 | H-011 | Risikoschicht: 8 Positionen mit Stopp, Ziel, Risiko je Trade, Hebel ≤ 3 (81 Varianten) | **kein Kandidat**: beste Variante log-Wachstum 0,113 gegen 0,212, Walk-Forward 0,078 gegen 0,157, DSR 0,91 |
 
 ## Gesicherte methodische Erkenntnisse

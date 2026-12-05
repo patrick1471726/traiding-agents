@@ -37,6 +37,16 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 | Schutz H-009 | Forschungs-Workflow lud bei jedem Push die BTC-Historie bis heute und legte Backtests öffentlich ab. Laufenden Lauf abgebrochen (00:16 UTC, keine abgeschlossene Kerze des Prüfzeitraums), Push-Auslöser auf `research/forschung` entfernt (245974d). Siehe Nachtrag in `forschung/berichte/H-009_freigabe.md` |
 | Betrieb `main` | Der tägliche Paper-Lauf wurde am 04.12.2026 verdrängt (gemeinsame `concurrency`-Gruppe mit dem Nachtbetrieb). Befund und Vorschlag: `forschung/berichte/BETRIEB_PAPER_LAEUFE_2026-12-05.md`. Nichts geändert, Entscheidung beim Nutzer |
 
+## Zyklus 4 (05.12.2026): H-012, erster unabhängiger Test von Strategie A
+
+| Schritt | Ergebnis |
+|---|---|
+| Hypothese | Strategie A unverändert schlägt den festen 23-%-Anteil auf unberührten Kryptowerten (E8) |
+| Datenprüfung | Plan vor Abruf eingefroren (1c85eae). 106 Paare geladen. Vorfall: RLUSD-Paare von BTC/ETH/XRP mitgeladen, nie gelesen. 6 Werte erfüllen die Einschlussregeln |
+| Implementierung / Test | `daten_h012.py`, `h012_auswertung.py`, `tests/test_h012.py` (7) |
+| Bewertung | **nicht bestanden**: Sharpe 0,08 gegen 0,13, p = 0,54. Robustheit ebenfalls verfehlt. `forschung/berichte/H-012_ergebnis.md` |
+| Nächste Frage | Gibt es noch eine Prüfung mit unabhängigen Daten und ausreichender Teststärke? Sonst bleibt nur der Vorwärtstest H-009 |
+
 ## Nächste Aufgabe
 
 1. ~~Prüfplan-Entwurf H-008~~ erledigt: `forschung/hypothesen/H-008_trendfilter_altcoins.md` (wartet auf Freigabe)

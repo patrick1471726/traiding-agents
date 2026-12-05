@@ -26,6 +26,16 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 | Kernaussagen | Hebel ist bei risikobasierter Größe wirkungslos und kostet nur Funding. Mittleres Exposure ≤ 14 % gegen 23 %. Notabschaltung in 45 von 81 Varianten. Die Kennzahl „offenes Risiko“ erfasst die Abgabe von Buchgewinnen nicht |
 | Nächste Frage | H-008 (Trendfilter allein auf ETH/LTC/XRP) endgültig festlegen und über das einmalige Laden entscheiden |
 
+## Zyklus 3 (05.12.2026): Betriebssicherheit und Werkzeug
+
+| Schritt | Ergebnis |
+|---|---|
+| Ruleset `main` | vom Nutzer aktiviert, per API bestätigt: Ziel Default-Branch, Löschen und Force-Push gesperrt |
+| CI-Fehler | „Tests“ und „Forschung“ auf `research/forschung` schlugen seit 926ca3d fehl. Ursache: ein verschachtelter f-String in `h011_risikoschicht.name()` ist erst ab Python 3.12 gültig, die CI nutzt 3.11. Behoben (nur Syntax, alle 81 Namen identisch). Alle Dateien unter 3.11 geparst. Testsuite unter 3.11: 419 bestanden, 1 übersprungen |
+| Werkzeug | `Position.risiko_bis_stopp_markt` und `Ergebnis.risiko_markt`: Risiko bis Stopp ab aktuellem Kurs, erfasst die Abgabe von Buchgewinnen (Befund aus H-011). 2 neue Tests. H-011 wurde **nicht** neu gerechnet |
+| H-009 | Umgebung festgehalten: `forschung/umgebung/h009_pip_freeze.txt`. Hinweis: Die CI installiert ungepinnte Versionen (derzeit pandas 3.1.2), maßgeblich für 2029 bleibt die Festlegung im Plan |
+| Betrieb `main` | Der tägliche Paper-Lauf wurde am 04.12.2026 verdrängt (gemeinsame `concurrency`-Gruppe mit dem Nachtbetrieb). Befund und Vorschlag: `forschung/berichte/BETRIEB_PAPER_LAEUFE_2026-12-05.md`. Nichts geändert, Entscheidung beim Nutzer |
+
 ## Nächste Aufgabe
 
 1. ~~Prüfplan-Entwurf H-008~~ erledigt: `forschung/hypothesen/H-008_trendfilter_altcoins.md` (wartet auf Freigabe)

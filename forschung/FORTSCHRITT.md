@@ -47,6 +47,16 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 | Bewertung | **nicht bestanden**: Sharpe 0,08 gegen 0,13, p = 0,54. Robustheit ebenfalls verfehlt. `forschung/berichte/H-012_ergebnis.md` |
 | Nächste Frage | Gibt es noch eine Prüfung mit unabhängigen Daten und ausreichender Teststärke? Sonst bleibt nur der Vorwärtstest H-009 |
 
+## Zyklus 5 (05.12.2026): Höhe des festen Anteils, Betrieb
+
+| Schritt | Ergebnis |
+|---|---|
+| Frage | Welcher feste BTC-Anteil ist ohne Wissen über die künftige Rendite robust? |
+| Datenprüfung | keine Marktdaten. Szenarien vorab angenommen |
+| Implementierung / Test | `forschung/code/anteil_analyse.py`, `tests/test_anteil_analyse.py` (4) |
+| Bewertung | robuster Anteil ≈ 20 % (minimax regret mit Rückgangsgrenze). Der 23-%-Benchmark ist vertretbar. `forschung/berichte/ANTEIL_ENTSCHEIDUNGSANALYSE.md` |
+| Betrieb | Korrektur des Nachtbetrieb-Zeitplans auf Branch `claude/youthful-dirac-ba84ue` (a3f3267), nicht zusammengeführt |
+
 ## Nächste Aufgabe
 
 1. ~~Prüfplan-Entwurf H-008~~ erledigt: `forschung/hypothesen/H-008_trendfilter_altcoins.md` (wartet auf Freigabe)

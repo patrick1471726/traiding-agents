@@ -53,6 +53,12 @@ Folgendes ist unverändert:
 - Tresor nie geöffnet;
 - ETH, LTC und XRP unberührt.
 
+## Höhe des festen Anteils (Nachtrag 05.12.2026)
+
+Die Entscheidungsanalyse ohne Marktdaten (`forschung/berichte/ANTEIL_ENTSCHEIDUNGSANALYSE.md`) kommt unter
+Unsicherheit über die künftige Rendite zu einem robusten Anteil von **etwa 20 %**. Höhere Anteile sind nur bei
+optimistischen Annahmen und großer Verlusttoleranz begründbar. Der 23-%-Benchmark ist damit vertretbar.
+
 ## Empfehlung
 
 1. **H-009 aktivieren:** privates Repository und Token einrichten. Das ist die einzige Quelle neuer, unabhängiger

@@ -5,7 +5,10 @@ name: Nachtbetrieb
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7 */3 * * *'
+    # Alle 6 statt 3 Stunden: Ein Lauf (bis 335 min + Einrichtung) endet vor dem nächsten Start. Sonst verdrängt der
+    # nächste geplante Lauf in der gemeinsamen Gruppe 'paper-trading' einen wartenden täglichen Paper-Lauf (04.12.2026
+    # belegt: Paper-Lauf abgebrochen). Befund: research/forschung, forschung/berichte/BETRIEB_PAPER_LAEUFE_2026-12-05.md
+    - cron: '7 */6 * * *'
 
 permissions:
   contents: write

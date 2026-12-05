@@ -26,6 +26,8 @@ def auswahl(info):
         basis = s[:-3]
         if basis in NIE or basis in AUSSCHLUSS or not basis:
             continue
+        if any(basis.startswith(n) for n in NIE):   # z. B. btcrl/ethrl/xrprl (gegen RLUSD notiert), Nachtrag 05.12.2026
+            continue
         out.append(s)
     return sorted(set(out))
 

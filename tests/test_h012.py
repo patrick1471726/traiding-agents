@@ -29,7 +29,8 @@ def kurse(seed=0, start="2020-06-01", ende="2026-12-06", vol=0.04, trend=True):
 
 def test_auswahl_schliesst_gesperrte_und_stablecoins_aus():
     info = [{"url_symbol": s, "trading": "Enabled"} for s in
-            ("btcusd", "ethusd", "ltcusd", "xrpusd", "usdcusd", "paxgusd", "eurusd", "solusd", "adausd", "soleur")]
+            ("btcusd", "ethusd", "ltcusd", "xrpusd", "usdcusd", "paxgusd", "eurusd", "solusd", "adausd", "soleur",
+             "btcrlusd", "ethrlusd", "xrprlusd")]
     info.append({"url_symbol": "dogeusd", "trading": "Disabled"})
     assert D.auswahl(info) == ["adausd", "solusd"]
 

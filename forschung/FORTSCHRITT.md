@@ -34,6 +34,7 @@ Diese Datei wird nach jedem Zyklus aktualisiert, damit die Arbeit nach einer Unt
 | CI-Fehler | „Tests“ und „Forschung“ auf `research/forschung` schlugen seit 926ca3d fehl. Ursache: ein verschachtelter f-String in `h011_risikoschicht.name()` ist erst ab Python 3.12 gültig, die CI nutzt 3.11. Behoben (nur Syntax, alle 81 Namen identisch). Alle Dateien unter 3.11 geparst. Testsuite unter 3.11: 419 bestanden, 1 übersprungen |
 | Werkzeug | `Position.risiko_bis_stopp_markt` und `Ergebnis.risiko_markt`: Risiko bis Stopp ab aktuellem Kurs, erfasst die Abgabe von Buchgewinnen (Befund aus H-011). 2 neue Tests. H-011 wurde **nicht** neu gerechnet |
 | H-009 | Umgebung festgehalten: `forschung/umgebung/h009_pip_freeze.txt`. Hinweis: Die CI installiert ungepinnte Versionen (derzeit pandas 3.1.2), maßgeblich für 2029 bleibt die Festlegung im Plan |
+| Schutz H-009 | Forschungs-Workflow lud bei jedem Push die BTC-Historie bis heute und legte Backtests öffentlich ab. Laufenden Lauf abgebrochen (00:16 UTC, keine abgeschlossene Kerze des Prüfzeitraums), Push-Auslöser auf `research/forschung` entfernt (245974d). Siehe Nachtrag in `forschung/berichte/H-009_freigabe.md` |
 | Betrieb `main` | Der tägliche Paper-Lauf wurde am 04.12.2026 verdrängt (gemeinsame `concurrency`-Gruppe mit dem Nachtbetrieb). Befund und Vorschlag: `forschung/berichte/BETRIEB_PAPER_LAEUFE_2026-12-05.md`. Nichts geändert, Entscheidung beim Nutzer |
 
 ## Nächste Aufgabe

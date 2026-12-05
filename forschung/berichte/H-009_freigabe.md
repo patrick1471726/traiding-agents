@@ -40,3 +40,31 @@ abgelehnt (HTTP 403: Schreibzugriff auf diesen API-Pfad nicht erlaubt). Das muss
 - Enforcement: „Active“.
 
 Die Regel sperrt nur Löschen und Force-Push auf `main`. Kein Workflow pusht nach `main`.
+
+## Nachtrag 05.12.2026: Schutz des Prüfzeitraums vor automatischen Auswertungen
+
+**Befund:** Der Workflow „Forschung“ (`.github/workflows/research.yml`) startete bei jedem Push auf `research/**`. Bei
+jedem Lauf:
+- lud er die BTC-Tageshistorie von Bitstamp bis zum aktuellen Tag (`fetch_history_daily("btcusd", start="2011-08-01")`);
+- rechnete er Backtests, unter anderem für Strategie A;
+- legte er die Ergebnisse öffentlich auf Branch `ergebnisse` ab.
+
+Ab dem 06.12.2026 hätte jeder Push Kerzen des Prüfzeitraums ausgewertet. Das widerspricht der Stichtag-Regel.
+
+**Maßnahmen:**
+
+| Zeit (UTC) | Maßnahme |
+|---|---|
+| 05.12.2026 00:16 | Laufenden Lauf 47452639277 abgebrochen (gestartet 00:12 durch Push 0219b41). Er konnte höchstens die **angebrochene** Kerze des 05.12.2026 laden (≤ 16 Minuten). Eine abgeschlossene Kerze des Prüfzeitraums gab es noch nicht. Den Branch `ergebnisse` habe ich nicht angesehen |
+| 05.12.2026 | Commit 245974d: Push-Auslöser auf `research/forschung` entfernt, nur noch manueller Start. Bei Push-Ereignissen verwendet GitHub die Workflow-Datei des gepushten Commits, daher wirkt die Änderung für diesen Branch. `main` und Paper sind unverändert |
+
+**Bewertung:** Die Stichtag-Regel ist eingehalten. Ausgewertet wurden keine abgeschlossenen Kerzen ab 05.12.2026, und
+niemand hat Ergebnisse dazu angesehen.
+
+**Hinweise für dich:**
+- Die anderen `research/*`-Branches enthalten den alten Auslöser. Er greift nur, wenn auf sie gepusht wird. Bitte bis
+  2029 nicht auf sie pushen, auch nicht `research/system-v1`.
+- Den Workflow „Forschung“ vor dem 06.12.2029 nicht von Hand starten.
+- Der Paper-Betrieb auf `main` handelt Strategie A naturgemäß mit aktuellen Kursen. Das gehört zum Betrieb und ist
+  keine Auswertung. Die Paper-Berichte sollten bis 2029 nicht als Leistungsvergleich zwischen A und dem festen Anteil
+  gelesen werden.

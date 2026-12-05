@@ -1,9 +1,8 @@
 name: Forschung
 
 on:
+  # Push-Auslöser entfernt: H-009-Prüfzeitraum ab 05.12.2026 darf nicht ausgewertet werden.
   workflow_dispatch:
-  push:
-    branches: ['research/**']
 
 permissions:
   contents: write

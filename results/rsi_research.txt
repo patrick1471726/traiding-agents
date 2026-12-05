@@ -1,0 +1,25 @@
+Daten 2011-08-18 bis 2026-09-03, f=0.5, Kosten 0,3 % je Seite, Rückgang ohne Notbremse
+
+Basis           Training  48.2%/J Rückgang 22.1% Calmar 2.17 | Prüfzeit  11.0%/J Rückgang 21.0% Calmar 0.53 | Orders 769
+RSI-Bremse      Training  48.7%/J Rückgang 21.5% Calmar 2.27 | Prüfzeit  10.4%/J Rückgang 19.8% Calmar 0.52 | Orders 848
+RSI mit Puffer  Training  50.0%/J Rückgang 20.0% Calmar 2.51 | Prüfzeit   9.6%/J Rückgang 20.5% Calmar 0.47 | Orders 828
+Wochentakt      Training  43.8%/J Rückgang 27.1% Calmar 1.62 | Prüfzeit   8.8%/J Rückgang 23.1% Calmar 0.38 | Orders 656
+
+Im Training ausgewählt: RSI mit Puffer
+
+--- Stresstest (alle, zur Information) ---
+RSI-Bremse      Kosten x2      9.3%/J Rückgang 21.0% Calmar 0.44  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+RSI-Bremse      1 Tag später   9.3%/J Rückgang 21.5% Calmar 0.43  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+RSI-Bremse      Bootstrap    höhere Rendite in 19 % der Pfade; 95-%-Rückgang 36.8 % (Basis 37.1 %); Notbremse nie
+RSI-Bremse      Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, True]
+RSI mit Puffer  Kosten x2      8.7%/J Rückgang 21.6% Calmar 0.40  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+RSI mit Puffer  1 Tag später   9.3%/J Rückgang 20.6% Calmar 0.45  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+RSI mit Puffer  Bootstrap    höhere Rendite in 9 % der Pfade; 95-%-Rückgang 37.6 % (Basis 37.1 %); Notbremse nie
+RSI mit Puffer  Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, False]
+Wochentakt      Kosten x2      8.2%/J Rückgang 23.9% Calmar 0.34  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Wochentakt      1 Tag später   9.2%/J Rückgang 23.5% Calmar 0.39  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Wochentakt      Bootstrap    höhere Rendite in 5 % der Pfade; 95-%-Rückgang 40.0 % (Basis 37.1 %); Notbremse nie
+Wochentakt      Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, False]
+
+ERGEBNIS: RSI mit Puffer nicht aufnehmen
+Mehrfachtest-Vorbehalt: 3 neue Ideen, dazu viele frühere Tests auf derselben Prüfzeit.

@@ -1,0 +1,93 @@
+Daten: 2011-08-18 bis 2026-12-04, 5588 Tageskerzen, 0 korrigiert
+Kosten: 0.30 % pro Positionsänderung (Gebühr + Slippage)
+Calmar = Jahresrendite / maximaler Rückgang (höher = besser)
+
+--- Kaufen und Halten ---
+  2012-2016: +191.3%/J  Rückgang   85%  Calmar  2.25
+  2017-2020: +133.9%/J  Rückgang   83%  Calmar  1.61
+ 2021-heute:  +10.6%/J  Rückgang   77%  Calmar  0.14
+      train: +164.2%/J  Rückgang   85%  Calmar  1.94
+    holdout:  +10.6%/J  Rückgang   77%  Calmar  0.14
+        all:  +74.1%/J  Rückgang   85%  Calmar  0.87
+
+--- Beste 8 nach TRAININGSZEITRAUM (2012-2020) ---
+Prüfzeitraum 2021-heute wurde NICHT zur Auswahl benutzt.
+Donchian(20/10)    vol 
+    Training : +123.2%/J  Rückgang   38%  Calmar  3.26
+    Prüfung  :   +9.9%/J  Rückgang   50%  Calmar  0.20   Trades 32
+SMA(50)            vol 
+    Training : +122.1%/J  Rückgang   45%  Calmar  2.71
+    Prüfung  :  +21.7%/J  Rückgang   56%  Calmar  0.39   Trades 62
+SMA(100)           vol 
+    Training : +102.6%/J  Rückgang   42%  Calmar  2.44
+    Prüfung  :  +17.0%/J  Rückgang   40%  Calmar  0.42   Trades 40
+EMA(20/100)        full
+    Training : +169.0%/J  Rückgang   70%  Calmar  2.40
+    Prüfung  :  +19.3%/J  Rückgang   50%  Calmar  0.39   Trades 11
+EMA(20/100)        vol 
+    Training : +110.1%/J  Rückgang   46%  Calmar  2.38
+    Prüfung  :  +14.0%/J  Rückgang   44%  Calmar  0.32   Trades 11
+Donchian(20/10)    full
+    Training : +164.9%/J  Rückgang   70%  Calmar  2.34
+    Prüfung  :  +15.3%/J  Rückgang   53%  Calmar  0.29   Trades 32
+Momentum(180)      full
+    Training : +162.2%/J  Rückgang   71%  Calmar  2.28
+    Prüfung  :  +17.0%/J  Rückgang   67%  Calmar  0.25   Trades 25
+SMA(200)           full
+    Training : +159.2%/J  Rückgang   71%  Calmar  2.23
+    Prüfung  :  +13.5%/J  Rückgang   65%  Calmar  0.21   Trades 27
+
+--- Zufallstest für die 3 besten (Prüfzeitraum) ---
+p-Wert = Anteil zeitlich verschobener Kopien, die gleich gut oder besser sind (klein = unwahrscheinlich Zufall).
+Getestete Kandidaten insgesamt: 30 (bei vielen Tests sind einzelne kleine p-Werte erwartbar)
+Donchian(20/10) vol: Sharpe  0.46, p = 0.224
+    Jahre Strategie : 2021: +25%, 2022: -35%, 2023: +51%, 2024: +54%, 2025: -8%, 2026: +0%
+    Jahre Halten    : 2021: +59%, 2022: -64%, 2023: +156%, 2024: +121%, 2025: -6%, 2026: -40%
+SMA(50) vol: Sharpe  0.76, p = 0.028
+    Jahre Strategie : 2021: +57%, 2022: -48%, 2023: +122%, 2024: +63%, 2025: -2%, 2026: +10%
+    Jahre Halten    : 2021: +59%, 2022: -64%, 2023: +156%, 2024: +121%, 2025: -6%, 2026: -40%
+SMA(100) vol: Sharpe  0.64, p = 0.078
+    Jahre Strategie : 2021: +29%, 2022: -22%, 2023: +68%, 2024: +51%, 2025: -1%, 2026: -1%
+    Jahre Halten    : 2021: +59%, 2022: -64%, 2023: +156%, 2024: +121%, 2025: -6%, 2026: -40%
+
+Median Calmar aller 30 Kandidaten im Prüfzeitraum: 0.29  (Kaufen und Halten: 0.14)
+
+--- Robustheit: Calmar je Zeitraum (alle Kandidaten) ---
+Strategie         Pos     2012-2016   2017-2020  2021-heute
+Bollinger(20,2)   full         0.07       -0.09       -0.07
+Bollinger(20,2)   vol         -0.20       -0.21       -0.06
+Bollinger(50,2)   full        -0.08        0.42       -0.10
+Bollinger(50,2)   vol         -0.12        0.12       -0.08
+Donchian(100/50)  full         1.77        2.74        0.43
+Donchian(100/50)  vol          1.44        1.97        0.35
+Donchian(20/10)   full         2.69        3.21        0.29
+Donchian(20/10)   vol          3.61        3.89        0.20
+Donchian(50/25)   full         2.27        0.68        0.26
+Donchian(50/25)   vol          3.82        0.80        0.19
+EMA(20/100)       full         2.74        2.24        0.39
+EMA(20/100)       vol          2.69        2.31        0.32
+EMA(30/150)       full         2.11        1.72        0.35
+EMA(30/150)       vol          1.50        1.30        0.35
+EMA(50/200)       full         2.49        1.24        0.32
+EMA(50/200)       vol          1.75        0.98        0.29
+Momentum(180)     full         2.82        1.86        0.25
+Momentum(180)     vol          2.25        1.61        0.24
+Momentum(30)      full         1.99        1.24        0.36
+Momentum(30)      vol          2.54        1.26        0.29
+Momentum(90)      full         2.27        1.91        0.21
+Momentum(90)      vol          1.85        1.50        0.12
+SMA(100)          full         2.39        2.13        0.63
+SMA(100)          vol          2.64        2.32        0.42
+SMA(150)          full         1.98        2.54        0.53
+SMA(150)          vol          1.84        2.73        0.44
+SMA(200)          full         2.64        1.87        0.21
+SMA(200)          vol          1.97        1.88        0.24
+SMA(50)           full         2.34        1.98        0.45
+SMA(50)           vol          4.53        2.20        0.39
+
+--- Gegenprobe: Bitvavo BTC-EUR (Tageskerzen) ---
+Daten: 2021-06-14 bis 2026-12-04, 2000 Kerzen
+Kaufen und Halten: +7.9 %/J, Rückgang 74 %, Calmar 0.11
+Donchian(20/10) vol: +3.7 %/J, Rückgang 46 %, Calmar 0.08, Trades 30
+SMA(50) vol: +13.7 %/J, Rückgang 52 %, Calmar 0.26, Trades 58
+SMA(100) vol: +9.8 %/J, Rückgang 52 %, Calmar 0.19, Trades 41

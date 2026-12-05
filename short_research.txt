@@ -1,0 +1,19 @@
+Long-only gegen Long/Short, Kosten 0,3 % je Seite, Short-Finanzierung 0,02 %/Tag (ca. 7 %/Jahr, ANNAHME)
+
+--- Anteil f=0.25 ---
+Long-only Band 0%              gesamt:  +14.5%/J Rückgang  13% | 2017-2020:  +18.9%/J Rückgang  12% | Prüfung:   +4.8%/J Rückgang  13% | Trades 2774
+Long-only Band 5%              gesamt:  +14.7%/J Rückgang  12% | 2017-2020:  +18.8%/J Rückgang  11% | Prüfung:   +5.0%/J Rückgang  12% | Trades 880
+Long-only Band 20%             gesamt:  +14.8%/J Rückgang  12% | 2017-2020:  +17.6%/J Rückgang  12% | Prüfung:   +5.2%/J Rückgang  12% | Trades 205
+Long/Short Band 0%             gesamt:  +13.0%/J Rückgang  17% | 2017-2020:  +16.5%/J Rückgang  13% | Prüfung:   +4.1%/J Rückgang  17% | Trades 3391
+Long/Short Band 5%             gesamt:  +13.2%/J Rückgang  16% | 2017-2020:  +16.3%/J Rückgang  13% | Prüfung:   +4.2%/J Rückgang  16% | Trades 1065
+Long/Short Band 20%            gesamt:  +13.9%/J Rückgang  18% | 2017-2020:  +16.3%/J Rückgang  14% | Prüfung:   +4.2%/J Rückgang  18% | Trades 559
+
+--- Anteil f=0.5 ---
+Long-only Band 0%              gesamt:  +30.0%/J Rückgang  24% | 2017-2020:  +40.0%/J Rückgang  22% | Prüfung:   +9.1%/J Rückgang  24% | Trades 2774
+Long-only Band 5%              gesamt:  +30.4%/J Rückgang  23% | 2017-2020:  +39.6%/J Rückgang  22% | Prüfung:   +9.5%/J Rückgang  23% | Trades 880
+Long-only Band 20%             gesamt:  +30.6%/J Rückgang  23% | 2017-2020:  +36.9%/J Rückgang  23% | Prüfung:  +10.0%/J Rückgang  23% | Trades 205
+Long/Short Band 0%             gesamt:  +26.3%/J Rückgang  32% | 2017-2020:  +33.8%/J Rückgang  25% | Prüfung:   +7.2%/J Rückgang  32% | Trades 3391
+Long/Short Band 5%             gesamt:  +26.7%/J Rückgang  31% | 2017-2020:  +33.4%/J Rückgang  25% | Prüfung:   +7.6%/J Rückgang  31% | Trades 1065
+Long/Short Band 20%            gesamt:  +28.2%/J Rückgang  33% | 2017-2020:  +33.3%/J Rückgang  28% | Prüfung:   +7.5%/J Rückgang  33% | Trades 559
+
+NUR Short-Teil, f=0.25         gesamt:   -0.4%/J Rückgang  24% | 2017-2020:   -1.3%/J Rückgang   9% | Prüfung:   -0.2%/J Rückgang  17% | Trades 482

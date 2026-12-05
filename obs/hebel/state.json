@@ -1,0 +1,1 @@
+{"last_ts": 1796425200.0, "consec_losses": 0, "cooldown_until": 0.0, "peak": 300.0, "account": {"cash": 284.625, "pos": {"side": -1, "qty": 0.003635450631495346, "entry": 41260.3595, "margin": 15.0, "best": 41260.3595, "opened": "2026-12-05 00:15", "opened_ts": 1796429715.407448}, "fees_paid": 0.375, "borrow_paid": 0.0, "closed_trades": 0, "lev": 10}}

@@ -1,0 +1,23 @@
+Start 300 EUR, Dauer 90 Tage, alle überlappenden Fenster, Daten 2015-01-01 bis 2026-12-04
+Annahmen: Liquidation bei Gegenbewegung von 85 %/Hebel, Leihgebühr 0,03 %/Tag, Liquidationsgebühr 2 %, Handelskosten 0,3 % je Seite.
+
+A. Dauerposition LONG (Kaufen und halten) ab 2015
+Hebel  Totalverl.  <=150 EUR  im Plus  >=3000   Median  5 % Fall  95 % Fall
+1            0.0%       1.0%    59.4%    0.0%      327       186        662
+2            9.7%      15.7%    57.4%    0.0%      345        33       1015
+3           24.0%      28.8%    54.9%    0.2%      348        27       1346
+5           45.2%      46.9%    47.5%    1.7%      247        15       2015
+
+A. Dauerposition SHORT (Kaufen und halten) ab 2015
+Hebel  Totalverl.  <=150 EUR  im Plus  >=3000   Median  5 % Fall  95 % Fall
+1           14.8%      23.4%    36.8%    0.0%      263        39        405
+2           35.2%      42.6%    36.0%    0.0%      214        33        509
+3           49.7%      53.4%    34.6%    0.0%       60        27        613
+5           63.0%      65.2%    29.2%    0.0%       15        15        789
+
+B. Unsere Bot-Strategie (Long, 50 % Anteil) mit Hebel auf den Renditen
+Hebel  Totalverl.  <=150 EUR  im Plus  >=3000   Median  5 % Fall  95 % Fall
+1            0.0%       0.0%    51.9%    0.0%      301       278        404
+2            0.0%       0.0%    45.9%    0.0%      293       249        523
+3            0.0%       0.0%    44.2%    0.0%      284       222        661
+5            0.0%       1.3%    42.4%    0.0%      265       173       1011

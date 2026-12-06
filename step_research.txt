@@ -1,0 +1,16 @@
+Anteil f=0.50, Kaufgrenze 5%, Kosten 0,3 % je Seite
+
+--- Notbremse x Verkaufsgrenze (echte Läufe mit Notbremse) ---
+Bremse  10%, Verkauf frei: Endwert      385 EUR | gesamt   1.7%/J Rückgang  16.0% | Notbremse 2012-08-20 | Trades 23
+Bremse  10%, Verkauf   5%: Endwert      384 EUR | gesamt   1.7%/J Rückgang  16.1% | Notbremse 2012-08-20 | Trades 24
+Bremse  20%, Verkauf frei: Endwert     1191 EUR | gesamt   9.9%/J Rückgang  21.2% | Notbremse 2015-08-19 | Trades 143
+Bremse  20%, Verkauf   5%: Endwert      937 EUR | gesamt   8.1%/J Rückgang  20.4% | Notbremse 2013-07-04 | Trades 80
+Bremse  30%, Verkauf frei: Endwert    11523 EUR | gesamt  28.3%/J Rückgang  21.2% | Notbremse nie | Trades 650
+Bremse  30%, Verkauf   5%: Endwert    15561 EUR | gesamt  31.0%/J Rückgang  22.1% | Notbremse nie | Trades 780
+Bremse  aus, Verkauf frei: Endwert    11523 EUR | gesamt  28.3%/J Rückgang  21.2% | Notbremse nie | Trades 650
+Bremse  aus, Verkauf   5%: Endwert    15561 EUR | gesamt  31.0%/J Rückgang  22.1% | Notbremse nie | Trades 780
+
+--- Wie oft löst die Notbremse in 3 Jahren aus? (Zufallszukünfte) ---
+Notbremse 10%: löst in 99 % der Pfade aus; Verlust im Schnitt der ausgelösten 11 %
+Notbremse 20%: löst in 37 % der Pfade aus; Verlust im Schnitt der ausgelösten 21 %
+Notbremse 30%: löst in 5 % der Pfade aus; Verlust im Schnitt der ausgelösten 31 %

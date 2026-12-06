@@ -1,0 +1,20 @@
+Stresstests für Anteil f=0.50, Notbremse 30%
+Daten 2011-08-18 bis 2026-12-05
+
+--- A. Kosten und Verzögerung ---
+Basis                              gesamt  31.0%/J, Rückgang  22.1% | Prüfzeit   9.3%/J, Rückgang  21.0% | Notbremse nie
+Kosten x2 (Gebühr+Slippage)        gesamt  30.0%/J, Rückgang  23.1% | Prüfzeit   8.5%/J, Rückgang  21.9% | Notbremse nie
+Kosten x3 (Gebühr+Slippage)        gesamt  28.9%/J, Rückgang  24.1% | Prüfzeit   7.6%/J, Rückgang  22.9% | Notbremse nie
+Signal 1 Tag später ausgeführt     gesamt  30.2%/J, Rückgang  23.7% | Prüfzeit   8.7%/J, Rückgang  20.7% | Notbremse nie
+
+--- B. Empfindlichkeit der Einstellungen ---
+Band 2%                            gesamt  30.4%/J, Rückgang  23.2% | Prüfzeit   9.0%/J, Rückgang  20.5% | Notbremse nie
+Band 10%                           gesamt   0.0%/J, Rückgang   0.0% | Prüfzeit   0.0%/J, Rückgang   0.0% | Notbremse nie
+Zielvolatilität 35%                gesamt  23.9%/J, Rückgang  18.8% | Prüfzeit   7.1%/J, Rückgang  18.2% | Notbremse nie
+Zielvolatilität 70%                gesamt  37.5%/J, Rückgang  25.5% | Prüfzeit  10.8%/J, Rückgang  22.9% | Notbremse nie
+
+--- C. Zufallszukünfte (Block-Bootstrap, 3 Jahre, 2000 Pfade) ---
+ohne Notbremse: größter Rückgang Median  18.1%, 90 % der Fälle unter  27.3%, 99 % unter  36.1%
+   Ergebnis nach 3 Jahren: schlechte 5 %  14.3%, Median 123.8%, gute 5 % 367.2%; Verlust in 2 % der Pfade; Notbremse in 0 %
+mit Notbremse 30%: größter Rückgang Median  18.1%, 90 % der Fälle unter  27.3%, 99 % unter  31.2%
+   Ergebnis nach 3 Jahren: schlechte 5 %   5.2%, Median 123.2%, gute 5 % 367.2%; Verlust in 4 % der Pfade; Notbremse in 5 %

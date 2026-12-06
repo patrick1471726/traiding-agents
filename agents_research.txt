@@ -1,0 +1,13 @@
+Bremsen-Agenten bei f=0.50, Notbremse aus (reine Strategie), Kosten 0,3 % je Seite
+Aufnahme-Regel: Calmar (Rendite/Rückgang) UND Rückgang besser als Basis in Gesamt- UND Prüfzeit, bei höchstens 15 % weniger Rendite.
+
+keine Bremse (Basis)   gesamt  31.8%/J Rückgang  24.1% Calmar 1.32 | Prüfzeit   8.8%/J Rückgang  22.6% Calmar 0.39 | Trades 712
+Shock                  gesamt  31.0%/J Rückgang  22.1% Calmar 1.40 | Prüfzeit   9.3%/J Rückgang  21.0% Calmar 0.45 | Trades 780
+VolSpike               gesamt  30.7%/J Rückgang  22.7% Calmar 1.35 | Prüfzeit   8.7%/J Rückgang  22.2% Calmar 0.39 | Trades 809
+Drawdown               gesamt  30.9%/J Rückgang  22.2% Calmar 1.39 | Prüfzeit   7.7%/J Rückgang  20.8% Calmar 0.37 | Trades 581
+alle drei              gesamt  29.1%/J Rückgang  22.2% Calmar 1.31 | Prüfzeit   7.8%/J Rückgang  20.2% Calmar 0.39 | Trades 725
+
+Shock: AUFNEHMEN
+VolSpike: AUFNEHMEN
+Drawdown: nicht aufnehmen
+alle drei: nicht aufnehmen

@@ -104,3 +104,14 @@ Erlaubnis des Nutzers: „paper korrektur kannst du machen nur bitcion keine and
 - Branch `claude/youthful-dirac-ba84ue` (a3f3267, Variante 1) ist damit **überholt** und wird nicht zusammengeführt.
 - Nicht geändert: Risiko- und Live-Einstellungen, Nachtbetrieb, Forschungscode.
 - Kontrolle: in den nächsten 7 Tagen täglich ein erfolgreicher Lauf „Paper-Trading“ und ein Commit auf `paper-state-taeglich`.
+
+## Kontrolle Tag 1 (06.12.2026, 02:00 UTC, nur gelesen)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Zeitgesteuerter Lauf „Paper-Trading“ | Run 47592934372, angelegt 01:24 UTC (GitHub-Verzögerung gegenüber cron 00:12), **erfolgreich**, Commit 66fb93f |
+| Neuer Commit auf `paper-state-taeglich` | ja, 102dcaa „Paper-Zustand 2026-12-06“ |
+| Neuer Journaleintrag | 2026-12-06 01:00, BTC 40 260, Kontowert 299,21 |
+
+Erster automatischer Lauf seit der Korrektur ohne Verdrängung. Weitere Kontrolle: über die nächsten Tage je ein
+erfolgreicher Lauf pro Tag. Nichts geändert.

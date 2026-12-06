@@ -1,0 +1,20 @@
+Daten 2011-08-18 bis 2026-09-03, f=0.5, Kosten 0,3 % je Seite, Rückgang ohne Notbremse
+
+Basis           Training  48.2%/J Rückgang 22.1% Calmar 2.17 | Prüfzeit  11.0%/J Rückgang 21.0% Calmar 0.53 | Orders 769
+Bollinger-Bremse Training  48.3%/J Rückgang 23.0% Calmar 2.10 | Prüfzeit  11.1%/J Rückgang 20.5% Calmar 0.54 | Orders 819
+ATR-Stopp-Bremse Training  47.6%/J Rückgang 21.6% Calmar 2.21 | Prüfzeit   9.6%/J Rückgang 20.6% Calmar 0.46 | Orders 899
+
+Im Training ausgewählt: ATR-Stopp-Bremse
+
+--- Stresstest (alle, zur Information) ---
+Bollinger-Bremse Kosten x2     10.0%/J Rückgang 21.6% Calmar 0.46  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Bollinger-Bremse 1 Tag später  10.2%/J Rückgang 20.9% Calmar 0.49  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Bollinger-Bremse Bootstrap    höhere Rendite in 64 % der Pfade; 95-%-Rückgang 36.6 % (Basis 37.1 %); Notbremse nie
+Bollinger-Bremse Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [True, False, False, False, True]
+ATR-Stopp-Bremse Kosten x2      8.5%/J Rückgang 21.7% Calmar 0.39  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+ATR-Stopp-Bremse 1 Tag später   9.3%/J Rückgang 20.2% Calmar 0.46  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+ATR-Stopp-Bremse Bootstrap    höhere Rendite in 4 % der Pfade; 95-%-Rückgang 38.3 % (Basis 37.1 %); Notbremse nie
+ATR-Stopp-Bremse Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, False]
+
+ERGEBNIS: ATR-Stopp-Bremse nicht aufnehmen
+Mehrfachtest-Vorbehalt: 2 neue Ideen, dazu viele frühere Tests auf derselben Prüfzeit.

@@ -40,6 +40,12 @@ jobs:
         env:
           PAPER_DIR: paper
         run: python run_paper.py
+      - name: Fear-&-Greed-Beobachter (handelt nicht)
+        continue-on-error: true      # ein Ausfall der Quelle darf den Paper-Lauf nicht stören
+        timeout-minutes: 3
+        env:
+          PAPER_DIR: paper
+        run: python run_fng_observer.py
       - name: Zustand speichern (Branch paper-state-taeglich)
         run: |
           set -e

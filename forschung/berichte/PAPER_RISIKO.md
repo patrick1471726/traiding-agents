@@ -13,12 +13,12 @@ hinter dem festen 23-%-BTC-Anteil). Exit-Code 1 bei mindestens einer Warnung.
 
 **Einordnung**
 
-- Beide Konten setzen überwiegend auf **fallende** Kurse (Short). Sie gewinnen, wenn BTC fällt, und verlieren, wenn BTC
+- Beide Konten können **Long und Short** handeln (Trendsignal entscheidet). Seit dem Start lag das Signal durchgehend auf Abwärtstrend, deshalb bisher nur Short-Positionen. Sie gewinnen, wenn BTC fällt, und verlieren, wenn BTC
   steigt. Der Nachtbetrieb lag im BTC-Rückgang vorn; der tägliche Lauf liegt seit der Gegenbewegung hinten.
 - Fünf Tage sagen **nichts** über die Güte aus. Keine der beiden Strategien gehört zu den geprüften Hypothesen; validiert
   ist keine (siehe `UEBERSICHT.md`).
 - Hauptrisiko: eine starke BTC-Aufwärtsbewegung. Der Nachtbetrieb begrenzt sie mit Stopps (Hebel 10, kleine Margin,
-  bisher ein Stopp mit −4,68 €); der tägliche Lauf hält dauerhaft ein Short-Ziel von −50 % ohne Stopp.
+  bisher ein Stopp mit −4,68 €); der tägliche Lauf hat keinen Stopp je Trade, aber eine Notbremse: Ab 30 % Rückgang vom Höchststand geht er auf 0 % (`run_short.py`, `MAX_DD = 0.30`); seine Position ist auf ±50 % begrenzt.
 - Der Rückgang vom Höchststand des Nachtbetriebs laut `state.json` (Hoch 335,21 innerhalb einer Stunde) beträgt 7,4 %
   bis 7,5 %; die Journale erfassen nur stündliche Stände.
 

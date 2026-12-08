@@ -115,3 +115,16 @@ Erlaubnis des Nutzers: „paper korrektur kannst du machen nur bitcion keine and
 
 Erster automatischer Lauf seit der Korrektur ohne Verdrängung. Weitere Kontrolle: über die nächsten Tage je ein
 erfolgreicher Lauf pro Tag. Nichts geändert.
+
+## Zwischenkontrolle 08.12.2026 (nur gelesen)
+
+| Tag | Lauf „Paper-Trading“ (zeitgesteuert) | Commit `paper-state-taeglich` | Journal (01:00 UTC) |
+|---|---|---|---|
+| 06.12. | 47592934372, erfolgreich | 102dcaa | BTC 40 260, Konto 299,21 |
+| 07.12. | 47729190795, erfolgreich | vorhanden | BTC 42 479, Konto 294,95 |
+| 08.12. | 47962823930, erfolgreich | 5c96c71 | BTC 43 070, Konto 293,32 |
+
+Drei von drei zeitgesteuerten Läufen seit der Korrektur erfolgreich. Nachtbetrieb: Jeder zweite Start wird als
+wartender Lauf von seinem eigenen Nachfolger abgebrochen; die übrigen laufen erfolgreich und lösen sich lückenlos ab.
+Das ist durch die Gruppe so gewollt und schadet nicht, kostet aber Warteschlangenplätze. Keine Änderung nötig.
+Wochenkontrolle bleibt am 12.12.2026 eingeplant.

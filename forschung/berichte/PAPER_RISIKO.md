@@ -24,3 +24,23 @@ hinter dem festen 23-%-BTC-Anteil). Exit-Code 1 bei mindestens einer Warnung.
 
 **Wichtig:** „Kein Geld verlieren“ kann keine Strategie zusichern. Jede BTC-Position, lang oder kurz, kann verlieren.
 Die Prüfung erkennt Verluste früh und meldet sie; eingreifen (Paper-Konfiguration ändern) bleibt deine Entscheidung.
+
+## 09.12.2026 (tägliche Prüfung)
+
+| Konto | Konto seit Start | BTC | fester 23-%-Anteil | Rückgang vom Hoch | Warnung |
+|---|---|---|---|---|---|
+| Nachtbetrieb | +3,4 % (310,24) | −12,9 % | −3,0 % | 7,2 % | keine |
+| Täglicher Lauf | −2,9 % (291,29) | +9,9 % | +2,3 % | 2,9 % | **5,1 Punkte hinter festem 23-%-Anteil** |
+
+Paper-Lauf 09.12.: Run 48205590381, erfolgreich.
+
+**Befund zur Warnung:** Der tägliche Lauf hat seine Short-Position gegen den steigenden Kurs (39 766 → 43 682) jeden
+Tag weiter aufgestockt, von −15 % auf das Maximum von −50 %. Sein Trendsignal steht weiter auf Abwärtstrend, weil
+es auf längeren Zeiträumen rechnet und die Erholung noch nicht als Trendwende erkennt. Das ist das erwartete
+Verhalten eines Trendfolgers nach einem Umschwung, kein Fehler im Code. Die Notbremse (−30 % vom Hoch) ist weit weg.
+
+**Vorschlag (Entscheidung beim Nutzer, Änderung der Paper-Konfiguration):** keine sofortige Änderung. Vier Tage und
+fünf Punkte Abstand sind Rauschen in der Größenordnung einer einzigen BTC-Tagesbewegung; eine Regeländerung jetzt
+wäre eine Anpassung an genau diese Tage. Wenn du das Verlustrisiko des Kontos trotzdem senken willst, ist die
+kleinste wirksame Änderung, die Obergrenze `LIMIT` in `run_short.py` von 0,5 auf 0,25 zu halbieren (halbiert Gewinne
+und Verluste gleichermaßen). Ein Stopp je Trade passt nicht zu dieser täglichen Ziel-Logik.

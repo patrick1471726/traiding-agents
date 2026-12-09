@@ -1,0 +1,20 @@
+Daten 2011-08-18 bis 2026-09-03, f=0.5, Kosten 0,3 % je Seite, Rückgang ohne Notbremse
+
+Basis           Training  48.2%/J Rückgang 22.1% Calmar 2.17 | Prüfzeit  11.0%/J Rückgang 21.0% Calmar 0.53 | Orders 769
+Volumen-Trocken Training  50.4%/J Rückgang 20.0% Calmar 2.52 | Prüfzeit  10.7%/J Rückgang 20.6% Calmar 0.52 | Orders 880
+Volumen-Panik   Training  47.7%/J Rückgang 21.4% Calmar 2.23 | Prüfzeit  10.7%/J Rückgang 20.8% Calmar 0.51 | Orders 815
+
+Im Training ausgewählt: Volumen-Trocken
+
+--- Stresstest (alle, zur Information) ---
+Volumen-Trocken Kosten x2      9.7%/J Rückgang 21.8% Calmar 0.45  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Volumen-Trocken 1 Tag später   9.8%/J Rückgang 21.1% Calmar 0.46  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Volumen-Trocken Bootstrap    höhere Rendite in 38 % der Pfade; 95-%-Rückgang 35.2 % (Basis 37.1 %); Notbremse nie
+Volumen-Trocken Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, True]
+Volumen-Panik   Kosten x2      9.8%/J Rückgang 21.8% Calmar 0.45  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Volumen-Panik   1 Tag später  10.3%/J Rückgang 20.9% Calmar 0.49  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Volumen-Panik   Bootstrap    höhere Rendite in 4 % der Pfade; 95-%-Rückgang 37.3 % (Basis 37.1 %); Notbremse nie
+Volumen-Panik   Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, False]
+
+ERGEBNIS: Volumen-Trocken nicht aufnehmen
+Mehrfachtest-Vorbehalt: 2 neue Ideen (Volumen), dazu viele frühere Tests auf derselben Prüfzeit.

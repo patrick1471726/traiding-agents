@@ -44,3 +44,14 @@ fünf Punkte Abstand sind Rauschen in der Größenordnung einer einzigen BTC-Tag
 wäre eine Anpassung an genau diese Tage. Wenn du das Verlustrisiko des Kontos trotzdem senken willst, ist die
 kleinste wirksame Änderung, die Obergrenze `LIMIT` in `run_short.py` von 0,5 auf 0,25 zu halbieren (halbiert Gewinne
 und Verluste gleichermaßen). Ein Stopp je Trade passt nicht zu dieser täglichen Ziel-Logik.
+
+## 10.12.2026 (tägliche Prüfung)
+
+| Konto | Konto seit Start | BTC | fester 23-%-Anteil | Rückgang vom Hoch | Warnung |
+|---|---|---|---|---|---|
+| Nachtbetrieb | +1,8 % (305,26) | −9,4 % | −2,2 % | 8,7 % | keine |
+| Täglicher Lauf | −4,3 % (287,05) | +13,0 % | +3,0 % | 4,3 % | **7,3 Punkte hinter festem 23-%-Anteil** |
+
+Paper-Lauf 10.12.: Run 48451901334, erfolgreich. Der tägliche Lauf hält weiter −50 % Short (BTC 44 940). Warnung
+wie am 09.12., Abstand gewachsen. Nächste Schwelle mit Gewicht: Verlust seit Start ≥ 5 % (jetzt 4,3 %).
+Vorschlag unverändert (`LIMIT` 0,5 → 0,25, Entscheidung beim Nutzer).

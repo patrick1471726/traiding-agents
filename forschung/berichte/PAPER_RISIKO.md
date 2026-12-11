@@ -55,3 +55,13 @@ und Verluste gleichermaßen). Ein Stopp je Trade passt nicht zu dieser tägliche
 Paper-Lauf 10.12.: Run 48451901334, erfolgreich. Der tägliche Lauf hält weiter −50 % Short (BTC 44 940). Warnung
 wie am 09.12., Abstand gewachsen. Nächste Schwelle mit Gewicht: Verlust seit Start ≥ 5 % (jetzt 4,3 %).
 Vorschlag unverändert (`LIMIT` 0,5 → 0,25, Entscheidung beim Nutzer).
+
+## 11.12.2026 (tägliche Prüfung)
+
+| Konto | Konto seit Start | BTC | fester 23-%-Anteil | Rückgang vom Hoch | Warnung |
+|---|---|---|---|---|---|
+| Nachtbetrieb | +1,8 % (305,32) | −12,6 % | −2,9 % | 8,7 % | keine |
+| Täglicher Lauf | −3,0 % (291,00) | +9,9 % | +2,3 % | 3,0 % | 5,2 Punkte hinter festem 23-%-Anteil (Vortag 7,3) |
+
+Paper-Lauf 11.12.: Run 48693640152, erfolgreich. Abstand kleiner geworden, weil BTC leicht nachgab (43 688).
+Vorschlag unverändert.

@@ -128,3 +128,20 @@ Drei von drei zeitgesteuerten Läufen seit der Korrektur erfolgreich. Nachtbetri
 wartender Lauf von seinem eigenen Nachfolger abgebrochen; die übrigen laufen erfolgreich und lösen sich lückenlos ab.
 Das ist durch die Gruppe so gewollt und schadet nicht, kostet aber Warteschlangenplätze. Keine Änderung nötig.
 Wochenkontrolle bleibt am 12.12.2026 eingeplant.
+
+## Wochenkontrolle 06.–12.12.2026 (nur gelesen)
+
+| Tag | Lauf „Paper-Trading“ (zeitgesteuert) | angelegt (UTC) | Journaleintrag |
+|---|---|---|---|
+| 06.12. | 47592934372 erfolgreich | 01:24 | ja |
+| 07.12. | 47729190795 erfolgreich | 01:27 | ja |
+| 08.12. | 47962823930 erfolgreich | 01:28 | ja |
+| 09.12. | 48205590381 erfolgreich | 01:31 | ja |
+| 10.12. | 48451901334 erfolgreich | 01:52 | ja |
+| 11.12. | 48693640152 erfolgreich | 01:52 | ja |
+| 12.12. | 48915295309 erfolgreich | 01:49 | ja |
+
+**7 von 7 Tagen erfolgreich, kein Abbruch.** Die Korrektur 66fb93f gilt damit als bestätigt. Hinweis:
+`paper-state-taeglich` wird bei jedem Lauf als einzelner Commit neu geschrieben (Force-Push); der Nachweis je Tag
+steht deshalb im Journal `short/journal.csv`, nicht in der Commit-Historie. GitHub startet den Lauf 1¼–1¾ Stunden
+nach der Cron-Zeit 00:12 UTC; das ist für einen Tageslauf unerheblich.

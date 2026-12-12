@@ -1,0 +1,7 @@
+TEST-TRADE (Spielgeld, nicht Teil der Strategie-Ergebnisse)
+Kurs BTC-EUR: 44,082.00 EUR (Stand 2026-12-12 01:00:00+00:00)
+Kauf:  0.000340 BTC zu 44,104.04 EUR = 15.00 EUR, Gebühr 0.04 EUR
+Konto direkt nach dem Kauf (bewertet zum Kurs): 299.96 EUR (-0.04 EUR)
+Verkauf sofort danach: 0.000340 BTC zu 44,059.96 EUR = 14.99 EUR, Gebühr 0.04 EUR
+Ergebnis nach Kauf und Verkauf: Konto 299.91 EUR, Gewinn/Verlust -0.09 EUR, Gebühren gesamt 0.07 EUR
+Kursbewegung, die nötig wäre, um die Kosten zu decken: 0.60 %

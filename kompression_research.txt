@@ -1,0 +1,20 @@
+Daten 2011-08-18 bis 2026-09-03, f=0.5, Kosten 0,3 % je Seite, Rückgang ohne Notbremse
+
+Basis            Training  48.2%/J Rückgang 22.1% Calmar 2.17 | Prüfzeit  11.0%/J Rückgang 21.0% Calmar 0.53 | Orders 769
+Bandbreite-Q10   Training  48.0%/J Rückgang 21.0% Calmar 2.29 | Prüfzeit   9.9%/J Rückgang 20.0% Calmar 0.50 | Orders 919
+Spanne-7/50      Training  49.2%/J Rückgang 21.7% Calmar 2.27 | Prüfzeit  10.9%/J Rückgang 21.1% Calmar 0.52 | Orders 826
+
+Im Training ausgewählt: Bandbreite-Q10
+
+--- Stresstest (alle, zur Information) ---
+Bandbreite-Q10   Kosten x2      8.9%/J Rückgang 21.3% Calmar 0.42  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Bandbreite-Q10   1 Tag später   9.6%/J Rückgang 20.9% Calmar 0.46  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Bandbreite-Q10   Bootstrap    höhere Rendite in 19 % der Pfade; 95-%-Rückgang 35.3 % (Basis 37.1 %); Notbremse nie
+Bandbreite-Q10   Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, True]
+Spanne-7/50      Kosten x2     10.1%/J Rückgang 21.9% Calmar 0.46  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Spanne-7/50      1 Tag später  10.6%/J Rückgang 20.7% Calmar 0.51  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Spanne-7/50      Bootstrap    höhere Rendite in 17 % der Pfade; 95-%-Rückgang 37.2 % (Basis 37.1 %); Notbremse nie
+Spanne-7/50      Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, True, False, False]
+
+ERGEBNIS: Bandbreite-Q10 nicht aufnehmen
+Mehrfachtest-Vorbehalt: 2 neue Ideen (Kompression), dazu viele frühere Tests auf derselben Prüfzeit.

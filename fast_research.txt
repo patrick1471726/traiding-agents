@@ -1,0 +1,6 @@
+Standard-Trend (8 Regeln) gegen schneller Trend (7 Regeln), f=0.50, Kauf-/Verkaufsgrenze 5 %, Notbremse aus
+
+Standard  gesamt  31.0%/J Rückgang  22.1% Calmar 1.40 | Prüfzeit   9.3%/J Rückgang  21.0% Calmar 0.44 | Trades 780, Gebühren 664 EUR
+          heutiger Wunschanteil (nach Rohvotum x Vola x Bremse): 0.00
+Schnell   gesamt  33.8%/J Rückgang  29.7% Calmar 1.14 | Prüfzeit   7.0%/J Rückgang  29.7% Calmar 0.24 | Trades 1453, Gebühren 1910 EUR
+          heutiger Wunschanteil (nach Rohvotum x Vola x Bremse): 0.00

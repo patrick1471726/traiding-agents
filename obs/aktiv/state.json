@@ -1,0 +1,12 @@
+{
+  "account": {
+    "btc": 0.0,
+    "cash": 300.0,
+    "fees_paid": 0.0,
+    "trade_count": 0
+  },
+  "last_run": "2026-12-12 01:00",
+  "peak": 300.0,
+  "risk": {},
+  "version": 1
+}

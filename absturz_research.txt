@@ -1,0 +1,20 @@
+Daten 2011-08-18 bis 2026-09-03, f=0.5, Kosten 0,3 % je Seite, Rückgang ohne Notbremse
+
+Basis            Training  48.2%/J Rückgang 22.1% Calmar 2.17 | Prüfzeit  11.0%/J Rückgang 21.0% Calmar 0.53 | Orders 769
+Tiefe-60         Training  49.3%/J Rückgang 23.3% Calmar 2.12 | Prüfzeit  11.0%/J Rückgang 20.9% Calmar 0.53 | Orders 768
+Tempo-20         Training  47.9%/J Rückgang 22.8% Calmar 2.10 | Prüfzeit  11.0%/J Rückgang 21.0% Calmar 0.53 | Orders 778
+
+Im Training ausgewählt: Tiefe-60
+
+--- Stresstest (alle, zur Information) ---
+Tiefe-60         Kosten x2     10.1%/J Rückgang 21.9% Calmar 0.46  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Tiefe-60         1 Tag später  10.6%/J Rückgang 20.6% Calmar 0.52  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Tiefe-60         Bootstrap    höhere Rendite in 64 % der Pfade; 95-%-Rückgang 37.0 % (Basis 37.1 %); Notbremse nie
+Tiefe-60         Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [True, True, True, False, True]
+Tempo-20         Kosten x2     10.1%/J Rückgang 21.9% Calmar 0.46  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Tempo-20         1 Tag später  10.6%/J Rückgang 20.7% Calmar 0.51  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Tempo-20         Bootstrap    höhere Rendite in 33 % der Pfade; 95-%-Rückgang 37.1 % (Basis 37.1 %); Notbremse nie
+Tempo-20         Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, True]
+
+ERGEBNIS: Tiefe-60 nicht aufnehmen
+Mehrfachtest-Vorbehalt: 2 neue Ideen (Absturz), dazu viele frühere Tests auf derselben Prüfzeit.

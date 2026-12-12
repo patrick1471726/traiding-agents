@@ -65,3 +65,12 @@ Vorschlag unverändert (`LIMIT` 0,5 → 0,25, Entscheidung beim Nutzer).
 
 Paper-Lauf 11.12.: Run 48693640152, erfolgreich. Abstand kleiner geworden, weil BTC leicht nachgab (43 688).
 Vorschlag unverändert.
+
+## 12.12.2026 (tägliche Prüfung)
+
+| Konto | Konto seit Start | BTC | fester 23-%-Anteil | Rückgang vom Hoch | Warnung |
+|---|---|---|---|---|---|
+| Nachtbetrieb | +1,8 % (305,32) | −11,5 % | −2,6 % | 8,7 % | keine |
+| Täglicher Lauf | −3,3 % (290,09) | +10,5 % | +2,4 % | 3,3 % | 5,7 Punkte hinter festem 23-%-Anteil |
+
+Paper-Lauf 12.12.: Run 48915295309, erfolgreich. Vorschlag unverändert.

@@ -74,3 +74,12 @@ Vorschlag unverändert.
 | Täglicher Lauf | −3,3 % (290,09) | +10,5 % | +2,4 % | 3,3 % | 5,7 Punkte hinter festem 23-%-Anteil |
 
 Paper-Lauf 12.12.: Run 48915295309, erfolgreich. Vorschlag unverändert.
+
+## 13.12.2026 (tägliche Prüfung)
+
+| Konto | Konto seit Start | BTC | fester 23-%-Anteil | Rückgang vom Hoch | Warnung |
+|---|---|---|---|---|---|
+| Nachtbetrieb | +1,8 % (305,32) | −10,4 % | −2,4 % | 8,7 % | keine |
+| Täglicher Lauf | −3,8 % (288,60) | +11,6 % | +2,7 % | 3,8 % | 6,4 Punkte hinter festem 23-%-Anteil |
+
+Paper-Lauf 13.12.: Run 49053620640, erfolgreich. Vorschlag unverändert.

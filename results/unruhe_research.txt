@@ -1,0 +1,25 @@
+Daten 2011-08-18 bis 2026-09-03, f=0.5, Kosten 0,3 % je Seite, Rückgang ohne Notbremse
+
+Basis            Training  48.2%/J Rückgang 22.1% Calmar 2.17 | Prüfzeit  11.0%/J Rückgang 21.0% Calmar 0.53 | Orders 769
+Vola-Unruhe      Training  42.7%/J Rückgang 22.5% Calmar 1.90 | Prüfzeit  10.3%/J Rückgang 20.3% Calmar 0.51 | Orders 810
+Spannen-Unruhe   Training  43.2%/J Rückgang 20.4% Calmar 2.12 | Prüfzeit  10.1%/J Rückgang 21.3% Calmar 0.48 | Orders 949
+Basis            Gesamt    32.2%/J Rückgang 22.1% Calmar 1.45
+Vola-Unruhe      Gesamt    28.9%/J Rückgang 22.5% Calmar 1.29
+Spannen-Unruhe   Gesamt    29.1%/J Rückgang 21.3% Calmar 1.37
+Vola-Unruhe      aktiv an 17 % aller Tage
+Spannen-Unruhe   aktiv an 17 % aller Tage
+
+Im Training ausgewählt: Spannen-Unruhe
+
+--- Stresstest (alle, zur Information) ---
+Vola-Unruhe      Kosten x2      9.3%/J Rückgang 21.4% Calmar 0.43  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Vola-Unruhe      1 Tag später   9.9%/J Rückgang 21.2% Calmar 0.47  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Vola-Unruhe      Bootstrap    höhere Rendite in 28 % der Pfade; 95-%-Rückgang 36.8 % (Basis 37.1 %); Notbremse nie
+Vola-Unruhe      Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, True]
+Spannen-Unruhe   Kosten x2      9.1%/J Rückgang 22.0% Calmar 0.42  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Spannen-Unruhe   1 Tag später   9.2%/J Rückgang 22.0% Calmar 0.42  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Spannen-Unruhe   Bootstrap    höhere Rendite in 39 % der Pfade; 95-%-Rückgang 32.9 % (Basis 37.1 %); Notbremse nie
+Spannen-Unruhe   Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, False, False, False, True]
+
+ERGEBNIS: Spannen-Unruhe nicht aufnehmen
+Mehrfachtest-Vorbehalt: 2 neue Ideen (Unruhe), dazu viele frühere Tests auf derselben Prüfzeit.

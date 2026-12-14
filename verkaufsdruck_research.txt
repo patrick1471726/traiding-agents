@@ -1,0 +1,25 @@
+Daten 2011-08-18 bis 2026-09-03, f=0.5, Kosten 0,3 % je Seite, Rückgang ohne Notbremse
+
+Basis            Training  48.2%/J Rückgang 22.1% Calmar 2.17 | Prüfzeit  11.0%/J Rückgang 21.0% Calmar 0.53 | Orders 769
+Schlusslage-10   Training  48.2%/J Rückgang 23.4% Calmar 2.07 | Prüfzeit  11.0%/J Rückgang 20.1% Calmar 0.55 | Orders 799
+Abwärtsanteil-30 Training  47.6%/J Rückgang 21.4% Calmar 2.23 | Prüfzeit  11.0%/J Rückgang 20.7% Calmar 0.53 | Orders 820
+Basis            Gesamt    32.2%/J Rückgang 22.1% Calmar 1.45
+Schlusslage-10   Gesamt    32.2%/J Rückgang 23.4% Calmar 1.38
+Abwärtsanteil-30 Gesamt    31.9%/J Rückgang 21.4% Calmar 1.49
+Schlusslage-10   aktiv an 4 % aller Tage
+Abwärtsanteil-30 aktiv an 12 % aller Tage
+
+Im Training ausgewählt: Abwärtsanteil-30
+
+--- Stresstest (alle, zur Information) ---
+Schlusslage-10   Kosten x2     10.1%/J Rückgang 21.2% Calmar 0.47  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Schlusslage-10   1 Tag später  10.4%/J Rückgang 19.6% Calmar 0.53  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Schlusslage-10   Bootstrap    höhere Rendite in 52 % der Pfade; 95-%-Rückgang 37.0 % (Basis 37.1 %); Notbremse nie
+Schlusslage-10   Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [True, False, False, False, True]
+Abwärtsanteil-30 Kosten x2     10.2%/J Rückgang 21.8% Calmar 0.47  (Basis  10.1%/J Rückgang 21.9% Calmar 0.46)
+Abwärtsanteil-30 1 Tag später  10.5%/J Rückgang 21.2% Calmar 0.50  (Basis  10.6%/J Rückgang 20.7% Calmar 0.51)
+Abwärtsanteil-30 Bootstrap    höhere Rendite in 53 % der Pfade; 95-%-Rückgang 36.8 % (Basis 37.1 %); Notbremse nie
+Abwärtsanteil-30 Kriterien [Prüfzeit, Kosten x2, Verzögerung, Boot-Rendite, Boot-Rückgang]: [False, True, False, False, True]
+
+ERGEBNIS: Abwärtsanteil-30 nicht aufnehmen
+Mehrfachtest-Vorbehalt: 2 neue Ideen (Verkaufsdruck), dazu viele frühere Tests auf derselben Prüfzeit.

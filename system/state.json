@@ -1,0 +1,1 @@
+{"peak": 335.2070824042742, "consec_losses": 2, "last_loss_ts": 1797605273.186211, "day": "2026-12-19", "day_equity": 293.721218284586, "last_bucket": 5992288, "last_ts": 1797686582.264641, "hour": 13, "account": {"cash": 293.721218284586, "pos": null, "fees_paid": 12.143628790520447, "borrow_paid": 0.2533626479866869, "closed_trades": 17, "lev": 10}}
